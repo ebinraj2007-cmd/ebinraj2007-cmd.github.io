@@ -251,7 +251,8 @@ const bar=document.getElementById('bar');
   d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
   d.addEventListener('keydown',e=>{ if(p&&p.shots.length>1&&(e.key==='ArrowRight'||e.key==='ArrowLeft')) pic(n+(e.key==='ArrowRight'?1:-1)); });
   d.addEventListener('close',()=>{ if(location.hash.startsWith('#project-')) history.replaceState(null,'',location.pathname); document.dispatchEvent(new CustomEvent('sheet',{detail:false})); });
-  const m=location.hash.match(/^#project-(\w+)$/); if(m){ document.getElementById('work').scrollIntoView(); open(m[1]); }
+  const linked=()=>{ const m=location.hash.match(/^#project-(\w+)$/); if(m){ document.getElementById('work').scrollIntoView(); open(m[1]); } };
+  linked(); addEventListener('hashchange',linked);
 })();
 
 /* ── REEL: plays silently in view, with sound when asked ───────────── */

@@ -517,13 +517,14 @@ html:has(#sheet[open]){overflow:hidden}
 .sh-x:hover{background:rgba(0,0,0,.14)}
 .sh-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
+.reel-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px}
 .reel h2{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.025em}
 .reel-f{position:relative;margin-top:30px;border-radius:20px;overflow:hidden;background:#0d0d0d;aspect-ratio:16/9}
 .reel-f video{display:block;width:100%;height:100%;object-fit:cover}
-.reel-b{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:8px;padding:12px 20px 12px 14px;border:0;border-radius:999px;background:#fff;color:#0d0d0d;font:500 15px/1 'Inter',sans-serif;cursor:pointer;transition:background .2s}
-.reel-b:hover{background:#dcdcde}
+.reel-b{display:flex;align-items:center;gap:8px;padding:12px 20px 12px 14px;border:0;border-radius:999px;background:var(--text);color:#fff;font:500 15px/1 'Inter',sans-serif;cursor:pointer;transition:background .2s}
+.reel-b:hover{background:#2c2c2f}
 .reel-b svg{width:22px;height:22px;color:var(--acc)}
-.reel-b[hidden]{display:none}
+.reel-b[hidden]{display:flex;visibility:hidden}
 
 @media(max-width:1060px){
   .sl{grid-template-columns:minmax(0,1fr);gap:40px;padding:30px 30px 34px}
@@ -553,7 +554,7 @@ html:has(#sheet[open]){overflow:hidden}
   .bxs{gap:14px}.bx,.bx-w,.bxs.few .bx{grid-column:1/-1}
   .bx-im{padding:20px 20px 0}
   .reel-f{margin:28px -14px 0;border-radius:14px}
-  .reel-b{left:12px;bottom:12px;padding:9px 15px 9px 9px;font-size:14px}
+  .reel-b{padding:12px 18px 12px 12px}
 }
 @media(prefers-reduced-motion:reduce){#sheet[open]{animation:none}.pp{display:none}.bx-im img{transition:none!important;transform:none!important}}
 /* The liquid cursor steps aside where there are pictures to look at */
