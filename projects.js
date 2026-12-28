@@ -66,7 +66,7 @@ window.PROJECTS=[
   "id": "checkin",
   "name": "Site Check-in",
   "logo": "checkin.png",
-  "status": "My product",
+  "status": "Custom app",
   "c": "#2dd4bf",
   "about": "A manager sends a job. The technician gets it on their phone and has to take a photo at the site. The camera only unlocks inside the job’s GPS circle, so the proof is real. No app store: it opens from a link.",
   "points": [
@@ -92,6 +92,13 @@ window.PROJECTS=[
    ]
   ],
   "shots": [
+   [
+    "film-checkin",
+    "v",
+    "The product film, with sound",
+    "checkin-demo",
+    "sound"
+   ],
    [
     "checkin",
     "d",
@@ -123,7 +130,7 @@ window.PROJECTS=[
     "Finished job with the proof"
    ]
   ],
-  "note": "Screens show a made-up company."
+  "note": "The pictures show a made-up company."
  },
  {
   "id": "wavefest",
@@ -134,6 +141,8 @@ window.PROJECTS=[
   "c": "#e9b96e",
   "about": "A yacht charter company was getting visitors but losing enquiries. I interviewed the owner and staff, redesigned the booking around the questions people really asked, and tested it before launch.",
   "points": [
+   "The home page follows the time of day: morning, afternoon, evening and night",
+   "Move the cursor over the yacht to see the party on board",
    "One price shown up front, with nothing to pay until you say yes",
    "An admin where the owner changes prices and tours without a developer",
    "A chat assistant that answers from the company’s own information",
@@ -155,6 +164,12 @@ window.PROJECTS=[
    ]
   ],
   "shots": [
+   [
+    "film-wavefest",
+    "v",
+    "The home page from morning to night, and the party under the cursor",
+    "wavefest-time"
+   ],
    [
     "wavefest",
     "d",
@@ -257,7 +272,8 @@ window.PROJECTS=[
   "c": "#c79a5b",
   "about": "Shoppers knew the feeling they wanted to send, not the flower. So the shop starts there. You can still build a bouquet one stem at a time.",
   "points": [
-   "Describe a feeling, or build it stem by stem",
+   "Describe a feeling and it picks the flowers, the price and makes a picture",
+   "Or build it one stem at a time",
    "Cart, Stripe checkout and sign-in",
    "Arabic and dark mode from the first screen",
    "Same-day delivery flow for all seven emirates"
@@ -273,11 +289,21 @@ window.PROJECTS=[
     "https://stem-by-stem.vercel.app"
    ],
    [
+    "Bouquet maker",
+    "https://stem-by-stem.vercel.app/#/ai"
+   ],
+   [
     "Case study",
     "case-studies.html#stem"
    ]
   ],
   "shots": [
+   [
+    "film-stem",
+    "v",
+    "A feeling becomes a bouquet, twice",
+    "stem-bouquet"
+   ],
    [
     "stem",
     "d",
@@ -298,6 +324,7 @@ window.PROJECTS=[
   "c": "#c9a24f",
   "about": "A full booking system for a beauty center. The customer books online, gets an email, and the owner gets it on WhatsApp and manages it from an admin page.",
   "points": [
+   "A before and after slider for colour, styling and hijab styling",
    "Online booking with email confirmation",
    "Bookings sent to the owner’s WhatsApp",
    "Admin page for every appointment",
@@ -313,6 +340,12 @@ window.PROJECTS=[
    ]
   ],
   "shots": [
+   [
+    "film-muneera",
+    "v",
+    "Drag the line to compare before and after",
+    "muneera-before-after"
+   ],
    [
     "muneera",
     "d",
