@@ -145,3 +145,12 @@ const bar=document.getElementById('bar');
     rt = setTimeout(function(){ stages.forEach(fit); }, 140);
   });
 })();
+
+/* ── SEO & SOCIAL: play button on the video ────────────────────────── */
+(function(){
+  const v=document.getElementById('seovid'); if(!v) return;
+  const b=v.parentNode.querySelector('.seo-play');
+  b.addEventListener('click',()=>{v.controls=true;b.hidden=true;v.play().catch(()=>{});v.focus();});
+  v.addEventListener('play',()=>{v.controls=true;b.hidden=true;});
+  v.addEventListener('ended',()=>{v.currentTime=0;v.controls=false;b.hidden=false;v.load();});
+})();
