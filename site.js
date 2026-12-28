@@ -262,3 +262,5 @@ const bar=document.getElementById('bar');
   b.addEventListener('click',()=>{ loud=true; v.muted=false; v.loop=false; v.controls=true; v.currentTime=0; b.hidden=true; v.play(); v.focus(); });
   v.addEventListener('ended',()=>{ loud=false; v.muted=true; v.loop=true; v.controls=false; b.hidden=false; });
 })();
+/* the cursor effect waits for the mouse, so it never rests on a picture */
+addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,passive:true});
