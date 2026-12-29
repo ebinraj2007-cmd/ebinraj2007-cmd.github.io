@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f2">
+<title>AccessAudit | Ebin Raj</title>
+<meta name="description" content="Finds people who left the company but can still log in. When someone leaves a company, their logins often stay open.">
+<link rel="canonical" href="https://ebinraj.me/projects/accessaudit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ebin Raj">
+<meta property="og:title" content="AccessAudit">
+<meta property="og:description" content="Finds people who left the company but can still log in.">
+<meta property="og:url" content="https://ebinraj.me/projects/accessaudit.html">
+<meta property="og:image" content="https://ebinraj.me/img/share/accessaudit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style id="vt">@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script id="mojs">/* Scroll motion is on only when the browser can do it and the visitor has not asked for less movement. */
+(function(d){ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.IntersectionObserver&&window.CSS&&CSS.supports('overflow-x','clip')){ d.classList.add('mo'); setTimeout(function(){ if(!window.MOTION) d.classList.remove('mo'); },7000); } })(document.documentElement);</script>
+</head>
+<body class="pj" style="--c:#4a7bff">
+<div id="bar"></div>
+<nav><div class="wrap in">
+  <a class="brand" href="../index.html"><i></i> EBIN RAJ</a>
+  <div class="nl"><a href="../index.html#projects">Work</a><a href="../index.html#sites">Websites</a><a href="../index.html#apps">Apps</a><a href="../index.html#seo">SEO</a><a href="../case-studies.html">Case studies</a><a href="../index.html#about">About</a><a class="cta" href="../index.html#contact">Get in touch</a></div>
+</div></nav>
+<main>
+<header class="pjh"><div class="wrap">
+  <a class="pj-b" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to projects</a>
+  <div class="pj-n"><img class="lg" src="../img/proj/accessaudit.svg" alt="" width="76" height="76"><h1>AccessAudit</h1></div>
+  <div class="pj-g"><div><p class="pj-l">When someone leaves a company, their logins often stay open. AccessAudit compares the staff list with the login list and shows who can still get in.</p><div class="pj-go"><a href="https://github.com/ebinraj2007-cmd/accessaudit" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div></div><dl class="pj-f"><div><dt>What I did</dt><dd>Design and build</dd></div><div><dt>Type</dt><dd>Custom app, free and open source</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Where</dt><dd>Your own computer</dd></div><div><dt>Built with</dt><dd>Python, FastAPI, Docker</dd></div></dl></div>
+  <div class="pj-v" style="view-transition-name:shot"><span class="win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>AccessAudit</b></span><img src="../img/shots/accessaudit.webp" alt="AccessAudit with 14 findings in a sample company" width="1280" height="800" fetchpriority="high" decoding="async" draggable="false"></span></div>
+</div></header>
+<section class="wrap pj-num"><div><b>3</b><span>kinds of problem it finds</span></div><div><b>90</b><span>days without use before a login is flagged</span></div><div><b>1</b><span>click to mark access as revoked</span></div><div><b>41</b><span>automatic tests</span></div></section>
+<section class="wrap pj-st"><div class="pj-r rv"><h2>The problem</h2><div><p>HR knows who left. IT knows who has a login. The two lists rarely meet, so an old account can stay open for months, sometimes with access to payroll.</p></div></div><div class="pj-r rv"><h2>What I made</h2><div><p>A tool that puts the two lists side by side and explains each problem in one sentence, like “Grace left 223 days ago but still has admin access to the HR system”.</p></div></div></section>
+<section class="pj-how"><div class="wrap"><h2>How it works</h2><div class="hw-w"><ol class="hw"><li><div class="hw-t"><h3><i>1</i>Bring your two lists</h3><p>CSV, Excel or JSON. It works out which column is which, so you don’t have to reformat anything.</p></div><div class="hw-p"><span class="win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>AccessAudit</b></span><img src="../img/shots/accessaudit.webp" alt="Bring your two lists" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></span></div></li><li><div class="hw-t"><h3><i>2</i>See the problems, worst first</h3><p>People who left, people with too much access, and logins nobody uses.</p></div><div class="hw-p"><span class="win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>AccessAudit</b></span><img src="../img/shots/accessaudit-2.webp" alt="See the problems, worst first" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></span></div></li><li><div class="hw-t"><h3><i>3</i>Fix it and keep a record</h3><p>Revoke, reset the password or dismiss. Each action is written to the audit trail.</p></div><div class="hw-p"><span class="win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>AccessAudit</b></span><img src="../img/shots/accessaudit-log.webp" alt="Fix it and keep a record" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></span></div></li></ol></div></div></section>
+<section class="wrap pj-in"><h2>Everything in it</h2><ul><li><b>Rules decide, not AI</b><span>Whether something is a problem is always worked out by clear rules. AI can only help word the explanation.</span></li><li><b>Severity from 1 to 5</b><span>Admin access to a sensitive system comes first.</span></li><li><b>Dates in any style</b><span>04/15/2026 and 15-Apr-2026 both work.</span></li><li><b>Sample company</b><span>Try it with made-up data in one click.</span></li><li><b>Command line</b><span>Run the same check from a terminal.</span></li><li><b>Careful with files</b><span>Upload limits, request limits and safe handling of names inside a file.</span></li></ul></section>
+
+<section class="gal" aria-label="Screens"><div class="wrap gal-h"><h2>Look around</h2><div><button type="button" class="pk-a" data-gal="-1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pk-a" data-gal="1" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<ul class="gal-s" tabindex="0" aria-label="Screens, scroll sideways"><li><button type="button" aria-label="Open: Open problems"><span class="win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>AccessAudit</b></span><img src="../img/shots/accessaudit.webp" alt="Open problems" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></span></button><span>Open problems</span></li><li><button type="button" aria-label="Open: More problems found"><span class="win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>AccessAudit</b></span><img src="../img/shots/accessaudit-2.webp" alt="More problems found" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></span></button><span>More problems found</span></li><li><button type="button" aria-label="Open: Audit trail"><span class="win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>AccessAudit</b></span><img src="../img/shots/accessaudit-log.webp" alt="Audit trail" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></span></button><span>Audit trail</span></li></ul><p class="wrap gal-n">The people and systems in the pictures are made up.</p></section>
+<dialog id="lb" aria-label="Picture"><div class="lb-m"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><div class="lb-b"><button type="button" class="pk-a" data-by="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p></p><button type="button" class="pk-a" data-by="1" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><button type="button" class="lb-x">Close</button></dialog>
+
+<section class="pj-cta"><div class="wrap"><h2>Want something like this?</h2><div><a class="b1" href="https://wa.me/971554016987?text=Hi%20Ebin%2C%20I%20saw%20AccessAudit%20on%20your%20website.%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Message me on WhatsApp</a><a class="b2" href="mailto:ebinraj2007@gmail.com?subject=About%20AccessAudit">Send an email</a></div></div></section>
+<a class="pj-x" href="keel.html" style="--c:#6d7ff0"><span class="wrap"><span class="pj-xt"><small>Next project</small><b>Keel</b><span>Business software you set up by describing it.</span></span><span class="pj-xi win"><span class="win-b" aria-hidden="true"><i></i><i></i><i></i><b>Keel</b></span><img src="../img/shots/keel.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span></span></a>
+<p class="wrap pj-p"><a href="noordesk.html">Previous project: NoorDesk</a><a href="../index.html#projects">Back to projects</a></p>
+</main>
+<footer><div class="wrap in"><span>© Ebin Raj 2026</span><span>Sharjah, UAE</span><span>ebinraj2007@gmail.com</span></div></footer>
+<button id="snd"><span class="eq"><i></i><i></i><i></i></span> Sound off</button>
+<script src="../site.js" defer></script>
+</body>
+</html>
