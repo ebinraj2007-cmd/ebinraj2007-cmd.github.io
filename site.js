@@ -590,7 +590,7 @@ void main(){
   c+=vec3(.93,.94,.95)*pow(1.-clamp(n.z,0.,1.),3.2)*.34*(1.-D);           // the light page shows in the very edge
   c=1.-exp(-c*1.25); c+=(h1(gl_FragCoord.x*1.7+gl_FragCoord.y*91.3)-.5)/255.;
   gl_FragColor=vec4(c*a,a+(1.-a)*sh); }`;
-  const LEN=2.2, COVER=1.2; let G=null, bad=false, live=null;
+  const LEN=2.12, COVER=1.2; let G=null, bad=false, live=null;
   // The picture program is prepared when the pointer or finger reaches the button, so the click starts at once.
   function make(){ if(G||bad) return G;
     const c=document.createElement('canvas'); c.id='drip'; c.setAttribute('aria-hidden','true'); c.width=c.height=2;
@@ -605,7 +605,7 @@ void main(){
     G.u={}; ['R','T','X','D'].forEach(k=>G.u[k]=gl.getUniformLocation(P,k)); return true; }
   // cover() changes the colours while nothing of the page can be seen. Returns false when this screen can't draw paint.
   function run(x,cover){ if(live) live(); if(!make()||G.gl.isContextLost()) return false;
-    const {c,gl}=G; let k=1, t=0, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, u=null; const t0=performance.now();
+    const {c,gl}=G; let k=1, t=.08, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, u=null; const t0=performance.now();
     const flip=()=>{ if(!did){ did=true; cover(); } }, stop=()=>{ cancelAnimationFrame(raf); live=null; flip(); c.remove(); c.width=c.height=2; };
     const fit=()=>{ const d=Math.min(devicePixelRatio||1,2,Math.sqrt(2.4e6/(W*H)))*k; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d)); gl.viewport(0,0,c.width,c.height); gl.uniform2f(u.R,c.width,c.height); };
     const frame=now=>{
