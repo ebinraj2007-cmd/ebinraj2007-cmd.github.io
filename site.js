@@ -518,111 +518,99 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[href*="projec
   const box=a.closest('.crd,.sl,.pj-x')||(a.id==='pko'&&[...document.querySelectorAll('.crd')].find(c=>c.tabIndex===0)); const im=box&&(box.querySelector('.crw,.win,.pj-xi')); if(im) im.style.viewTransitionName='shot'; });
 addEventListener('pageshow',e=>{ if(e.persisted) document.querySelectorAll('[style*="view-transition-name"]').forEach(x=>{ if(!x.closest('.pjh')) x.style.viewTransitionName=''; }); });
 
-/* ── DARK MODE: BLACK PAINT CREEPS OUT OF THE BUTTON ───────────────────
-   One full-screen picture drawn on the graphics chip. A thickness is worked out for every pixel: a spill that
-   starts at the button, spreads unevenly and runs down where it gets heavy. Its slope gives the light, so it looks
-   wet and round. While the page is fully covered the colours change underneath, then the paint soaks in. */
+/* ── DARK MODE: BLACK PAINT RUNS OUT OF THE BUTTON ─────────────────────
+   The movement is not drawn by hand. img/paint.webp holds a real simulation of a liquid on a wall (gravity, surface
+   tension, a surface that isn't quite even): for every spot, when the paint gets there and how thick it is 1, 2, 4, 8,
+   16, 40 and 100 pictures later. The first step turns that into the thickness right now, the second lights it.
+   While the page is fully covered the colours change underneath; then no more paint comes and it runs off. */
 const DRIP=(function(){
-  const FS=`precision highp float;
-uniform vec2 R,B; uniform float T,M,D;               // B is the button, M the way to the farthest corner
-float r0,S;                                          // how far the spill has got, and how thick it is
-float h1(float n){ n=fract(n*.1031+.137); n*=n+33.33; n*=n+n; return fract(n); }
-float n1(float x){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(h1(i),h1(i+1.),f); }
-float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); float a=i.x+i.y*57.; return mix(mix(h1(a),h1(a+1.),f.x),mix(h1(a+57.),h1(a+58.),f.x),f.y); }
-float sm(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return max(a,b)+h*h*k*.25; }
-// a drop swells on the button, then it lets go and spreads
-float spill(float t){ float u=clamp((t-.24)/1.62,0.,1.); return .044*smoothstep(0.,.32,t)+(M*1.16+.1)*pow(u,1.7); }
-// How far the paint has to creep to get here. Some directions lead and some lag, never a clean circle, but it always
-// grows away from the button (the noise climbs slower than the distance), so no island of paint can appear by itself.
-float reach(vec2 d,out float g){ float dn=smoothstep(0.,.25,d.y), l=length(d*vec2(1.,mix(1.12,.84,dn))); g=smoothstep(.02,.46,l);
-  float an=atan(d.x,d.y+.0001); return l+g*((n2(vec2(an*2.1+40.,l*.62+3.))-.5)*.40+(n2(vec2(an*5.3+90.,l*1.25+9.))-.5)*.16*smoothstep(.12,.85,l)); }
-float way(vec2 p){ vec2 d=p-B; float g,m=length(d),c=smoothstep(.03,.5,m);
-  d+=c*.17*(vec2(n2(p*2.5+3.),n2(p*2.5+19.))-.5)+smoothstep(.2,.8,m)*.05*(vec2(n2(p*7.+31.),n2(p*7.+57.))-.5);
-  return reach(d,g); }
-// Drips hang from the lower edge: w is the space between them, r the radius, len how far they run.
-// Each is worked out once for a pixel: where it hangs, where its tip is, how thick it is, how long.
-vec4 K[6]; bool any_;
-vec4 hang(vec2 p,float i,float w,float r,float len,float seed){
-  float a=h1(i+seed),b=h1(i*1.7+seed+3.),g=h1(i*2.3+seed+9.), x=(i+.5+(a-.5)*.55)*w, bx=x-B.x, o=r0-abs(bx)-.03-.09*b;
-  if(o<=0.||abs(p.x-x)>.07) return vec4(9.);
-  float e0=sqrt(max(r0*r0-bx*bx,0.))/.84, z, e1=e0+(r0-reach(vec2(bx,e0),z))*1.1; if(e1<.03) return vec4(9.);   // where the lower edge really is
-  float edge=B.y+e1+(r0-reach(vec2(bx,e1),z))*.9-.075, on=smoothstep(0.,.07,o)*smoothstep(-.005,.04,r0-way(vec2(x,edge))); if(on<.02) return vec4(9.);
-  float run=len*(.2+.8*g)*(1.-exp(-o*2.6)), tip=edge-.06+(run+.11)*on;                                           // it stretches out of the edge
-  if(p.y>tip+.075) return vec4(9.);
-  any_=true; return vec4(x,tip,r*(.72+.5*a)*mix(.55,1.,on),run); }
-void gather(vec2 p){ float c=floor(p.x/.155), d=floor((p.x+.043)/.083); any_=false;
-  for(int k=0;k<3;k++){ float f=float(k)-1.; K[k]=hang(p,c+f,.155,.0255,.46,1.); K[k+3]=hang(p,d+f-.518,.083,.0135,.32,31.); } }
-float drips(vec2 p,float s){ float q=-1.;
-  for(int k=0;k<6;k++){ vec4 v=K[k]; if(v.x>8.) continue; float y=p.y-v.y, x=p.x-v.x+v.z*.35*sin(p.y*9.+v.x*41.)*smoothstep(0.,.2,-y);
-    float neck=v.z*mix(.62,1.,smoothstep(-.11,-.004,y));
-    q=sm(q,neck*neck-x*x-max(y,0.)*max(y,0.)*.72-.004*smoothstep(.10,.24,-y-v.w)-.007*smoothstep(.12,.27,s),.00033); }
-  return q; }
-float paint(vec2 p,bool deep){
-  float s=deep?1.:r0-way(p), q=any_?drips(p,s):-1.;
-  float rim=S*S*.6*exp(-pow((s-S*1.1)/(S*1.1),2.)), sheet=(s<S? S*S-(S-s)*(S-s) : S*S)+rim;
-  if(s>S*.3){                                        // slow folds inside, sliding down
-    float f=T*.75, wx=p.x+(n2(vec2(p.x*3.1,p.y*1.5-f*.9))-.5)*.22;
-    float wave=n2(vec2(wx*8.,p.y*1.9-f*1.5))*.62+n2(vec2(wx*17.+7.,p.y*3.6-f*2.4))*.26+n2(vec2(wx*3.7+3.,p.y*2.-f*1.9))*.5;
-    sheet+=S*S*4.*wave*smoothstep(S*.3,S*6.5,s); }
-  return sm(q,sheet,.00055); }
-float box(vec2 p,vec2 c,vec2 b,float s){ vec2 d=abs(p-c)-b; return smoothstep(s,-s,max(d.x,d.y)); }
-// what the wet paint mirrors: a tall window on the left, a lamp strip on the right, a low glow from the floor
-vec3 room(vec3 r){ float up=-r.y;
-  vec3 c=vec3(.010,.010,.013)+vec3(.05,.053,.062)*smoothstep(-.4,1.,up);
-  float w=box(r.xy,vec2(-.50,-.2),vec2(.22,.6),.05), g=clamp((r.x+.74)/.46,0.,1.); w*=mix(.30,1.,g*g)*(.6+.4*smoothstep(.45,-.7,r.y));
-  c+=vec3(.97,.985,1.)*w*1.5;
-  c+=vec3(1.)*box(r.xy,vec2(-.38,-.12),vec2(.04,.72),.045)*.42;
-  c+=vec3(1.,.97,.93)*box(r.xy,vec2(.66,-.12),vec2(.03,.6),.03)*.16;
-  c+=vec3(.70,.78,.95)*box(r.xy,vec2(0.,.8),vec2(.55,.05),.08)*.22;
-  return c; }
+  const HERE=document.currentScript&&document.currentScript.src?document.currentScript.src.replace(/[^/]*$/,''):'';
+  const NX=616, NY=320, XB=386, YB=10, VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  // when the whole window is covered: how far it reaches left and right of the button (steps of 16), for eight heights
+  const ROWS=[190,205,220,235,250,270,295,320], ML=[[93,93,93,97,105,107,107,115,117,122,122,140,142,142,142,142,142,142,142,143,177,181,181,183,183],[95,95,95,100,108,110,110,117,121,125,125,142,144,144,144,144,144,144,144,146,181,183,183,185,185],[98,98,98,102,111,112,112,120,124,128,128,145,147,147,147,147,147,147,147,149,184,185,185,188,188],[101,101,101,104,114,115,115,122,128,131,131,148,149,149,149,149,149,150,150,151,187,188,188,190,190],[103,103,103,107,116,118,118,125,130,134,134,150,152,152,152,152,152,152,152,153,190,190,190,193,193],[106,106,106,110,120,121,121,128,134,137,137,153,154,154,154,154,154,156,156,157,193,193,193,196,196],[110,110,110,114,124,125,125,131,138,142,142,157,158,158,158,158,158,159,159,161,197,197,197,199,199],[114,114,114,118,127,129,129,135,142,145,145,160,161,161,161,161,161,163,163,164,200,200,200,203,203]], MR=[[66,75,75,75,89,105,114,138,138,138,138,146,146,155,155],[69,78,78,78,92,107,117,140,141,141,141,149,149,158,158],[72,81,81,81,95,110,120,143,143,143,143,151,151,160,160],[76,84,84,84,97,112,123,145,145,145,145,153,153,163,163],[79,86,86,86,99,114,125,147,147,147,147,155,155,166,166],[83,90,90,90,103,117,128,151,151,151,151,157,157,169,169],[88,94,94,94,107,121,132,155,155,155,155,160,160,172,172],[92,97,97,97,110,124,135,160,160,160,160,163,163,175,176]];
+  // step 1: thickness now, one dot for each spot of the simulation, kept in two bytes
+  const FS1=`precision highp float; uniform sampler2D P; uniform vec2 O; uniform float F,Q;
+vec3 at(vec2 c,float k){ return texture2D(P,vec2((clamp(c.x,0.,615.)+.5)/616.,(clamp(c.y,0.,319.)+.5+k*320.)/960.)).rgb*255.; }
+// a smooth curve through the eight thicknesses, over the time since the paint got here
+float over(float g,vec4 a,vec4 b){ float u=log2(1.+g), v[8],k[8]; v[0]=a.x;v[1]=a.y;v[2]=a.z;v[3]=a.w;v[4]=b.x;v[5]=b.y;v[6]=b.z;v[7]=b.w; k[0]=0.;k[1]=1.;k[2]=1.585;k[3]=2.322;k[4]=3.17;k[5]=4.087;k[6]=5.358;k[7]=6.658;
+  float h=v[7]; for(int n=0;n<7;n++){ if(u>=k[n]&&u<k[n+1]){ float w=k[n+1]-k[n],t=(u-k[n])/w, d=(v[n+1]-v[n])/w, m0=d,m1=d;
+      if(n>0){ float e=k[n]-k[n-1]; m0=mix((v[n]-v[n-1])/e,d,e/(e+w)); }
+      if(n<6){ float e=k[n+2]-k[n+1]; m1=mix(d,(v[n+2]-v[n+1])/e,w/(e+w)); }
+      float t2=t*t,t3=t2*t; h=(2.*t3-3.*t2+1.)*v[n]+(t3-2.*t2+t)*w*m0+(3.*t2-2.*t3)*v[n+1]+(t3-t2)*w*m1; } }
+  return max(h,0.); }
+void main(){ vec2 c=floor(gl_FragCoord.xy)+O; float run=Q>0.? 46.*Q+260.*Q*Q : 0.;             // the skin slides down as it runs off
+  float y=c.y-run, up=max(-y,0.); vec2 d=vec2(c.x,max(y,0.)); vec3 a=at(d,0.); float g=F-(a.r*256.+a.g)/50., h=0.;
+  if(g>-1.){ vec3 b=at(d,1.)*.01, e=at(d,2.)*.01; h=g<0.? .08*(1.+g) : over(g,vec4(.08,a.b*.01,b.rg),vec4(b.b,e)); }
+  if(Q>0.){ float t=Q/.30, w=0.; for(int n=0;n<7;n++){ float x=c.x+(float(n)-3.)*4.5; w+=(at(vec2(x,60.),2.).b+at(vec2(x,120.),2.).b+at(vec2(x,190.),2.).b)*.01/21.; } w=exp((w-1.87)*3.4); float thin=1.7*w*sqrt((max(c.y,0.)+2.)/225.)*pow(max(t,.02),-1.6)*(.45+.29*h); float z=max(.5-abs(h-thin),0.)/.5; h=(min(h,thin)-z*z*.125)*exp(-up*.012); }  // a film drains fastest at the top
+  float q=clamp(h/2.6,0.,1.)*65535., hi=floor(q/256.); gl_FragColor=vec4(hi/255.,(q-hi*256.)/255.,0.,1.); }`;
+  // step 2: a smooth surface through those dots, its slope, and the light of a room in it
+  const FS2=`precision highp float; uniform sampler2D G; uniform vec2 R,Z,B; uniform float K,X,D,A0,A1;   // Z size of the dots, K dots for one pixel
+float tx(vec2 c){ vec2 v=texture2D(G,(clamp(c,vec2(0.),Z-1.)+.5)/Z).rg*255.; return (v.x*256.+v.y)/65535.*2.6; }
+vec4 w4(float f){ float g=1.-f; return vec4(g*g*g,(3.*f-6.)*f*f+4.,(3.*g-6.)*g*g+4.,f*f*f)/6.; }
+vec4 d4(float f){ float g=1.-f; return vec4(-g*g,(3.*f-4.)*f,(4.-3.*g)*g,f*f)*.5; }
+vec3 surf(vec2 c){ c-=.5; vec2 i=floor(c),f=c-i; vec4 wx=w4(f.x),wy=w4(f.y),dx=d4(f.x),dy=d4(f.y); vec3 s=vec3(0.);
+  for(int j=0;j<4;j++){ float y=float(j)-1.; vec4 r=vec4(tx(i+vec2(-1.,y)),tx(i+vec2(0.,y)),tx(i+vec2(1.,y)),tx(i+vec2(2.,y)));
+    float a=dot(r,wx),b=dot(r,dx); float u=j==0?wy.x:j==1?wy.y:j==2?wy.z:wy.w, v=j==0?dy.x:j==1?dy.y:j==2?dy.z:dy.w; s+=vec3(a*u,b*u,a*v); }
+  return s; }
+float wide(vec2 c){ c=c/2.5-.5; vec2 i=floor(c),f=c-i; vec4 wx=w4(f.x),wy=w4(f.y); float s=0.;
+  for(int j=0;j<4;j++){ float y=float(j)-1.; vec4 r=min(vec4(tx((i+vec2(-1.,y)+.5)*2.5),tx((i+vec2(0.,y)+.5)*2.5),tx((i+vec2(1.,y)+.5)*2.5),tx((i+vec2(2.,y)+.5)*2.5)),1.); s+=dot(r,wx)*(j==0?wy.x:j==1?wy.y:j==2?wy.z:wy.w); }
+  return s; }
+float box(vec2 p,vec2 c,vec2 b,float s){ vec2 d=abs(p-c)-b; return 1.-smoothstep(-s,s,max(d.x,d.y)); }
 void main(){
-  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.y; float e=1.6/R.y;
-  r0=spill(T); S=mix(.017,.034,smoothstep(.04,.6,r0)); float l=way(p);
-  if(l>r0+.72){ gl_FragColor=vec4(0.); return; }                             // no paint here
-  // it soaks in where it has been longest, and the page comes through
-  float u=clamp((T-1.78)/.9,0.,1.), film=1.; if(u>0.) film=1.-smoothstep(0.,.42,u*(M*1.12+.62)-l-.12*n2(p*vec2(23.,9.))+.02);
-  if(film<=0.){ gl_FragColor=vec4(0.); return; }
-  float s0=r0-l; bool deep=s0>.31; any_=false; if(!deep&&p.y>B.y-.06) gather(p);
-  if(!any_&&s0<-.08){ gl_FragColor=vec4(0.); return; }
-  float q=paint(p,deep), a=0., sh=0.; vec2 g=vec2(0.);
-  if(q>-.0016){ g=vec2(paint(p+vec2(e,0.),deep)-q,paint(p+vec2(0.,e),deep)-q)/e; a=clamp(.5+q/max(length(g)*1.3/R.y,1e-6)*.5,0.,1.); }
-  if(a<1.) sh=smoothstep(-.0026,.0006,paint(p-vec2(.004,.011),false))*(.30-.1*D);   // soft shadow on the page behind
+  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y), c=vec2((p.x-B.x)*K*X,p.y*K)+vec2(A0,A1); vec3 s=surf(c); s.y*=X; float h=s.x;
+  float px=length(s.yz)*K, a=D>0.? smoothstep(.07,.46,h)*(1.-smoothstep(.62,.97,D)) : clamp((h-.10)/max(px*1.5,1e-5)+.5,0.,1.), sh=0.;
+  if(a<1.&&D<=0.) sh=smoothstep(.02,.8,wide(c-vec2(1.*X,2.6)))*.36;
   if(a<=0.){ gl_FragColor=vec4(0.,0.,0.,sh); return; }
-  float z=sqrt(max(q,0.)+1e-7); vec3 n=normalize(vec3(-g*.5,z*.92));
-  vec3 r=vec3(2.*n.z*n.xy,2.*n.z*n.z-1.);
-  float fr=.045+.955*pow(1.-clamp(n.z,0.,1.),5.);
-  vec3 c=vec3(.0195,.0195,.0215)+room(r)*(.42+.58*fr);
-  c+=vec3(.93,.94,.95)*pow(1.-clamp(n.z,0.,1.),3.2)*.34*(1.-D);           // the light page shows in the very edge
-  c=1.-exp(-c*1.25); c+=(h1(gl_FragCoord.x*1.7+gl_FragCoord.y*91.3)-.5)/255.;
-  gl_FragColor=vec4(c*a,a+(1.-a)*sh)*film; }`;
-  const LEN=2.68, COVER=1.78; let G=null, bad=false, live=null;
-  // The picture program is prepared when the pointer or finger reaches the button, so the click starts at once.
-  function make(){ if(G||bad) return G;
+  vec3 n=normalize(vec3(-s.yz*vec2(3.4,2.7),1.)); vec3 r=vec3(2.*n.z*n.xy,2.*n.z*n.z-1.); float e=1.-n.z, fr=.05+.95*e*e*e*e*e, up=-r.y;
+  float l=.012+.05*smoothstep(-.5,1.,up);                                              // a dim room, lighter above
+  l+=.34*smoothstep(-.12,1.05,dot(r.xy,vec2(-.93,-.37)))+.07*smoothstep(-.05,.5,r.x);     // and lighter towards the windows, so every fold shows
+  l+=box(r.xy,vec2(-.46,-.50),vec2(.27,.27),.17)*(.5+.6*smoothstep(.1,-.9,r.y));       // one big soft window
+  l+=.42*box(r.xy,vec2(.64,-.22),vec2(.05,.46),.10);                                   // a narrow one on the other side
+  l+=.10*box(r.xy,vec2(.05,.74),vec2(.5,.08),.18);
+  float k=.013+l*(.52+.48*fr)+(D>0.?0.:.26*e*e*e); k=1.-exp(-k*1.25);
+  k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
+  gl_FragColor=vec4(vec3(k*.985,k*.99,k)*a,a+(1.-a)*sh); }`;
+  const OUT=.98; let G=null, bad=false, live=null, img=null;
+  const load=()=>{ if(!img){ img=new Image(); img.decoding='async'; img.src=HERE+'img/paint.webp'; } return img; };
+  // The program is prepared when the pointer or finger reaches the button, so the click starts at once.
+  function make(){ load(); if(G||bad) return G;
     const c=document.createElement('canvas'); c.id='drip'; c.setAttribute('aria-hidden','true'); c.width=c.height=2;
     const gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
     if(!gl||!(gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)||{}).precision){ bad=true; return null; }
-    const wait=gl.getExtension('KHR_parallel_shader_compile'), P=gl.createProgram();
-    [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]].forEach(([t,x])=>{ const h=gl.createShader(t); gl.shaderSource(h,x); gl.compileShader(h); gl.attachShader(P,h); }); gl.linkProgram(P);
+    const wait=gl.getExtension('KHR_parallel_shader_compile'), P=[FS1,FS2].map(f=>{ const p=gl.createProgram(); [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,f]].forEach(([t,x])=>{ const h=gl.createShader(t); gl.shaderSource(h,x); gl.compileShader(h); gl.attachShader(p,h); }); gl.bindAttribLocation(p,0,'a'); gl.linkProgram(p); return p; });
     c.addEventListener('webglcontextlost',()=>{ if(live) live(); G=null; });
-    G={c,gl,P,u:null,done:()=>!wait||gl.getProgramParameter(P,wait.COMPLETION_STATUS_KHR)}; return G; }
-  function ready(){ const {gl,P}=G; if(G.u) return true; if(!gl.getProgramParameter(P,gl.LINK_STATUS)){ bad=true; return false; }
-    gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); const a=gl.getAttribLocation(P,'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    G.u={}; ['R','B','T','M','D'].forEach(k=>G.u[k]=gl.getUniformLocation(P,k)); return true; }
+    G={c,gl,P,u:null,done:()=>(img.complete)&&(!wait||P.every(p=>gl.getProgramParameter(p,wait.COMPLETION_STATUS_KHR)))}; return G; }
+  function ready(){ const {gl,P}=G; if(G.u) return true; if(!img.naturalWidth||!P.every(p=>gl.getProgramParameter(p,gl.LINK_STATUS))){ bad=true; return false; }
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const tex=()=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(x=>gl.texParameteri(gl.TEXTURE_2D,...x)); return t; };
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    G.sim=tex(); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img); G.now=tex(); G.fb=gl.createFramebuffer();
+    G.u=P.map((p,i)=>{ const o={}; (i?['G','R','Z','B','K','X','D','A0','A1']:['P','O','F','Q']).forEach(k=>o[k]=gl.getUniformLocation(p,k)); return o; }); return true; }
+  // Everything that depends on the window: how big the dots are, which part of the simulation is seen, how long it takes.
+  function set(x,y,W,H,k0){ const {gl,c,P,u}=G, m=x>W/2?1:-1, l=m>0?x:W-x, r=W-l, K=Math.min((W<700?300:225)/H,384/l,228/r);
+    const d=Math.min(devicePixelRatio||1,2,Math.sqrt(3e6/(W*H)))*k0; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d));
+    const x0=Math.max(0,Math.floor(XB-l*K)-3), x1=Math.min(NX,Math.ceil(XB+r*K)+3), y0=-6, rows=Math.ceil(H*K+YB-y*K)+4, w=x1-x0, h=rows-y0, S=c.width/W;
+    gl.bindTexture(gl.TEXTURE_2D,G.now); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.bindFramebuffer(gl.FRAMEBUFFER,G.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,G.now,0);
+    gl.useProgram(P[0]); gl.uniform1i(u[0].P,0); gl.uniform2f(u[0].O,x0,y0); gl.useProgram(P[1]); gl.uniform1i(u[1].G,0);
+    gl.uniform2f(u[1].R,c.width,c.height); gl.uniform2f(u[1].Z,w,h); gl.uniform2f(u[1].B,x*S,y*S); gl.uniform1f(u[1].K,K/S); gl.uniform1f(u[1].X,m); gl.uniform1f(u[1].A0,XB-x0); gl.uniform1f(u[1].A1,YB-y*K-y0);
+    const q=ROWS.findIndex(v=>v>=rows), at=(M,e)=>{ const a=M[q<0?7:q]; return a[Math.min(a.length-1,Math.max(0,Math.ceil((e*K+2)/16)-1))]; }, full=Math.max(at(ML,l),at(MR,r))+3;
+    return {w,h,full,cover:W<700?1.7:2.1}; }
+  function draw(v,f,q){ const {gl,c,P,u}=G; gl.bindFramebuffer(gl.FRAMEBUFFER,G.fb); gl.viewport(0,0,v.w,v.h); gl.useProgram(P[0]); gl.bindTexture(gl.TEXTURE_2D,G.sim); gl.uniform1f(u[0].F,f); gl.uniform1f(u[0].Q,q); gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,c.width,c.height); gl.useProgram(P[1]); gl.bindTexture(gl.TEXTURE_2D,G.now); gl.uniform1f(u[1].D,q); gl.drawArrays(gl.TRIANGLES,0,3); }
   // cover() changes the colours while nothing of the page can be seen. Returns false when this screen can't draw paint.
   function run(x,y,cover){ if(live) live(); if(!make()||G.gl.isContextLost()) return false;
-    const {c,gl}=G; let k=1, t=.05, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, u=null; const t0=performance.now();
+    const c=G.c; let k=1, t=.03, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, v=null; const t0=performance.now();
     const flip=()=>{ if(!did){ did=true; cover(); } }, stop=()=>{ cancelAnimationFrame(raf); live=null; flip(); c.remove(); c.width=c.height=2; };
-    const fit=()=>{ const d=Math.min(devicePixelRatio||1,2,Math.sqrt(2e6/(W*H)))*k; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d)); gl.viewport(0,0,c.width,c.height); gl.uniform2f(u.R,c.width,c.height); };
     const frame=now=>{
-      if(!u){ if(!G||!G.done()&&now-t0<1200){ if(!G) return stop(); raf=requestAnimationFrame(frame); return; }
-        if(!ready()) return stop(); u=G.u; document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); fit(); gl.uniform2f(u.B,x/H,y/H); gl.uniform1f(u.M,Math.hypot(Math.max(x,W-x),Math.max(y,H-y)*.84)/H); }
+      if(!v){ if(!G||!G.done()&&now-t0<1500){ if(!G) return stop(); raf=requestAnimationFrame(frame); return; }
+        if(!img.complete||!ready()) return stop(); document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); v=set(x,y,W,H,k); }
       const dt=last?now-last:16; last=now; t+=Math.min(dt,k<.3?160:50)/1000;   // a late frame waits, the paint never jumps
-      if(t>=LEN) return stop();
-      if(++n>2&&dt>34&&k>.25&&++slow>1){ k*=.6; slow=0; fit(); }                 // a slow screen gets a softer, lighter picture
-      if(t>=COVER&&!did){ flip(); last=0; }
-      gl.uniform1f(u.T,t); gl.uniform1f(u.D,did?1:0); gl.drawArrays(gl.TRIANGLES,0,3); raf=requestAnimationFrame(frame); };
+      if(t>=v.cover+OUT) return stop();
+      if(++n>2&&dt>34&&k>.25&&++slow>1){ k*=.6; slow=0; v=set(x,y,W,H,k); }     // a slow screen gets a softer, lighter picture
+      if(t>=v.cover&&!did){ flip(); last=0; }
+      draw(v,Math.min(t/v.cover,1)*v.full+(did?(t-v.cover)*60:0),did?Math.max(t-v.cover,.001):0); raf=requestAnimationFrame(frame); };
     live=stop; raf=requestAnimationFrame(frame); return true; }
-  return {make,run,stop:()=>live&&live()};
+  return {make,load,run,stop:()=>live&&live()};
 })();
 
 /* ── TOP BAR: DARK MODE, AND THE MOVEMENT SWITCH ───────────────────── */
@@ -635,5 +623,7 @@ void main(){
       if(dark&&!window.CALM&&DRIP.run(r.left+r.width/2,r.top+r.height/2,()=>paint(true))) return;
       if(document.startViewTransition&&!window.CALM) document.startViewTransition(()=>paint(dark)); else paint(dark); });
     if(!window.CALM) ['pointerenter','pointerdown','focus'].forEach(e=>b.addEventListener(e,()=>{ if(R.dataset.theme!=='dark') DRIP.make(); },{passive:true})); });
+  // the paint is a small file: it comes last, when the page is done, and not on a line that saves data
+  if(!window.CALM&&R.dataset.theme!=='dark'&&!(navigator.connection&&navigator.connection.saveData)) addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>DRIP.load()),2500));
   if(R.classList.contains('rm')){ const b=document.createElement('button'); b.type='button'; b.id='mot'; b.textContent=T(window.CALM?'Turn motion on':'Turn motion off'); b.addEventListener('click',()=>{ save('motion',window.CALM?'on':'off'); location.reload(); }); document.body.append(b); }
 })();
