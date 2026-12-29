@@ -740,10 +740,10 @@ body:has(.cr.lab)>.cd,body:has(.cr.lab)>svg[style*="mix-blend-mode"]{opacity:0}
 .q{display:inline-flex;align-items:center;gap:11px;max-width:100%;min-height:calc(var(--fs)*.27);padding:0 26px 0 calc(var(--fs)*.4);white-space:nowrap;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 34px -16px rgba(0,0,0,.45);font:400 clamp(14px,1.4vw,21px)/1.2 'Inter',sans-serif;color:#2b2b2d}
 .res{margin-top:14px;max-width:27em;font:400 15.5px/1.5 'Inter',sans-serif;color:#3d3d3f}.res b{font-weight:600;color:var(--text)}.res a{color:var(--text);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:900px) and (orientation:portrait),(max-width:600px){
-  .ty-in{height:2.2em}.ty-a{width:2.49em}
-  .ty-b{left:0;top:.837em;width:2.7065em;font-size:.92em}
-  .ty-c{left:0;top:1.525em;width:2.49em}
-  .ty-1{left:4.05em;top:1.08em;font-size:.4em}.ty-2{left:2.4em;top:3.76em;font-size:.34em}
+  .ty-in{height:2.325em}.ty-a{width:2.49em}
+  .ty-b{left:0;top:.897em;width:2.7065em;font-size:.92em}
+  .ty-c{left:0;top:1.65em;width:2.49em}
+  .ty-1{left:1.05em;top:1.42em;font-size:.39em;rotate:-6deg}.ty-2{left:2.42em;top:4.27em;font-size:.34em;rotate:-3.5deg}
   .fnd{margin:calc(var(--fs)*.015) 0 0}.q{min-height:calc(var(--fs)*.31);padding:0 16px 0 calc(var(--fs)*.41);font-size:clamp(12.5px,calc(var(--fs)*.1),21px)}.res{margin-top:11px;font-size:clamp(14px,3.6vw,21px);line-height:1.45}
 }
 /* the opening: put together, filled in, written, searched for */

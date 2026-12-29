@@ -422,8 +422,9 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
     // the glass comes in from the right, and each letter it passes is found
     const k=ease((t-1350)/950), end=C.W+.5, x=t<2300?end+(-.1-end)*ease((t-1350)/620):rest[0], p=t<1970?[x,.3375+Math.sin(k*7)*.05]:[-.1+(rest[0]+.1)*back((t-1970)/420),.3375];
     look(p); C.sets[0].forEach((e,i)=>{ const c=C.x[i]+C.w[i]/2; if(p[0]<c+.1&&t>1350) e._f=1; e.style.opacity=e._f?1:.13; }); lens.style.opacity=t>1350?1:0;
-    lay(A); if(t>2450){ done=true; [A,B,C].forEach(r=>{ r.g.fill(1); r.sets.forEach(s=>s.forEach(e=>{ e.style.opacity=e.style.transform=''; })); lay(r); }); lens.style.opacity=''; look(rest); wake(); }
+    lay(A); if(t>2450) finish();
   }
+  function finish(){ done=true; [A,B,C].forEach(r=>{ r.g.fill(1); r.sets.forEach(s=>s.forEach(e=>{ e.style.opacity=e.style.transform=''; })); lay(r); }); lens.style.opacity=''; look(rest); wake(); }
   // 2. Letters swell where the finger or the pointer is, and a slow wave runs through them now and then
   let ptr=null, wave=null;
   function live2(now){
@@ -445,7 +446,7 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
   function swap(){ if(!idle()) return; n=(n+1)%im.length; next.style.setProperty('--im',im[n].replace('img/',new URL('img/',location.href).href)); next.style.visibility='';
     next.animate([{clipPath:'inset(-10% 100% -10% 0)'},{clipPath:'inset(-10% 0 -10% 0)'}],{duration:720,easing:'cubic-bezier(.6,0,.2,1)'}).onfinish=()=>{ front.style.setProperty('--im',next.style.getPropertyValue('--im')); requestAnimationFrame(()=>next.style.visibility='hidden'); }; }
   const start=()=>{
-    H.classList.add('go'); if(!live()||hero.classList.contains('late')){ H.classList.add('now'); done=true; size(); } else { on=true; requestAnimationFrame(tick); }
+    H.classList.add('go'); if(!live()||hero.classList.contains('late')){ H.classList.add('now'); done=true; size(); } else { on=true; requestAnimationFrame(tick); setTimeout(()=>{ if(!done){ H.classList.add('now'); finish(); } },3400); } // a slow phone gets the finished words, not a half-empty page
     if(!live()) return;
     setTimeout(()=>im.slice(1).forEach(u=>{ new Image().src=u.slice(4,-1); }),2600); setInterval(swap,3200); setInterval(()=>{ if(idle()&&!ptr){ wave=performance.now(); wake(); } },6400);
     const where=e=>{ ptr={r:all.map(r=>{ const b=r.el.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/r.f]; })}; wake(); }; let off=0;
