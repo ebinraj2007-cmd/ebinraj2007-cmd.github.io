@@ -576,7 +576,7 @@ body:has(.show:hover,.bxs:hover,.reel-f:hover,.seov-f:hover)>svg[style*="mix-ble
 .hero{display:flex;flex-direction:column}
 .hero .hx{position:relative;z-index:5;padding-top:112px}
 .hero h1{font:700 clamp(41px,6.4vw,94px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:var(--text)}
-.hero h1 span{color:#737376}
+.hero h1>span:not(.w){color:#737376}
 .hero .hx>p{margin-top:24px;max-width:35em;font:400 clamp(17px,1.4vw,20px)/1.5 'Inter',sans-serif;color:#3d3d3f}
 .hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hb a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid transparent;border-radius:999px;font:500 16px/1 'Inter',sans-serif;transition:background .2s,border-color .2s}
@@ -660,3 +660,47 @@ body:has(.show:hover,.bxs:hover,.reel-f:hover,.seov-f:hover)>svg[style*="mix-ble
 .mm-w{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--text);color:#fff;font:500 17px/1 'Inter',sans-serif}
 @media(prefers-reduced-motion:no-preference){.mm[open]{animation:mm .22s ease-out}@keyframes mm{from{opacity:0;transform:translateY(-10px)}}}
 body:has(.flm:hover,.app:hover)>svg[style*="mix-blend-mode"]{opacity:0}
+
+/* ── MOTION: only with .mo (never when less movement is asked for) ─── */
+body{overflow-x:clip}nav{position:relative}
+.mo .hero-pin{position:relative;height:calc(var(--hh,100svh) + var(--pin,90svh))}
+.mo .hero{position:sticky;top:var(--ht,0px);--p:0;--q:0}
+.mo .hero .hx{opacity:calc(1 - var(--q)*2.1);transform:translateY(calc(var(--q)*-130px))}
+.mo .hero.gone .hx{pointer-events:none}
+.mo .hero .mtn{transform:translateY(calc(var(--p)*58%))}
+.mo .rise{perspective:1500px;perspective-origin:50% 30%}
+.mo .rise figure{transform-origin:50% 100%;--r:0deg;--w:0deg;transform:translate3d(calc(var(--p)*var(--dx,0)*1px),calc(var(--p)*var(--dy,0)*1px),0) rotateZ(calc((1 - var(--p))*var(--r))) rotateX(calc((1 - var(--p))*20deg)) rotateY(calc(var(--p)*var(--w))) scale(calc(1 + var(--p)*var(--g,0)))}
+.mo .rise .r1{--r:-5deg;--w:20deg}.mo .rise .r3{--r:5deg;--w:-20deg}.mo .rise .ph{--w:-9deg}
+@media(max-width:680px){.mo .rise .r1{--w:4deg}.mo .rise .r3{--w:-4deg}}
+.mo .rise figure{animation:none}
+.mo.sk-done .rise .r2{animation:stand 1.15s cubic-bezier(.2,1.18,.32,1) .1s backwards}
+.mo.sk-done .rise .r1{animation:stand 1.15s cubic-bezier(.2,1.18,.32,1) .26s backwards}
+.mo.sk-done .rise .r3{animation:stand 1.15s cubic-bezier(.2,1.18,.32,1) .34s backwards}
+.mo.sk-done .rise .ph{animation:stand 1.1s cubic-bezier(.2,1.3,.32,1) .56s backwards}
+@keyframes stand{from{transform:translateY(120px) rotateX(82deg) scale(.86)}}
+.mo.sk-done .hero h1 .w>span{animation:word .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*55ms) backwards}
+@keyframes word{from{transform:translateY(105%) rotate(4deg)}}
+/* headings: each word comes up from behind a line */
+.mo .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .06em .16em;margin:-.08em -.06em -.16em}
+.mo .w>span{display:inline-block;transform-origin:0 100%}
+.mo .sx.rv,.mo .rv.sx.in{opacity:1;transform:none;transition:none}
+.mo .hd .w>span{transform:translateY(112%) rotate(5deg);transition:transform .85s cubic-bezier(.2,.8,.2,1) calc(var(--i)*60ms)}
+.mo .hd.m-on .w>span{transform:none}
+.mo .whead.sx .lbl{opacity:0;transition:opacity .7s .35s}.mo .whead.sx.m-on .lbl{opacity:1}
+/* big lines light up word by word */
+.mo .lit .w{overflow:visible}.mo .lit .w>span{opacity:calc(.13 + clamp(0,var(--v,0)*(var(--n) + 1) - var(--i),1)*.87)}
+/* films and pictures stand up from lying flat */
+.mo .m-st:not(.m-done){transform-origin:50% 32%;will-change:transform;transform:perspective(1300px) rotateX(calc((1 - var(--v,0))*58deg)) scale(calc(.8 + var(--v,0)*.2))}
+.mo .m-sl3:not(.m-done),.mo .m-sr3:not(.m-done){will-change:transform;transform:perspective(1300px) translate3d(calc((1 - var(--v,0))*var(--sd)*9%),calc((1 - var(--v,0))*90px),0) rotateY(calc((1 - var(--v,0))*var(--sd)*-34deg)) rotateX(calc((1 - var(--v,0))*16deg)) scale(calc(.86 + var(--v,0)*.14))}
+.mo .m-sl3{--sd:-1}.mo .m-sr3{--sd:1}
+.mo .sites,.mo .seo{overflow-x:clip}
+/* the green section opens up from a card */
+.mo .apps:not(.m-done){clip-path:inset(calc((1 - var(--v,0))*30px) calc((1 - var(--v,0))*7%) 0 round calc((1 - var(--v,0))*48px))}
+/* small things stand up one after another */
+.mo .m-up{opacity:0;transform:perspective(900px) translateY(70px) rotateX(58deg) scale(.94);transform-origin:50% 100%}
+.mo .m-up.m-on{opacity:1;transform:none;transition:opacity .35s ease-out var(--d,0ms),transform .8s cubic-bezier(.2,1.12,.32,1) var(--d,0ms)}
+.mo .m-in{opacity:0;transform:translateX(46px)}.mo .m-in.m-on{opacity:1;transform:none;transition:opacity .45s ease-out var(--d,0ms),transform .7s cubic-bezier(.2,.85,.25,1) var(--d,0ms)}
+.mo .m-pop{opacity:0;transform:translateY(26px) scale(.7)}.mo .m-pop.m-on{opacity:1;transform:none;transition:opacity .25s ease-out var(--d,0ms),transform .55s cubic-bezier(.2,1.5,.4,1) var(--d,0ms)}
+.seol dt{font-variant-numeric:tabular-nums}
+/* the name at the end rises letter by letter */
+.mo .fname div .w{overflow:visible;padding:0;margin:0}.mo .fname div .w>span{transform:translateY(calc((1 - clamp(0,var(--v,0)*2.2 - var(--i)*.16,1))*105%))}
