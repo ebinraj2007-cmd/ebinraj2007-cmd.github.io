@@ -391,69 +391,69 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
 })();
 
 /* ── THE BIG WORDS ─────────────────────────────────────────────────────
-   One stretchable font: each letter has its own width, and a row always adds up to the same length. */
+   One variable font: every letter has its own width and weight, and a row always adds up to the same length. */
 (function(){
   const H=document.querySelector('.ty'); if(!H) return;
   const root=document.documentElement, hero=H.closest('.hero'), live=()=>root.classList.contains('mo');
-  // how wide each letter is at six widths, thin and heavy, in em
-  const ADV={B:[[0.085,0.266,0.447,0.628,0.809,0.991],[0.372,0.517,0.661,0.806,0.952,1.097]],U:[[0.095,0.283,0.471,0.659,0.847,1.035],[0.372,0.525,0.678,0.831,0.984,1.137]],I:[[0.05,0.11,0.17,0.23,0.289,0.349],[0.187,0.252,0.318,0.383,0.448,0.513]],L:[[0.07,0.216,0.361,0.507,0.653,0.799],[0.254,0.373,0.493,0.613,0.733,0.853]],D:[[0.081,0.257,0.432,0.607,0.782,0.958],[0.37,0.513,0.656,0.799,0.942,1.085]],W:[[0.163,0.406,0.648,0.89,1.133,1.375],[0.609,0.809,1.01,1.21,1.41,1.61]],E:[[0.071,0.241,0.411,0.581,0.751,0.921],[0.251,0.393,0.535,0.677,0.82,0.962]],S:[[0.088,0.26,0.431,0.603,0.774,0.946],[0.375,0.52,0.664,0.809,0.955,1.1]],T:[[0.074,0.249,0.425,0.6,0.775,0.951],[0.31,0.462,0.614,0.765,0.917,1.069]],F:[[0.073,0.231,0.388,0.546,0.704,0.861],[0.25,0.376,0.501,0.626,0.751,0.877]],O:[[0.087,0.287,0.487,0.687,0.887,1.087],[0.368,0.52,0.673,0.825,0.978,1.13]],N:[[0.106,0.286,0.467,0.648,0.829,1.009],[0.48,0.636,0.791,0.947,1.103,1.258]]};
-  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), at=(t,w)=>{ const p=w*5,k=Math.min(4,p|0); return t[k]+(t[k+1]-t[k])*(p-k); };
-  const adv=(c,w,g)=>{ const t=ADV[c]; return at(t[0],w)+(at(t[1],w)-at(t[0],w))*g; };
-  const row=(q,gap,base)=>{ const el=H.querySelector(q), sets=[...el.querySelectorAll('.ty-l')].map(l=>[...l.children]); return {el,sets,gap,ch:sets[0].map(i=>i.textContent),base,b:base.map(()=>0),g:base.map(()=>1),x:[],w:[],W:1}; };
-  const A=row('.ty-a',-.012,[1,1,1.5,1,1.3,1,1.1]), B=row('.ty-b',.006,[1,1.15,1.1,1.1,1.2,1,1.15]), C=row('.ty-c',-.012,[1,1.12,1,1,1]), all=[A,B,C], lens=H.querySelector('.lens'), glass=lens.querySelector('.ty-l');
-  const Z=1.22; let rest=[1,.3375], lp=null;
+  // how wide each letter is, in em: rows are weights 200, 400, 600, 800, columns are widths 75 to 125
+  const ADV={"I":[[0.163,0.195,0.226,0.204,0.182],[0.186,0.22,0.253,0.238,0.222],[0.21,0.245,0.28,0.271,0.263],[0.233,0.27,0.307,0.305,0.303]],"b":[[0.344,0.468,0.592,0.616,0.64],[0.38,0.495,0.61,0.638,0.665],[0.416,0.522,0.627,0.659,0.691],[0.452,0.549,0.645,0.681,0.716]],"u":[[0.354,0.468,0.581,0.604,0.626],[0.388,0.494,0.601,0.627,0.654],[0.423,0.521,0.62,0.651,0.681],[0.457,0.548,0.64,0.675,0.709]],"i":[[0.149,0.178,0.207,0.188,0.169],[0.172,0.203,0.233,0.221,0.208],[0.196,0.228,0.26,0.254,0.248],[0.219,0.253,0.286,0.287,0.287]],"l":[[0.149,0.178,0.207,0.188,0.169],[0.172,0.203,0.233,0.221,0.208],[0.196,0.228,0.26,0.254,0.248],[0.219,0.253,0.286,0.287,0.287]],"d":[[0.344,0.468,0.592,0.616,0.64],[0.38,0.495,0.61,0.638,0.666],[0.416,0.522,0.627,0.659,0.691],[0.452,0.549,0.645,0.681,0.717]],"w":[[0.472,0.598,0.724,0.771,0.818],[0.514,0.613,0.711,0.779,0.848],[0.569,0.67,0.771,0.826,0.881],[0.624,0.727,0.831,0.873,0.915]],"e":[[0.324,0.445,0.565,0.59,0.615],[0.354,0.446,0.538,0.593,0.648],[0.389,0.475,0.561,0.614,0.666],[0.425,0.505,0.585,0.635,0.684]],"s":[[0.288,0.391,0.494,0.517,0.539],[0.326,0.418,0.509,0.537,0.564],[0.364,0.444,0.525,0.557,0.59],[0.402,0.471,0.54,0.578,0.615]],"t":[[0.163,0.247,0.33,0.33,0.33],[0.198,0.279,0.359,0.365,0.37],[0.234,0.311,0.389,0.4,0.411],[0.269,0.344,0.418,0.435,0.451]],".":[[0.124,0.147,0.17,0.156,0.142],[0.145,0.166,0.188,0.182,0.176],[0.165,0.185,0.205,0.208,0.211],[0.186,0.204,0.223,0.234,0.245]],"f":[[0.157,0.237,0.316,0.31,0.304],[0.204,0.254,0.303,0.325,0.346],[0.244,0.294,0.345,0.362,0.38],[0.284,0.335,0.386,0.4,0.415]],"o":[[0.337,0.463,0.589,0.615,0.64],[0.37,0.482,0.594,0.625,0.655],[0.404,0.502,0.6,0.635,0.671],[0.437,0.521,0.605,0.646,0.686]],"n":[[0.354,0.468,0.581,0.604,0.626],[0.388,0.494,0.6,0.627,0.653],[0.423,0.521,0.62,0.65,0.681],[0.457,0.548,0.639,0.674,0.708]]," ":[[0.239,0.239,0.239,0.239,0.239],[0.214,0.221,0.229,0.229,0.229],[0.188,0.203,0.218,0.218,0.218],[0.163,0.185,0.208,0.208,0.208]]}, LS=-.055;
+  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), out=t=>1-Math.pow(1-cl(t),4), ease=t=>{ t=cl(t); return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
+  const adv=(c,w,g)=>{ const t=ADV[c], y=cl((g-200)/200,0,2.999), r=y|0, x=cl(w*4,0,3.999), k=x|0, m=q=>q[k]+(q[k+1]-q[k])*(x-k); return m(t[r])+(m(t[r+1])-m(t[r]))*(y-r); };
+  const row=q=>{ const el=H.querySelector(q), sets=[...H.querySelectorAll(q+' .ty-l')].map(l=>[...l.children]); return {el,l:el.querySelector('.ty-l'),sets,ch:sets[0].map(i=>i.textContent),b:sets[0].map(()=>0),g:sets[0].map(()=>600),x:[],w:[],W:1,f:1}; };
+  const A=row('.ty-a'), B=row('.ty-b'), C=row('.ty-c'), all=[A,B,C], lens=H.querySelector('.lens'), glass=[...lens.querySelectorAll('.ty-l')], Z=[.94,1.09], MID=.615;
+  let rest=[.62,MID], lp=null;
   function lay(r){
-    let lo=0, hi=1.6; const wid=k=>r.ch.map((c,i)=>c?cl(k*r.base[i]*(1+r.b[i])):0), len=w=>w.reduce((s,x,i)=>s+(r.ch[i]?adv(r.ch[i],x,1)+r.gap:.13),0)-r.gap;
-    for(let n=0;n<15;n++){ const m=(lo+hi)/2; len(wid(m))>r.W?hi=m:lo=m; }
-    const w=wid(lo); let x=0; r.ch.forEach((c,i)=>{ r.x[i]=x; r.w[i]=c?adv(c,w[i],1):.13; x+=r.w[i]+(c?r.gap:0); if(!c) return;
-      const v=`'wdth' ${(50+100*w[i]).toFixed(1)},'wght' ${Math.round(100+800*r.g[i])}`; r.sets.forEach(s=>{ s[i].style.fontVariationSettings=v; if(r===B) s[i].style.setProperty('--x',r.x[i].toFixed(3)); }); });
-    if(r===C) rest=[r.x[1]+r.w[1]/2,.3375];
+    const gs=r.g.map((g,i)=>g+190*r.b[i]), len=k=>r.ch.reduce((s,c,i)=>s+(c?adv(c,cl(k*(1+.5*r.b[i])),gs[i])+LS:.205),0)-LS; let lo=0, hi=1.4;
+    for(let n=0;n<15;n++){ const m=(lo+hi)/2; len(m)>r.W?hi=m:lo=m; }
+    let x=0; r.ch.forEach((c,i)=>{ const w=cl(lo*(1+.5*r.b[i])); r.x[i]=x; r.w[i]=c?adv(c,w,gs[i]):.205; x+=r.w[i]+(c?LS:0); if(!c) return;
+      const v=`'wdth' ${(75+50*w).toFixed(1)},'wght' ${Math.round(gs[i])}`; r.sets.forEach(s=>s[i].style.fontVariationSettings=v); });
+    if(r===C) rest=[r.x[1]+r.w[1]/2,MID];
   }
-  function look(p){ lp=p; lens.style.setProperty('--lx',p[0].toFixed(4)+'em'); lens.style.setProperty('--ly',p[1].toFixed(4)+'em'); glass.style.transform=`translate(${(.37-p[0]*Z).toFixed(4)}em,${(.37-(p[1]+.1025)*Z).toFixed(4)}em) scale(${Z})`; }
-  function size(){ all.forEach(r=>{ const f=parseFloat(getComputedStyle(r.el).fontSize); r.W=r.el.clientWidth/f; r.f=f; lay(r); }); B.el.style.setProperty('--bw',B.W.toFixed(3)+'em'); look(rest); }
+  function look(p){ lp=p; lens.style.setProperty('--lx',p[0].toFixed(4)+'em'); lens.style.setProperty('--ly',p[1].toFixed(4)+'em'); glass.forEach((g,i)=>g.style.transform=`translate(${(.37-p[0]*Z[i]).toFixed(4)}em,${(.37-p[1]*Z[i]).toFixed(4)}em) scale(${Z[i]})`); }
+  function size(){ all.forEach(r=>{ r.f=parseFloat(getComputedStyle(r.l).fontSize); r.W=r.el.clientWidth/r.f; lay(r); }); look(rest); }
   size();
 
   // 1. The opening
-  const back=t=>{ t=cl(t)-1; return 1+t*t*(2.4*t+1.4); }, out=t=>1-Math.pow(1-cl(t),3), ease=t=>{ t=cl(t); return t*t*(3-2*t); };
   let t0=0, done=false, on=false;
+  const rise=(r,t,from,step,dur)=>r.ch.forEach((c,i)=>{ if(!c) return; const k=(t-from-i*step)/dur, y=k<1?`translateY(${((1-out(k))*96).toFixed(2)}%)`:''; r.sets.forEach(s=>s[i].style.transform=y); r.g[i]=200+400*ease(k*.95+.02); });
   function open(t){
-    A.sets[0].forEach((e,i)=>{ if(!A.ch[i]) return; const k=(t-60-i*75)/520; A.g[i]=out(k*1.05); e.style.opacity=cl(k*5); e.style.transform=k<1?`translateY(${((back(k)-1)*.9).toFixed(3)}em)`:''; });
-    B.sets[0].forEach((e,i)=>{ const k=(t-560-i*55)/480; e.style.opacity=cl(k*4); e.style.transform=k<1?`translateY(${((1-back(k))*.55).toFixed(3)}em)`:''; });
-    // the glass comes in from the right, and each letter it passes is found
-    const k=ease((t-1350)/950), end=C.W+.5, x=t<2300?end+(-.1-end)*ease((t-1350)/620):rest[0], p=t<1970?[x,.3375+Math.sin(k*7)*.05]:[-.1+(rest[0]+.1)*back((t-1970)/420),.3375];
-    look(p); C.sets[0].forEach((e,i)=>{ const c=C.x[i]+C.w[i]/2; if(p[0]<c+.1&&t>1350) e._f=1; e.style.opacity=e._f?1:.13; }); lens.style.opacity=t>1350?1:0;
-    lay(A); if(t>2450) finish();
+    rise(A,t,60,48,1250); rise(B,t,620,42,1250); lay(A); lay(B);
+    // the glass crosses the word once, slowly; each letter it passes comes into focus
+    const s=ease((t-1500)/1500), x0=C.W+.22, x=t<3000?x0+(rest[0]-x0)*s:rest[0]; look([x,MID]); lens.style.opacity=cl((t-1500)/260);
+    C.sets[0].forEach((e,i)=>{ if(t>1500&&x<C.x[i]+C.w[i]+.1) e.classList.add('in'); });
+    if(t>3150) finish();
   }
-  function finish(){ done=true; [A,B,C].forEach(r=>{ r.g.fill(1); r.sets.forEach(s=>s.forEach(e=>{ e.style.opacity=e.style.transform=''; })); lay(r); }); lens.style.opacity=''; look(rest); wake(); }
-  // 2. Letters swell where the finger or the pointer is, and a slow wave runs through them now and then
-  let ptr=null, wave=null;
-  function live2(now){
-    let busy=false; const wv=wave&&(now-wave)/1500; if(wv>1) wave=null;
+  function finish(){ done=true; H.classList.add('done'); all.forEach(r=>{ r.g.fill(600); r.sets.forEach(s=>s.forEach(e=>e.style.transform='')); lay(r); }); lens.style.opacity=''; look(rest); wake(); }
+  // 2. Letters grow heavier under the finger or the pointer, and the glass follows it across "found"
+  let ptr=null, wave=0;
+  function move(now){
+    let busy=false; const wv=wave?(now-wave)/2600:0; if(wv>1) wave=0;
     all.forEach((r,n)=>{ let ch=false; r.b.forEach((b,i)=>{ if(!r.ch[i]) return; const c=(r.x[i]+r.w[i]/2)/r.W; let to=0;
-        if(ptr){ const q=ptr.r[n], d=(q[0]-c)/.13, dy=Math.max(0,Math.abs(q[1]-.34)-.34); to=1.25*Math.exp(-d*d)*Math.exp(-dy*dy*14); }
-        else if(wave){ const d=(wv*1.5-.25-(n===2?1-c:c))/.15; to=.7*Math.exp(-d*d); }
-        const nb=b+(to-b)*.17; if(Math.abs(nb-b)>.0012){ r.b[i]=nb; ch=busy=true; } else if(Math.abs(to)<.002&&b){ r.b[i]=0; ch=true; } });
+        if(ptr){ const q=ptr[n], d=(q[0]-c)/.16, dy=Math.max(0,Math.abs(q[1]-.6)-.42); to=Math.exp(-d*d-dy*dy*16); } else if(wave){ const d=(wv*1.7-.35-c)/.2; to=.55*Math.exp(-d*d); }
+        const nb=b+(to-b)*.11; if(Math.abs(nb-b)>.0012){ r.b[i]=nb; ch=busy=true; } else if(to<.002&&b){ r.b[i]=0; ch=true; } });
       if(ch) lay(r); });
-    let to=rest; if(ptr&&ptr.r[2][1]>-.12&&ptr.r[2][1]<.8) to=[cl(ptr.r[2][0]*C.W,.2,C.W-.2),cl(ptr.r[2][1],.24,.44)];
-    const nx=lp[0]+(to[0]-lp[0])*.16, ny=lp[1]+(to[1]-lp[1])*.16; if(Math.abs(nx-lp[0])+Math.abs(ny-lp[1])>.0008){ look([nx,ny]); busy=true; } else if(lp!==to) look(to);
+    let to=rest; if(ptr&&ptr[2][1]>-.1&&ptr[2][1]<1.2) to=[cl(ptr[2][0]*C.W,.25,C.W-.2),cl(ptr[2][1],.5,.7)];
+    const nx=lp[0]+(to[0]-lp[0])*.09, ny=lp[1]+(to[1]-lp[1])*.09; if(Math.abs(nx-lp[0])+Math.abs(ny-lp[1])>.0006){ look([nx,ny]); busy=true; } else if(lp!==to) look(to);
     return busy||!!wave;
   }
-  const tick=now=>{ if(!done){ if(!t0) t0=now; if(hero._q>.12) t0=now-9999; open(now-t0); requestAnimationFrame(tick); return; } if(live2(now)) requestAnimationFrame(tick); else on=false; };
+  const tick=now=>{ if(!done){ if(!t0) t0=now; if(hero._q>.12){ H.classList.add('now'); finish(); return; } open(now-t0); requestAnimationFrame(tick); return; } if(move(now)) requestAnimationFrame(tick); else on=false; };
   const wake=()=>{ if(!on){ on=true; requestAnimationFrame(tick); } };
   const idle=()=>live()&&done&&!document.hidden&&!(hero._q>.1);
-  // 3. The sites inside the letters change
-  const im=['wave','stem','naj','muneera'].map(n=>`url(img/type/${n}.webp)`), [front,next]=B.el.querySelectorAll('.ty-l'); let n=0; next.style.visibility='hidden';
-  function swap(){ if(!idle()) return; n=(n+1)%im.length; next.style.setProperty('--im',im[n].replace('img/',new URL('img/',location.href).href)); next.style.visibility='';
-    next.animate([{clipPath:'inset(-10% 100% -10% 0)'},{clipPath:'inset(-10% 0 -10% 0)'}],{duration:720,easing:'cubic-bezier(.6,0,.2,1)'}).onfinish=()=>{ front.style.setProperty('--im',next.style.getPropertyValue('--im')); requestAnimationFrame(()=>next.style.visibility='hidden'); }; }
+  // 3. The picture changes from one real site to the next
+  const S=[['wave','Wave Fest'],['naj','NAJ Computer Trading'],['stem','Stem by Stem'],['muneera','Muneera']], P=[...H.querySelectorAll('.pn-i')], cap=H.querySelector('.pn-c'); let n=0, top=0;
+  P[1].style.visibility='hidden';
+  function swap(){ if(!idle()) return; n=(n+1)%S.length; const was=P[top], now=P[top^=1], im=now.firstElementChild; im.src='img/type/'+S[n][0]+'.webp';
+    (im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{ was.style.zIndex=0; now.style.zIndex=1; now.style.visibility=''; const o={duration:1500,easing:'cubic-bezier(.76,0,.18,1)'};
+      now.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}],o).onfinish=()=>{ was.style.visibility='hidden'; }; im.animate([{transform:'translateX(18%) scale(1.12)'},{transform:'none'}],o); was.firstElementChild.animate([{transform:'none'},{transform:'translateX(-14%)'}],o);
+      cap.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>{ cap.textContent=S[n][1]; cap.animate([{opacity:0},{opacity:1}],{duration:600,delay:450,fill:'both'}); }; }); }
   const start=()=>{
-    H.classList.add('go'); if(!live()||hero.classList.contains('late')){ H.classList.add('now'); done=true; size(); } else { on=true; requestAnimationFrame(tick); setTimeout(()=>{ if(!done){ H.classList.add('now'); finish(); } },3400); } // a slow phone gets the finished words, not a half-empty page
+    H.classList.add('go'); if(!live()||hero.classList.contains('late')){ H.classList.add('now'); done=true; H.classList.add('done'); size(); } else { on=true; requestAnimationFrame(tick); setTimeout(()=>{ if(!done){ H.classList.add('now'); finish(); } },4600); } // a slow phone gets the finished words, not a half-empty page
     if(!live()) return;
-    setTimeout(()=>im.slice(1).forEach(u=>{ new Image().src=u.slice(4,-1); }),2600); setInterval(swap,3200); setInterval(()=>{ if(idle()&&!ptr){ wave=performance.now(); wake(); } },6400);
-    const where=e=>{ ptr={r:all.map(r=>{ const b=r.el.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/r.f]; })}; wake(); }; let off=0;
-    H.addEventListener('pointermove',e=>{ if(done){ where(e); clearTimeout(off); } },{passive:true}); H.addEventListener('pointerdown',e=>{ if(done) where(e); },{passive:true});
-    const leave=()=>{ clearTimeout(off); off=setTimeout(()=>{ ptr=null; wake(); },e0.touch?500:0); }, e0={}; H.addEventListener('pointerup',e=>{ e0.touch=e.pointerType!=='mouse'; if(e0.touch) leave(); }); ['pointerleave','pointercancel'].forEach(t=>H.addEventListener(t,e=>{ e0.touch=e.pointerType!=='mouse'; leave(); }));
+    setTimeout(()=>S.slice(1).forEach(x=>{ new Image().src='img/type/'+x[0]+'.webp'; }),3200); setInterval(swap,5200); setInterval(()=>{ if(idle()&&!ptr){ wave=performance.now(); wake(); } },10400);
+    let off=0; const where=e=>{ if(!done) return; clearTimeout(off); ptr=all.map(r=>{ const b=r.el.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/r.f]; }); wake(); }, leave=e=>{ clearTimeout(off); off=setTimeout(()=>{ ptr=null; wake(); },e.pointerType==='mouse'?0:600); };
+    H.addEventListener('pointermove',where,{passive:true}); H.addEventListener('pointerdown',where,{passive:true}); H.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') leave(e); }); ['pointerleave','pointercancel'].forEach(t=>H.addEventListener(t,leave));
   };
-  const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("20px Words",'B'),document.fonts.load("20px Hand",'t')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
+  const fonts=document.fonts&&document.fonts.load?Promise.race([document.fonts.load("20px Words",'b'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
   const shown=new Promise(r=>{ if(!root.hasAttribute('data-loading')) return r(); const m=new MutationObserver(()=>{ if(!root.hasAttribute('data-loading')){ m.disconnect(); r(); } }); m.observe(root,{attributes:true}); });
   Promise.all([fonts,shown]).then(()=>{ size(); start(); });
   let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(done) size(); },80); });
