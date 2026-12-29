@@ -518,70 +518,67 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[href*="projec
   const box=a.closest('.crd,.sl,.pj-x')||(a.id==='pko'&&[...document.querySelectorAll('.crd')].find(c=>c.tabIndex===0)); const im=box&&(box.querySelector('.crw,.win,.pj-xi')); if(im) im.style.viewTransitionName='shot'; });
 addEventListener('pageshow',e=>{ if(e.persisted) document.querySelectorAll('[style*="view-transition-name"]').forEach(x=>{ if(!x.closest('.pjh')) x.style.viewTransitionName=''; }); });
 
-/* ── DARK MODE: BLACK PAINT RUNS DOWN THE PAGE ─────────────────────────
-   One full-screen picture drawn on the graphics chip. A thickness is worked out for every pixel (a sheet of
-   paint, with drips running ahead of it); its slope gives the light, so it looks wet and round.
-   While the page is fully covered the colours change underneath, then the paint runs off the bottom. */
+/* ── DARK MODE: BLACK PAINT CREEPS OUT OF THE BUTTON ───────────────────
+   One full-screen picture drawn on the graphics chip. A thickness is worked out for every pixel: a spill that
+   starts at the button, spreads unevenly and runs down where it gets heavy. Its slope gives the light, so it looks
+   wet and round. While the page is fully covered the colours change underneath, then the paint soaks in. */
 const DRIP=(function(){
   const FS=`precision highp float;
-uniform vec2 R; uniform float T,X,D;
-float F;                                             // where the sheet has got to
+uniform vec2 R,B; uniform float T,M,D;               // B is the button, M the way to the farthest corner
+float r0,S;                                          // how far the spill has got, and how thick it is
 float h1(float n){ n=fract(n*.1031+.137); n*=n+33.33; n*=n+n; return fract(n); }
 float n1(float x){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(h1(i),h1(i+1.),f); }
-float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); float a=i.x+i.y*57.; return mix(mix(h1(a),h1(a+1.),f.x),mix(h1(a+57.),h1(a+58.),f.x),f.y); }
+float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); float a=i.x+i.y*57.; return mix(mix(h1(a),h1(a+1.),f.x),mix(h1(a+57.),h1(a+58.),f.x),f.y); }
 float sm(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return max(a,b)+h*h*k*.25; }
-const float S=.034;                                  // how thick the sheet is
-float fall(float t){ return -.09+.13*smoothstep(0.,.32,t)+1.34*pow(clamp((t-.1)/1.1,0.,1.),2.); }
-// one row of drips: w is the space between them, r the radius, len how far they run ahead
-float row(vec2 p,float w,float r,float len,float seed,float t,inout float edge){
+// a drop swells on the button, then it lets go and spreads
+float spill(float t){ float u=clamp((t-.24)/1.62,0.,1.); return .044*smoothstep(0.,.32,t)+(M*1.16+.1)*pow(u,1.7); }
+// How far the paint has to creep to get here. Some directions lead and some lag, never a clean circle, but it always
+// grows away from the button (the noise climbs slower than the distance), so no island of paint can appear by itself.
+float reach(vec2 d,out float g){ float dn=smoothstep(0.,.25,d.y), l=length(d*vec2(1.,mix(1.12,.84,dn))); g=smoothstep(.02,.46,l);
+  float an=atan(d.x,d.y+.0001); return l+g*((n2(vec2(an*2.1+40.,l*.62+3.))-.5)*.40+(n2(vec2(an*5.3+90.,l*1.25+9.))-.5)*.16*smoothstep(.12,.85,l)); }
+float way(vec2 p){ vec2 d=p-B; float g,m=length(d),c=smoothstep(.03,.5,m);
+  d+=c*.17*(vec2(n2(p*2.5+3.),n2(p*2.5+19.))-.5)+smoothstep(.2,.8,m)*.05*(vec2(n2(p*7.+31.),n2(p*7.+57.))-.5);
+  return reach(d,g); }
+// drips hang from the lower edge: w is the space between them, r the radius, len how far they run
+float row(vec2 p,float s,float w,float r,float len,float seed){
   float c=floor(p.x/w),q=-1.;
   for(int k=-1;k<=1;k++){ float i=c+float(k),a=h1(i+seed),b=h1(i*1.7+seed+3.),g=h1(i*2.3+seed+9.);
-    float x=(i+.5+(a-.5)*.55)*w, dx=p.x-x, late=.05+.42*b, u=clamp((t-late)/(.95-.3*g),0.,1.);
-    float run=len*(.25+.75*g)*(u*u*(3.-2.*u))*(.55+.45*smoothstep(.2,1.,t)), tip=F+run*1.15-.012;
-    float rr=r*(.72+.5*a), y=p.y-tip;                // y is below the tip when positive
-    x=dx+rr*.35*sin(p.y*9.+i*4.)*smoothstep(0.,.2,-y);
-    float neck=rr*mix(.62,1.,smoothstep(-.11,-.004,y))*(1.+.25*smoothstep(-.1,-.35,y));
-    float body=neck*neck-x*x-max(y,0.)*max(y,0.)*.72-.004*smoothstep(.1,.26,F-p.y);
-    edge+=run*.34*exp(-dx*dx/(w*w*.05));             // the sheet is pulled down where a drip hangs from it
-    q=sm(q,body,.00035); }
+    float x=(i+.5+(a-.5)*.55)*w, dx=p.x-x, bx=x-B.x, o=r0-abs(bx)-.05-.1*b; if(o<=0.||abs(dx)>.064) continue;
+    float e0=sqrt(max(r0*r0-bx*bx,0.))/.84, z, in0=r0-reach(vec2(bx,e0),z), e1=e0+in0*1.1; if(e1<.03) continue;   // where the lower edge really is
+    float in1=r0-reach(vec2(bx,e1),z), edge=B.y+e1+in1*.9-.075, run=len*(.2+.8*g)*(1.-exp(-o*1.8));
+    float on=smoothstep(0.,.08,o)*smoothstep(0.,.055,r0-way(vec2(x,edge))); if(on<.02) continue; float tip=edge-.06+(run+.11)*on, rr=r*(.72+.5*a)*mix(.55,1.,on), y=p.y-tip;   // it stretches out of the edge x=dx+rr*.35*sin(p.y*9.+i*4.)*smoothstep(0.,.2,-y);
+    float neck=rr*mix(mix(1.,.62,on),1.,smoothstep(-.11,-.004,y));
+    q=sm(q,neck*neck-x*x-max(y,0.)*max(y,0.)*.72-.004*smoothstep(.10,.24,-y-run)-.0009*(1.-on)-.007*smoothstep(.12,.27,s),.00035); }
   return q; }
 float paint(vec2 p){
-  float t=T, e=0., q=-1.;
-  if(p.y>F-.27){                                     // drips only near the edge of the sheet
-    q=row(p,.155,.0265,.44,1.,t,e); q=sm(q,row(p+vec2(.043,0.),.083,.0135,.30,31.,t,e),.0003);
-    float dx=p.x-X,u=clamp((t-.0)/.9,0.,1.),tip=F+.5*u*u*(3.-2.*u)-.008,y=p.y-tip,r=.021*mix(.6,1.,smoothstep(-.13,-.004,y));   // the first drip falls from above the button
-    q=sm(q,r*r-dx*dx-max(y,0.)*max(y,0.)*.7-.004*smoothstep(.1,.26,F-p.y),.0003); e+=.12*u*exp(-dx*dx/.0022); }
-  float front=F+e*.62*(1.-smoothstep(.1,.26,F-p.y))+.018*(n1(p.x*5.+2.)-.5), s=front-p.y;
-  float rim=S*S*.55*exp(-pow((s-S*1.1)/(S*1.1),2.));
-  float sheet=(s<S? S*S-(S-s)*(S-s) : S*S)+rim;
-  // folds, like a curtain of paint sliding down
-  float f=t*1.15, bend=(n2(vec2(p.x*3.1,p.y*1.5-f*.9))-.5)*.16, wx=p.x+bend;
-  float wave=n2(vec2(wx*8.5,p.y*1.25-f*1.5))*.62+n2(vec2(wx*19.+7.,p.y*2.3-f*2.4))*.26+n2(vec2(wx*3.7+3.,p.y*2.-f*1.9))*.5;
-  sheet+=S*S*4.4*wave*smoothstep(S*.3,S*6.5,s);
-  q=sm(q,sheet,.00062);
-  // the paint runs off: the top thins into strands, then lets go
-  float o=T-1.2;
-  if(o>-.1){ float st=n1(p.x*7.5+5.)*.6+n1(p.x*16.+2.)*.28+n1(p.x*3.+1.)*.35, u=clamp(o/.98,0.,1.);
-    float y=-.26+1.78*u*(.38+.62*u)-st*.36*smoothstep(0.,.45,u), c=p.y-y, w=S*2.4, m=max(c-w,0.), tail=(c<w? S*S*1.5*(1.-(1.-c/w)*(1.-c/w)) : S*S*1.5)+m*m*.22;
-    q=-sm(-q,-tail,.0016); }
-  return q; }
+  float s=r0-way(p), q=-1.;
+  if(s<.3&&p.y>B.y-.06){ q=row(p,s,.155,.0255,.46,1.); q=sm(q,row(p+vec2(.043,0.),s,.083,.0135,.30,31.),.0003); }
+  float rim=S*S*.6*exp(-pow((s-S*1.1)/(S*1.1),2.)), sheet=(s<S? S*S-(S-s)*(S-s) : S*S)+rim;
+  // slow folds inside, sliding down
+  float f=T*.75, bend=(n2(vec2(p.x*3.1,p.y*1.5-f*.9))-.5)*.22, wx=p.x+bend;
+  float wave=n2(vec2(wx*8.,p.y*1.9-f*1.5))*.62+n2(vec2(wx*17.+7.,p.y*3.6-f*2.4))*.26+n2(vec2(wx*3.7+3.,p.y*2.-f*1.9))*.5;
+  sheet+=S*S*4.*wave*smoothstep(S*.3,S*6.5,s);
+  return sm(q,sheet,.00055); }
 float box(vec2 p,vec2 c,vec2 b,float s){ vec2 d=abs(p-c)-b; return smoothstep(s,-s,max(d.x,d.y)); }
 // what the wet paint mirrors: a tall window on the left, a lamp strip on the right, a low glow from the floor
 vec3 room(vec3 r){ float up=-r.y;
   vec3 c=vec3(.010,.010,.013)+vec3(.05,.053,.062)*smoothstep(-.4,1.,up);
-  float w=box(r.xy,vec2(-.50,-.2),vec2(.22,.6),.05), g=clamp((r.x+.74)/.46,0.,1.); w*=mix(.30,1.,g*g)*(.6+.4*smoothstep(.45,-.7,r.y))*(1.-.7*box(r.xy,vec2(-.5,-.17),vec2(.34,.012),.012));
+  float w=box(r.xy,vec2(-.50,-.2),vec2(.22,.6),.05), g=clamp((r.x+.74)/.46,0.,1.); w*=mix(.30,1.,g*g)*(.6+.4*smoothstep(.45,-.7,r.y));
   c+=vec3(.97,.985,1.)*w*1.5;
   c+=vec3(1.)*box(r.xy,vec2(-.38,-.12),vec2(.04,.72),.045)*.42;
-  c+=vec3(1.,.97,.93)*box(r.xy,vec2(.66,-.12),vec2(.03,.6),.03)*.5;
+  c+=vec3(1.,.97,.93)*box(r.xy,vec2(.66,-.12),vec2(.03,.6),.03)*.16;
   c+=vec3(.70,.78,.95)*box(r.xy,vec2(0.,.8),vec2(.55,.05),.08)*.22;
   return c; }
 void main(){
   vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.y; float e=1.6/R.y;
-  F=fall(T); float u=clamp((T-1.2)/.98,0.,1.);
-  if(p.y>F+.66||(T>1.2&&p.y<-.3+1.78*u*(.38+.62*u)-.46*smoothstep(0.,.45,u))){ gl_FragColor=vec4(0.); return; }   // no paint here
+  r0=spill(T); S=mix(.017,.034,smoothstep(.04,.6,r0)); float l=way(p);
+  if(l>r0+.72){ gl_FragColor=vec4(0.); return; }                             // no paint here
+  // it soaks in where it has been longest, and the page comes through
+  float u=clamp((T-1.78)/.9,0.,1.), film=1.; if(u>0.) film=1.-smoothstep(0.,.42,u*(M*1.12+.62)-l-.12*n2(p*vec2(23.,9.))+.02);
+  if(film<=0.){ gl_FragColor=vec4(0.); return; }
   float q=paint(p), a=0., sh=0.; vec2 g=vec2(0.);
   if(q>-.0016){ g=vec2(paint(p+vec2(e,0.))-q,paint(p+vec2(0.,e))-q)/e; a=clamp(.5+q/max(length(g)*1.3/R.y,1e-6)*.5,0.,1.); }
-  if(a<1.) sh=smoothstep(-.0026,.0006,paint(p-vec2(.004,.013)))*(.30-.1*D);   // soft shadow on the page behind
+  if(a<1.) sh=smoothstep(-.0026,.0006,paint(p-vec2(.004,.011)))*(.30-.1*D);   // soft shadow on the page behind
   if(a<=0.){ gl_FragColor=vec4(0.,0.,0.,sh); return; }
   float z=sqrt(max(q,0.)+1e-7); vec3 n=normalize(vec3(-g*.5,z*.92));
   vec3 r=vec3(2.*n.z*n.xy,2.*n.z*n.z-1.);
@@ -589,8 +586,8 @@ void main(){
   vec3 c=vec3(.0195,.0195,.0215)+room(r)*(.42+.58*fr);
   c+=vec3(.93,.94,.95)*pow(1.-clamp(n.z,0.,1.),3.2)*.34*(1.-D);           // the light page shows in the very edge
   c=1.-exp(-c*1.25); c+=(h1(gl_FragCoord.x*1.7+gl_FragCoord.y*91.3)-.5)/255.;
-  gl_FragColor=vec4(c*a,a+(1.-a)*sh); }`;
-  const LEN=2.12, COVER=1.2; let G=null, bad=false, live=null;
+  gl_FragColor=vec4(c*a,a+(1.-a)*sh)*film; }`;
+  const LEN=2.68, COVER=1.78; let G=null, bad=false, live=null;
   // The picture program is prepared when the pointer or finger reaches the button, so the click starts at once.
   function make(){ if(G||bad) return G;
     const c=document.createElement('canvas'); c.id='drip'; c.setAttribute('aria-hidden','true'); c.width=c.height=2;
@@ -602,15 +599,15 @@ void main(){
     G={c,gl,P,u:null,done:()=>!wait||gl.getProgramParameter(P,wait.COMPLETION_STATUS_KHR)}; return G; }
   function ready(){ const {gl,P}=G; if(G.u) return true; if(!gl.getProgramParameter(P,gl.LINK_STATUS)){ bad=true; return false; }
     gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); const a=gl.getAttribLocation(P,'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    G.u={}; ['R','T','X','D'].forEach(k=>G.u[k]=gl.getUniformLocation(P,k)); return true; }
+    G.u={}; ['R','B','T','M','D'].forEach(k=>G.u[k]=gl.getUniformLocation(P,k)); return true; }
   // cover() changes the colours while nothing of the page can be seen. Returns false when this screen can't draw paint.
-  function run(x,cover){ if(live) live(); if(!make()||G.gl.isContextLost()) return false;
-    const {c,gl}=G; let k=1, t=.08, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, u=null; const t0=performance.now();
+  function run(x,y,cover){ if(live) live(); if(!make()||G.gl.isContextLost()) return false;
+    const {c,gl}=G; let k=1, t=.05, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, u=null; const t0=performance.now();
     const flip=()=>{ if(!did){ did=true; cover(); } }, stop=()=>{ cancelAnimationFrame(raf); live=null; flip(); c.remove(); c.width=c.height=2; };
     const fit=()=>{ const d=Math.min(devicePixelRatio||1,2,Math.sqrt(2.4e6/(W*H)))*k; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d)); gl.viewport(0,0,c.width,c.height); gl.uniform2f(u.R,c.width,c.height); };
     const frame=now=>{
       if(!u){ if(!G||!G.done()&&now-t0<1200){ if(!G) return stop(); raf=requestAnimationFrame(frame); return; }
-        if(!ready()) return stop(); u=G.u; document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); fit(); gl.uniform1f(u.X,x/H); }
+        if(!ready()) return stop(); u=G.u; document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); fit(); gl.uniform2f(u.B,x/H,y/H); gl.uniform1f(u.M,Math.hypot(Math.max(x,W-x),Math.max(y,H-y)*.84)/H); }
       const dt=last?now-last:16; last=now; t+=Math.min(dt,k<.3?160:50)/1000;   // a late frame waits, the paint never jumps
       if(t>=LEN) return stop();
       if(++n>2&&dt>34&&k>.25&&++slow>1){ k*=.6; slow=0; fit(); }                 // a slow screen gets a softer, lighter picture
@@ -627,7 +624,7 @@ void main(){
   paint(R.dataset.theme==='dark');
   document.querySelectorAll('.nt-d').forEach(b=>{
     b.addEventListener('click',()=>{ DRIP.stop(); const dark=R.dataset.theme!=='dark', r=b.getBoundingClientRect(); save('theme',dark?'dark':'light');
-      if(dark&&!window.CALM&&DRIP.run(r.left+r.width/2,()=>paint(true))) return;
+      if(dark&&!window.CALM&&DRIP.run(r.left+r.width/2,r.top+r.height/2,()=>paint(true))) return;
       if(document.startViewTransition&&!window.CALM) document.startViewTransition(()=>paint(dark)); else paint(dark); });
     if(!window.CALM) ['pointerenter','pointerdown','focus'].forEach(e=>b.addEventListener(e,()=>{ if(R.dataset.theme!=='dark') DRIP.make(); },{passive:true})); });
   if(R.classList.contains('rm')){ const b=document.createElement('button'); b.type='button'; b.id='mot'; b.textContent=T(window.CALM?'Turn motion on':'Turn motion off'); b.addEventListener('click',()=>{ save('motion',window.CALM?'on':'off'); location.reload(); }); document.body.append(b); }
