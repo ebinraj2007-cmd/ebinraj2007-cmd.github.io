@@ -207,21 +207,6 @@ const bar=document.getElementById('bar');
   still(off);
 })();
 
-/* ── WORK: BOXES ───────────────────────────────────────────────────── */
-(function(){
-  const list=document.getElementById('boxes'); if(!list) return;
-  const all=[...list.children], tabs=[...document.querySelectorAll('.bxf button')];
-  tabs.forEach(t=>t.addEventListener('click',()=>{
-    document.dispatchEvent(new Event('boxes'));
-    const k=t.dataset.k, run=()=>{ let n=0; all.forEach(b=>{ const on=k==='all'||(b.dataset.k||'').split(' ').includes(k); b.hidden=!on; n+=on; b.classList.toggle('bx-w',k==='all'&&all.indexOf(b)<2); }); list.classList.toggle('few',n===2||n===4); };
-    tabs.forEach(o=>o.setAttribute('aria-pressed',o===t));
-    if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.startViewTransition(run); else run();
-  }));
-  if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
-    all.forEach(b=>{ b.addEventListener('pointermove',e=>{ const r=b.getBoundingClientRect(); b.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(2)); b.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(2)); });
-      b.addEventListener('pointerleave',()=>{ b.style.removeProperty('--mx'); b.style.removeProperty('--my'); }); });
-})();
-
 /* ── REEL: plays silently in view, with sound when asked ───────────── */
 (function(){
   const v=document.getElementById('reelv'), b=document.getElementById('reelb'); if(!v) return;
@@ -284,9 +269,8 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
       if(g) setTimeout(()=>e.classList.remove('m-up','m-in','m-pop','m-on'),Math.min(k*g,700)+950); }); },{rootMargin:'0px 0px -9% 0px'});
   const pop=(q,c,gap)=>$(q).forEach(e=>{ own(e); e.classList.add(c); late.set(e,gap); io.observe(e); });
   $('.hero h1,.pjh h1').forEach(h=>split(h));
-  $('.pj h2,.whead h2,.reel-h h2,.apps-h h2,.bxh h2,.app-mh').forEach(h=>{ own(h); split(h); const p=h.closest('.whead')||h; h.classList.add('hd'); h._go=()=>p.classList.add('m-on'); io.observe(h); });
-  pop('#boxes>li','m-up',85); pop('.dock .dk','m-pop',45); pop('.app-s li','m-in',70); pop('.app-m a','m-up',70); pop('.seol>div','m-in',90); pop('.seow li','m-in',70); pop('.stt','m-pop',26); pop('.svc li','m-in',45); pop('.clinks a','m-pop',70); pop('.pj-num>div','m-up',90); pop('.pj-in li','m-up',45); pop('.gal-s li','m-in',90); pop('.reel-b,.fw-t,.fg article h3,.fg article p,.app-n,.apps-h p,.bxf,.seoc h3,.seoc>p,.seo-go a','m-up',60);
-  document.addEventListener('boxes',()=>$('#boxes>li').forEach(e=>{ io.unobserve(e); e.classList.remove('m-up','m-on'); }));
+  $('.pj h2,.whead h2,.reel-h h2,.apps-h h2,.app-mh').forEach(h=>{ own(h); split(h); const p=h.closest('.whead')||h; h.classList.add('hd'); h._go=()=>p.classList.add('m-on'); io.observe(h); });
+  pop('.dock .dk','m-pop',45); pop('.app-s li','m-in',70); pop('.app-m a','m-up',70); pop('.seol>div','m-in',90); pop('.seow li','m-in',70); pop('.stt','m-pop',26); pop('.svc li','m-in',45); pop('.clinks a','m-pop',70); pop('.pj-num>div','m-up',90); pop('.pj-in li','m-up',45); pop('.gal-s li','m-in',90); pop('.reel-b,.fw-t,.fg article h3,.fg article p,.app-n,.apps-h p,.bxf,.seoc h3,.seoc>p,.seo-go a','m-up',60);
   // Numbers count up to the real figure
   $('.seol dt').forEach(d=>{ const t=d.textContent, n=+t.replace(/,/g,''); if(!n) return; const row=d.parentElement; row._go=()=>{ const t0=performance.now(), T=1100; (function f(now){ const u=cl((now-t0)/T); d.textContent=u<1?Math.round(n*(1-Math.pow(1-u,3))).toLocaleString('en-US'):t; if(u<1) requestAnimationFrame(f); })(t0); }; });
 
@@ -308,7 +292,7 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
   function measure(){
     vh=innerHeight; const vw=R.clientWidth;
     if(hero){ const hh=hero.offsetHeight, small=vw<=680, st=Math.min(0,vh-hh); pinA=Math.round(vh*(small?.7:.95)); step=Math.round(vh*(small?.2:.24));
-      pin.style.setProperty('--hh',hh+'px'); pin.style.setProperty('--pin',Math.round(pinA+step*(N-1)+vh*.14)+'px'); hero.style.setProperty('--ht',st+'px'); pinTop=top(pin)-st;
+      pin.style.setProperty('--hh',hh+'px'); pin.style.setProperty('--pin',Math.round(pinA+step*(N-1)+vh*.14)+'px'); hero.style.setProperty('--ht',st+'px'); pinTop=top(pin)-st; pin.style.setProperty('--row',(pinA-st+4)+'px');
       const ry=rise.offsetTop+st, rx=rise.offsetLeft; boxes=K.map(f=>({w:f.offsetWidth,h:f.offsetHeight,cx:rx+f.offsetLeft+f.offsetWidth/2,by:ry+f.offsetTop+f.offsetHeight}));
       const nav=76, bar=pk.offsetHeight+(small?26:34), H=vh-nav-bar, tall=small||vh>vw*1.15, low=tall?.12:.05, W=Math.min(vw*(small?.84:tall?.7:.56),(H-24)/(.67+low));
       g={x:vw/2,y:nav+H/2-W*low/2,W,s1:W*(tall?.6:.77),s2:W*(tall?.3:.42),turn:tall?16:26,far:tall?1.95:2.75,fall:tall?Math.min(W*.68,Math.max(0,H/2-W*.27)):0}; }
@@ -344,7 +328,7 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
   function kick(){ if(!on){ on=true; requestAnimationFrame(draw); } }
   addEventListener('scroll',()=>{ still=false; clearTimeout(stillT); stillT=setTimeout(()=>{ still=true; kick(); },170); kick(); },{passive:true});
   let w=0; addEventListener('resize',()=>{ if(R.clientWidth!==w||Math.abs(innerHeight-vh)>120){ w=R.clientWidth; measure(); } });
-  new ResizeObserver(()=>{ clearTimeout(measure.t); measure.t=setTimeout(measure,60); }).observe(document.querySelector('#boxes')||document.body);
+  new ResizeObserver(()=>{ clearTimeout(measure.t); measure.t=setTimeout(measure,60); }).observe(document.body);
   addEventListener('load',measure); if(document.fonts) document.fonts.ready.then(measure); measure();
   if(!hero) return;
   // Someone tabbing back to the first buttons should see them.
@@ -371,8 +355,9 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
   // The other ten pictures load once someone starts to move, or after a moment
   const fetchAll=()=>{ rise.querySelectorAll('img[data-src]').forEach(m=>{ m.src=m.dataset.src; m.removeAttribute('data-src'); }); };
   addEventListener('scroll',fetchAll,{once:true,passive:true}); addEventListener('load',()=>setTimeout(fetchAll,2200));
-  // Coming back from a project page shows the same project again
-  try{ const n=performance.getEntriesByType('navigation')[0]; if(n&&n.type==='back_forward') off=+sessionStorage.getItem('row')||0; else sessionStorage.removeItem('row'); }catch(e){}
+  // Coming back from a project page shows the same project again, with the Back button or with the link on the page
+  try{ const n=performance.getEntriesByType('navigation')[0], from=(document.referrer.match(/^(https?:\/\/[^/]+)\/.*?projects\/([a-z]+)\.html/)||[]); if(n&&n.type==='back_forward') off=+sessionStorage.getItem('row')||0; else { sessionStorage.removeItem('row'); if(location.hash==='#projects'&&from[1]===location.origin) off=Math.max(0,K.findIndex(f=>f.getAttribute('href')==='projects/'+from[2]+'.html')); } }catch(e){}
+  if(location.hash==='#projects'){ const go=()=>{ if(!done) scrollTo({top:pinTop+pinA+4,behavior:'instant'}); }; let done=false; go(); addEventListener('load',go); ['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>done=true,{once:true,passive:true})); }
   first=true; kick();
 })();
 
@@ -413,5 +398,5 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
 
 /* ── OPENING A PROJECT: its picture grows into the page ────────────── */
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href*="projects/"],a.pj-x'); if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
-  const box=a.closest('.crd,.bx,.sl,.pj-x')||(a.id==='pko'&&[...document.querySelectorAll('.crd')].find(c=>c.tabIndex===0)); const im=box&&(box.querySelector('.crw,.bx-im>img,.win,.pj-xi')); if(im) im.style.viewTransitionName='shot'; });
+  const box=a.closest('.crd,.sl,.pj-x')||(a.id==='pko'&&[...document.querySelectorAll('.crd')].find(c=>c.tabIndex===0)); const im=box&&(box.querySelector('.crw,.win,.pj-xi')); if(im) im.style.viewTransitionName='shot'; });
 addEventListener('pageshow',e=>{ if(e.persisted) document.querySelectorAll('[style*="view-transition-name"]').forEach(x=>{ if(!x.closest('.pjh')) x.style.viewTransitionName=''; }); });
