@@ -612,7 +612,7 @@ void main(){
   function run(x,y,cover){ if(live) live(); if(!make()||G.gl.isContextLost()) return false;
     const {c,gl}=G; let k=1, t=.05, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, u=null; const t0=performance.now();
     const flip=()=>{ if(!did){ did=true; cover(); } }, stop=()=>{ cancelAnimationFrame(raf); live=null; flip(); c.remove(); c.width=c.height=2; };
-    const fit=()=>{ const d=Math.min(devicePixelRatio||1,2,Math.sqrt(2.4e6/(W*H)))*k; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d)); gl.viewport(0,0,c.width,c.height); gl.uniform2f(u.R,c.width,c.height); };
+    const fit=()=>{ const d=Math.min(devicePixelRatio||1,2,Math.sqrt(2e6/(W*H)))*k; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d)); gl.viewport(0,0,c.width,c.height); gl.uniform2f(u.R,c.width,c.height); };
     const frame=now=>{
       if(!u){ if(!G||!G.done()&&now-t0<1200){ if(!G) return stop(); raf=requestAnimationFrame(frame); return; }
         if(!ready()) return stop(); u=G.u; document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); fit(); gl.uniform2f(u.B,x/H,y/H); gl.uniform1f(u.M,Math.hypot(Math.max(x,W-x),Math.max(y,H-y)*.84)/H); }
