@@ -474,7 +474,7 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
 
   const S=[['wave','Wave Fest'],['naj','NAJ Computer Trading'],['stem','Stem by Stem'],['muneera','Muneera']], P=[...H.querySelectorAll('.pn-i')], cap=H.querySelector('.pn-c'); let n=0, top=0;
   P[1].style.visibility='hidden';
-  function swap(){ if(!idle()) return; n=(n+1)%S.length; const was=P[top], now=P[top^=1], im=now.firstElementChild; im.sizes=P[0].firstElementChild.sizes||P[1].firstElementChild.sizes; im.srcset=PS(S[n][0]); im.src=BASE+'img/type/'+S[n][0]+'.webp';
+  function swap(){ if(!idle()||root.dataset.turn) return; n=(n+1)%S.length; const was=P[top], now=P[top^=1], im=now.firstElementChild; im.sizes=P[0].firstElementChild.sizes||P[1].firstElementChild.sizes; im.srcset=PS(S[n][0]); im.src=BASE+'img/type/'+S[n][0]+'.webp';
     (im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{ was.style.zIndex=0; now.style.zIndex=1; now.style.visibility=''; const o={duration:1500,easing:'cubic-bezier(.76,0,.18,1)'};
       now.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}],o).onfinish=()=>{ was.style.visibility='hidden'; }; im.animate([{transform:'translateX(18%) scale(1.12)'},{transform:'none'}],o); was.firstElementChild.animate([{transform:'none'},{transform:'translateX(-14%)'}],o);
       cap.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>{ cap.textContent=S[n][1]; cap.animate([{opacity:0},{opacity:1}],{duration:600,delay:450,fill:'both'}); }; }); }
@@ -495,7 +495,7 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
 (function(){
   const H=document.querySelector('.tya'); if(!H) return; const root=document.documentElement, hero=H.closest('.hero'), move=root.classList.contains('mo');
   const S=[['wave','Wave Fest'],['naj','NAJ Computer Trading'],['stem','Stem by Stem'],['muneera','Muneera']], P=[...H.querySelectorAll('.pn-i')], cap=H.querySelector('.pn-c'); let n=0, top=0; P[1].style.visibility='hidden';
-  const swap=()=>{ if(document.hidden||hero._q>.1) return; n=(n+1)%S.length; const was=P[top], now=P[top^=1], im=now.firstElementChild; im.sizes=P[0].firstElementChild.sizes||P[1].firstElementChild.sizes; im.srcset=PS(S[n][0]); im.src=BASE+'img/type/'+S[n][0]+'.webp';
+  const swap=()=>{ if(document.hidden||hero._q>.1||root.dataset.turn) return; n=(n+1)%S.length; const was=P[top], now=P[top^=1], im=now.firstElementChild; im.sizes=P[0].firstElementChild.sizes||P[1].firstElementChild.sizes; im.srcset=PS(S[n][0]); im.src=BASE+'img/type/'+S[n][0]+'.webp';
     (im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{ was.style.zIndex=0; now.style.zIndex=1; now.style.visibility=''; const o={duration:1500,easing:'cubic-bezier(.76,0,.18,1)'};
       now.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],o).onfinish=()=>{ was.style.visibility='hidden'; }; im.animate([{transform:'translateX(-18%) scale(1.12)'},{transform:'none'}],o);
       cap.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>{ cap.textContent=S[n][1]; cap.animate([{opacity:0},{opacity:1}],{duration:600,delay:450,fill:'both'}); }; }); };
@@ -518,113 +518,27 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[href*="projec
   const box=a.closest('.crd,.sl,.pj-x')||(a.id==='pko'&&[...document.querySelectorAll('.crd')].find(c=>c.tabIndex===0)); const im=box&&(box.querySelector('.crw,.win,.pj-xi')); if(im) im.style.viewTransitionName='shot'; });
 addEventListener('pageshow',e=>{ if(e.persisted) document.querySelectorAll('[style*="view-transition-name"]').forEach(x=>{ if(!x.closest('.pjh')) x.style.viewTransitionName=''; }); });
 
-/* ── DARK MODE: BLACK PAINT RUNS OUT OF THE BUTTON ─────────────────────
-   The movement is not drawn by hand. img/paint.webp holds a real simulation of a liquid on a wall (gravity, surface
-   tension, a surface that isn't quite even): for every spot, when the paint gets there and how thick it is 1, 2, 4, 8,
-   16, 40 and 100 pictures later. The first step turns that into the thickness right now, the second lights it.
-   While the page is fully covered the colours change underneath; then no more paint comes and it runs off. */
-const DRIP=(function(){
-  const HERE=document.currentScript&&document.currentScript.src?document.currentScript.src.replace(/[^/]*$/,''):'';
-  const NX=616, NY=320, XB=386, YB=10, VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-  // when the whole window is covered: how far it reaches left and right of the button (steps of 16), for eight heights
-  const ROWS=[190,205,220,235,250,270,295,320], ML=[[93,93,93,97,105,107,107,115,117,122,122,140,142,142,142,142,142,142,142,143,177,181,181,183,183],[95,95,95,100,108,110,110,117,121,125,125,142,144,144,144,144,144,144,144,146,181,183,183,185,185],[98,98,98,102,111,112,112,120,124,128,128,145,147,147,147,147,147,147,147,149,184,185,185,188,188],[101,101,101,104,114,115,115,122,128,131,131,148,149,149,149,149,149,150,150,151,187,188,188,190,190],[103,103,103,107,116,118,118,125,130,134,134,150,152,152,152,152,152,152,152,153,190,190,190,193,193],[106,106,106,110,120,121,121,128,134,137,137,153,154,154,154,154,154,156,156,157,193,193,193,196,196],[110,110,110,114,124,125,125,131,138,142,142,157,158,158,158,158,158,159,159,161,197,197,197,199,199],[114,114,114,118,127,129,129,135,142,145,145,160,161,161,161,161,161,163,163,164,200,200,200,203,203]], MR=[[66,75,75,75,89,105,114,138,138,138,138,146,146,155,155],[69,78,78,78,92,107,117,140,141,141,141,149,149,158,158],[72,81,81,81,95,110,120,143,143,143,143,151,151,160,160],[76,84,84,84,97,112,123,145,145,145,145,153,153,163,163],[79,86,86,86,99,114,125,147,147,147,147,155,155,166,166],[83,90,90,90,103,117,128,151,151,151,151,157,157,169,169],[88,94,94,94,107,121,132,155,155,155,155,160,160,172,172],[92,97,97,97,110,124,135,160,160,160,160,163,163,175,176]];
-  // step 1: thickness now, one dot for each spot of the simulation, kept in two bytes
-  const FS1=`precision highp float; uniform sampler2D P; uniform vec2 O; uniform float F,Q;
-vec3 at(vec2 c,float k){ return texture2D(P,vec2((clamp(c.x,0.,615.)+.5)/616.,(clamp(c.y,0.,319.)+.5+k*320.)/960.)).rgb*255.; }
-// a smooth curve through the eight thicknesses, over the time since the paint got here
-float over(float g,vec4 a,vec4 b){ float u=log2(1.+g), v[8],k[8]; v[0]=a.x;v[1]=a.y;v[2]=a.z;v[3]=a.w;v[4]=b.x;v[5]=b.y;v[6]=b.z;v[7]=b.w; k[0]=0.;k[1]=1.;k[2]=1.585;k[3]=2.322;k[4]=3.17;k[5]=4.087;k[6]=5.358;k[7]=6.658;
-  float h=v[7]; for(int n=0;n<7;n++){ if(u>=k[n]&&u<k[n+1]){ float w=k[n+1]-k[n],t=(u-k[n])/w, d=(v[n+1]-v[n])/w, m0=d,m1=d;
-      if(n>0){ float e=k[n]-k[n-1]; m0=mix((v[n]-v[n-1])/e,d,e/(e+w)); }
-      if(n<6){ float e=k[n+2]-k[n+1]; m1=mix(d,(v[n+2]-v[n+1])/e,w/(e+w)); }
-      float t2=t*t,t3=t2*t; h=(2.*t3-3.*t2+1.)*v[n]+(t3-2.*t2+t)*w*m0+(3.*t2-2.*t3)*v[n+1]+(t3-t2)*w*m1; } }
-  return max(h,0.); }
-void main(){ vec2 c=floor(gl_FragCoord.xy)+O; float run=Q>0.? 46.*Q+260.*Q*Q : 0.;             // the skin slides down as it runs off
-  float y=c.y-run, up=max(-y,0.); vec2 d=vec2(c.x,max(y,0.)); vec3 a=at(d,0.); float g=F-(a.r*256.+a.g)/50., h=0.;
-  if(g>-1.){ vec3 b=at(d,1.)*.01, e=at(d,2.)*.01; h=g<0.? .08*(1.+g) : over(g,vec4(.08,a.b*.01,b.rg),vec4(b.b,e)); }
-  if(Q>0.){ float t=Q/.30, w=0.; for(int n=0;n<7;n++){ float x=c.x+(float(n)-3.)*4.5; w+=(at(vec2(x,60.),2.).b+at(vec2(x,120.),2.).b+at(vec2(x,190.),2.).b)*.01/21.; } w=exp((w-1.87)*3.4); float thin=1.7*w*sqrt((max(c.y,0.)+2.)/225.)*pow(max(t,.02),-1.6)*(.45+.29*h); float z=max(.5-abs(h-thin),0.)/.5; h=(min(h,thin)-z*z*.125)*exp(-up*.012); }  // a film drains fastest at the top
-  float q=clamp(h/2.6,0.,1.)*65535., hi=floor(q/256.); gl_FragColor=vec4(hi/255.,(q-hi*256.)/255.,0.,1.); }`;
-  // step 2: a smooth surface through those dots, its slope, and the light of a room in it
-  const FS2=`precision highp float; uniform sampler2D G; uniform vec2 R,Z,B; uniform float K,X,D,A0,A1;   // Z size of the dots, K dots for one pixel
-float tx(vec2 c){ vec2 v=texture2D(G,(clamp(c,vec2(0.),Z-1.)+.5)/Z).rg*255.; return (v.x*256.+v.y)/65535.*2.6; }
-vec4 w4(float f){ float g=1.-f; return vec4(g*g*g,(3.*f-6.)*f*f+4.,(3.*g-6.)*g*g+4.,f*f*f)/6.; }
-vec4 d4(float f){ float g=1.-f; return vec4(-g*g,(3.*f-4.)*f,(4.-3.*g)*g,f*f)*.5; }
-vec3 surf(vec2 c){ c-=.5; vec2 i=floor(c),f=c-i; vec4 wx=w4(f.x),wy=w4(f.y),dx=d4(f.x),dy=d4(f.y); vec3 s=vec3(0.);
-  for(int j=0;j<4;j++){ float y=float(j)-1.; vec4 r=vec4(tx(i+vec2(-1.,y)),tx(i+vec2(0.,y)),tx(i+vec2(1.,y)),tx(i+vec2(2.,y)));
-    float a=dot(r,wx),b=dot(r,dx); float u=j==0?wy.x:j==1?wy.y:j==2?wy.z:wy.w, v=j==0?dy.x:j==1?dy.y:j==2?dy.z:dy.w; s+=vec3(a*u,b*u,a*v); }
-  return s; }
-float wide(vec2 c){ c=c/2.5-.5; vec2 i=floor(c),f=c-i; vec4 wx=w4(f.x),wy=w4(f.y); float s=0.;
-  for(int j=0;j<4;j++){ float y=float(j)-1.; vec4 r=min(vec4(tx((i+vec2(-1.,y)+.5)*2.5),tx((i+vec2(0.,y)+.5)*2.5),tx((i+vec2(1.,y)+.5)*2.5),tx((i+vec2(2.,y)+.5)*2.5)),1.); s+=dot(r,wx)*(j==0?wy.x:j==1?wy.y:j==2?wy.z:wy.w); }
-  return s; }
-float box(vec2 p,vec2 c,vec2 b,float s){ vec2 d=abs(p-c)-b; return 1.-smoothstep(-s,s,max(d.x,d.y)); }
-void main(){
-  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y), c=vec2((p.x-B.x)*K*X,p.y*K)+vec2(A0,A1); vec3 s=surf(c); s.y*=X; float h=s.x;
-  float px=length(s.yz)*K, a=D>0.? smoothstep(.07,.46,h)*(1.-smoothstep(.62,.97,D)) : clamp((h-.10)/max(px*1.5,1e-5)+.5,0.,1.), sh=0.;
-  if(a<1.&&D<=0.) sh=smoothstep(.02,.8,wide(c-vec2(1.*X,2.6)))*.36;
-  if(a<=0.){ gl_FragColor=vec4(0.,0.,0.,sh); return; }
-  vec3 n=normalize(vec3(-s.yz*vec2(3.4,2.7),1.)); vec3 r=vec3(2.*n.z*n.xy,2.*n.z*n.z-1.); float e=1.-n.z, fr=.05+.95*e*e*e*e*e, up=-r.y;
-  float l=.012+.05*smoothstep(-.5,1.,up);                                              // a dim room, lighter above
-  l+=.20*smoothstep(-.12,1.0,dot(r.xy,vec2(-.93,-.37)))+.07*smoothstep(-.05,.5,r.x);     // and lighter towards the windows, so every fold shows
-  l+=box(r.xy,vec2(-.46,-.50),vec2(.27,.27),.17)*(.5+.6*smoothstep(.1,-.9,r.y));       // one big soft window
-  l+=.52*box(r.xy,vec2(-.66,-.08),vec2(.07,.55),.13)*(.55+.45*smoothstep(.5,-.6,r.y));  // the tall side of it, along the drips
-  l+=.42*box(r.xy,vec2(.64,-.22),vec2(.05,.46),.10);                                   // a narrow one on the other side
-  l+=.10*box(r.xy,vec2(.05,.74),vec2(.5,.08),.18);
-  float k=.013+l*(.52+.48*fr)+(D>0.?0.:.26*e*e*e); k=1.-exp(-k*1.25);
-  k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
-  gl_FragColor=vec4(vec3(k*.985,k*.99,k)*a,a+(1.-a)*sh); }`;
-  const OUT=.98; let G=null, bad=false, live=null, img=null;
-  const load=()=>{ if(!img){ img=new Image(); img.decoding='async'; img.src=HERE+'img/paint.webp'; } return img; };
-  // The program is prepared when the pointer or finger reaches the button, so the click starts at once.
-  function make(){ load(); if(G||bad) return G;
-    const c=document.createElement('canvas'); c.id='drip'; c.setAttribute('aria-hidden','true'); c.width=c.height=2;
-    const gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
-    if(!gl||!(gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)||{}).precision){ bad=true; return null; }
-    const wait=gl.getExtension('KHR_parallel_shader_compile'), P=[FS1,FS2].map(f=>{ const p=gl.createProgram(); [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,f]].forEach(([t,x])=>{ const h=gl.createShader(t); gl.shaderSource(h,x); gl.compileShader(h); gl.attachShader(p,h); }); gl.bindAttribLocation(p,0,'a'); gl.linkProgram(p); return p; });
-    c.addEventListener('webglcontextlost',()=>{ if(live) live(); G=null; });
-    G={c,gl,P,u:null,done:()=>(img.complete)&&(!wait||P.every(p=>gl.getProgramParameter(p,wait.COMPLETION_STATUS_KHR)))}; return G; }
-  function ready(){ const {gl,P}=G; if(G.u) return true; if(!img.naturalWidth||!P.every(p=>gl.getProgramParameter(p,gl.LINK_STATUS))){ bad=true; return false; }
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    const tex=()=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(x=>gl.texParameteri(gl.TEXTURE_2D,...x)); return t; };
-    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
-    G.sim=tex(); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img); G.now=tex(); G.fb=gl.createFramebuffer();
-    G.u=P.map((p,i)=>{ const o={}; (i?['G','R','Z','B','K','X','D','A0','A1']:['P','O','F','Q']).forEach(k=>o[k]=gl.getUniformLocation(p,k)); return o; }); return true; }
-  // Everything that depends on the window: how big the dots are, which part of the simulation is seen, how long it takes.
-  function set(x,y,W,H,k0){ const {gl,c,P,u}=G, m=x>W/2?1:-1, l=m>0?x:W-x, r=W-l, K=Math.min((W<700?300:225)/H,384/l,228/r);
-    const d=Math.min(devicePixelRatio||1,2,Math.sqrt(5.2e6/(W*H)))*k0; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d));
-    const x0=Math.max(0,Math.floor(XB-l*K)-3), x1=Math.min(NX,Math.ceil(XB+r*K)+3), y0=-6, rows=Math.ceil(H*K+YB-y*K)+4, w=x1-x0, h=rows-y0, S=c.width/W;
-    gl.bindTexture(gl.TEXTURE_2D,G.now); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.bindFramebuffer(gl.FRAMEBUFFER,G.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,G.now,0);
-    gl.useProgram(P[0]); gl.uniform1i(u[0].P,0); gl.uniform2f(u[0].O,x0,y0); gl.useProgram(P[1]); gl.uniform1i(u[1].G,0);
-    gl.uniform2f(u[1].R,c.width,c.height); gl.uniform2f(u[1].Z,w,h); gl.uniform2f(u[1].B,x*S,y*S); gl.uniform1f(u[1].K,K/S); gl.uniform1f(u[1].X,m); gl.uniform1f(u[1].A0,XB-x0); gl.uniform1f(u[1].A1,YB-y*K-y0);
-    const q=ROWS.findIndex(v=>v>=rows), at=(M,e)=>{ const a=M[q<0?7:q]; return a[Math.min(a.length-1,Math.max(0,Math.ceil((e*K+.5)/16)-1))]; }, full=Math.max(at(ML,l),at(MR,r))+3;
-    return {w,h,full,cover:W<700?1.7:2.1}; }
-  function draw(v,f,q){ const {gl,c,P,u}=G; gl.bindFramebuffer(gl.FRAMEBUFFER,G.fb); gl.viewport(0,0,v.w,v.h); gl.useProgram(P[0]); gl.bindTexture(gl.TEXTURE_2D,G.sim); gl.uniform1f(u[0].F,f); gl.uniform1f(u[0].Q,q); gl.drawArrays(gl.TRIANGLES,0,3);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,c.width,c.height); gl.useProgram(P[1]); gl.bindTexture(gl.TEXTURE_2D,G.now); gl.uniform1f(u[1].D,q); gl.drawArrays(gl.TRIANGLES,0,3); }
-  // cover() changes the colours while nothing of the page can be seen. Returns false when this screen can't draw paint.
-  function run(x,y,cover){ if(live) live(); if(!make()||G.gl.isContextLost()) return false;
-    const c=G.c; let k=1, t=.03, last=0, slow=0, n=0, W=0, H=0, did=false, raf=0, v=null; const t0=performance.now();
-    const flip=()=>{ if(!did){ did=true; cover(); } }, stop=()=>{ cancelAnimationFrame(raf); live=null; flip(); c.remove(); c.width=c.height=2; };
-    const frame=now=>{
-      if(!v){ if(!G||!G.done()&&now-t0<1500){ if(!G) return stop(); raf=requestAnimationFrame(frame); return; }
-        try{ if(!img.complete||!ready()) return stop(); }catch(e){ bad=true; return stop(); } document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); v=set(x,y,W,H,k); }
-      const dt=last?now-last:16; last=now; t+=Math.min(dt,k<.3?160:50)/1000;   // a late frame waits, the paint never jumps
-      if(t>=v.cover+OUT) return stop();
-      if(++n>2&&dt>34&&k>.25&&++slow>1){ k*=.6; slow=0; v=set(x,y,W,H,k); }     // a slow screen gets a softer, lighter picture
-      if(t>=v.cover&&!did){ flip(); last=0; }
-      draw(v,Math.min(t/v.cover,1)*v.full+(did?(t-v.cover)*60:0),did?Math.max(t-v.cover,.001):0); raf=requestAnimationFrame(frame); };
-    live=stop; raf=requestAnimationFrame(frame); return true; }
-  return {make,load,run,stop:()=>live&&live()};
-})();
-
 /* ── TOP BAR: DARK MODE, AND THE MOVEMENT SWITCH ───────────────────── */
 (function(){
   const R=document.documentElement, save=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
   const paint=dark=>{ if(dark) R.dataset.theme='dark'; else delete R.dataset.theme; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=dark?'#0e0e10':'#f4f4f2'; document.querySelectorAll('.nt-d').forEach(b=>{ b.setAttribute('aria-pressed',dark); b.title=T(dark?'Light mode':'Dark mode'); }); };
   paint(R.dataset.theme==='dark');
-  document.querySelectorAll('.nt-d').forEach(b=>{
-    b.addEventListener('click',()=>{ DRIP.stop(); const dark=R.dataset.theme!=='dark', r=b.getBoundingClientRect(); save('theme',dark?'dark':'light');
-      if(dark&&!window.CALM&&DRIP.run(r.left+r.width/2,r.top+r.height/2,()=>paint(true))) return;
-      if(document.startViewTransition&&!window.CALM) document.startViewTransition(()=>paint(dark)); else paint(dark); });
-    if(!window.CALM) ['pointerenter','pointerdown','focus'].forEach(e=>b.addEventListener(e,()=>{ if(R.dataset.theme!=='dark') DRIP.make(); },{passive:true})); });
-  // the paint is a small file: it comes last, when the page is done, and not on a line that saves data
-  if(!window.CALM&&R.dataset.theme!=='dark'&&!(navigator.connection&&navigator.connection.saveData)) addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>DRIP.load()),2500));
+  // The other colours open out from the button. The page stays where it is; each word changes as the edge passes it.
+  try{ ['a','b','c','d','e'].forEach(n=>CSS.registerProperty({name:'--t'+n,syntax:'<number>',inherits:false,initialValue:'0'})); }catch(e){}
+  const LOOK={
+    circle:()=>[{'--ta':[0,1]},{duration:900,easing:'cubic-bezier(.62,.02,.18,1)'}],
+    ink:()=>[{'--ta':[0,.035,.13,.34,.68,1],'--tb':[0,.06,.30,.62,.86,1],'--tc':[0,.03,.18,.55,.90,1],'--td':[0,.05,.24,.46,.80,1],'--te':[0,.02,.12,.42,.84,1]},{duration:1350,easing:'cubic-bezier(.3,.1,.45,1)'}],
+    wave:(x,y,W,H)=>{ const F=36,N=48,far=Math.max(x,W-x), lag=.12+.34*Math.min(1,W/H/1.6), k=[]; for(let f=0;f<=F;f++){ const t=f/F, P=['0% 0%','100% 0%'];
+        for(let n=N;n>=0;n--){ const px=W*n/N, d=Math.abs(px-x)/far, late=lag*1.3*d*d/(d+.3), u=Math.min(1,Math.max(0,(t-late)/(1-lag))), e=u<.5?8*u*u*u*u:1-Math.pow(-2*u+2,4)/2; P.push((100*n/N).toFixed(2)+'% '+(e*100.5).toFixed(2)+'%'); }
+        k.push('polygon('+P.join(',')+')'); } return [{clipPath:k},{duration:1150,easing:'linear'}]; } };
+  let live=null;
+  const turn=(b,dark)=>{
+    if(live){ live.skipTransition(); live=null; }
+    if(!document.startViewTransition||window.CALM||!(window.CSS&&CSS.registerProperty)) return paint(dark);
+    const r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, W=innerWidth, H=innerHeight, look=window.TURN||'ink', M=Math.hypot(Math.max(x,W-x),Math.max(y,H-y)), S=R.style;
+    S.setProperty('--bx',x+'px'); S.setProperty('--by',y+'px'); S.setProperty('--bm',M+'px'); S.setProperty('--bs',(x>W/2?-1:1)); R.dataset.turn=look;
+    const v=live=document.startViewTransition(()=>paint(dark)), end=()=>{ if(live===v||!live){ live=null; delete R.dataset.turn; } };
+    v.ready.then(()=>{ const [k,o]=LOOK[look](x,y,W,H); R.animate(k,Object.assign({fill:'both',pseudoElement:'::view-transition-new(root)'},o)); }).catch(()=>{}); v.finished.then(end,end); };
+  document.querySelectorAll('.nt-d').forEach(b=>b.addEventListener('click',()=>{ const dark=R.dataset.theme!=='dark'; save('theme',dark?'dark':'light'); turn(b,dark); }));
   if(R.classList.contains('rm')){ const b=document.createElement('button'); b.type='button'; b.id='mot'; b.textContent=T(window.CALM?'Turn motion on':'Turn motion off'); b.addEventListener('click',()=>{ save('motion',window.CALM?'on':'off'); location.reload(); }); document.body.append(b); }
 })();

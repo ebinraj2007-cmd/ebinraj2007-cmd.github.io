@@ -783,7 +783,18 @@ nav .nl .nt a{display:grid}
 #mot{position:fixed;inset-inline-end:18px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:110;min-height:38px;padding:0 14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;font:500 13px/1 'Inter','ArText',sans-serif;cursor:pointer}
 @media(max-width:900px){#mot{bottom:calc(14px + env(safe-area-inset-bottom))}}
 
-#drip{position:fixed;top:0;right:0;width:100vw;height:100vh;height:100lvh;z-index:125;pointer-events:none}
+/* the other colours open out from the button */
+[data-turn] *{transition:none!important}[data-turn] [style*="view-transition-name"]{view-transition-name:none!important}
+[data-turn]::view-transition{pointer-events:none}
+[data-turn]::view-transition-group(root),[data-turn]::view-transition-old(root),[data-turn]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[data-turn=circle]::view-transition-new(root){--g:radial-gradient(circle calc(var(--ta)*(var(--bm) + 3px)) at var(--bx) var(--by),#000 calc(100% - 1.5px),transparent);-webkit-mask-image:var(--g);mask-image:var(--g)}
+[data-turn=ink]::view-transition-new(root){--s:calc(10px + var(--ta)*var(--bm)*.15);--g:
+  radial-gradient(circle calc(var(--ta)*(var(--bm)*1.17 + 12px)) at var(--bx) var(--by),#000 calc(100% - var(--s)),transparent),
+  radial-gradient(circle calc(var(--tb)*var(--bm)*.40) at calc(var(--bx) + var(--bs)*var(--tb)*var(--bm)*.10) calc(var(--by) + var(--tb)*var(--bm)*.36),#000 calc(100% - var(--s)*.8),transparent),
+  radial-gradient(circle calc(var(--tc)*var(--bm)*.44) at calc(var(--bx) + var(--bs)*var(--tc)*var(--bm)*.38) calc(var(--by) + var(--tc)*var(--bm)*.20),#000 calc(100% - var(--s)*.9),transparent),
+  radial-gradient(circle calc(var(--td)*var(--bm)*.34) at calc(var(--bx) + var(--bs)*var(--td)*var(--bm)*.56) calc(var(--by) + var(--td)*var(--bm)*.02),#000 calc(100% - var(--s)*.7),transparent),
+  radial-gradient(circle calc(var(--te)*var(--bm)*.38) at calc(var(--bx) - var(--bs)*var(--te)*var(--bm)*.20) calc(var(--by) + var(--te)*var(--bm)*.26),#000 calc(100% - var(--s)*.8),transparent);
+  -webkit-mask-image:var(--g);mask-image:var(--g)}
 
 /* ── DARK MODE ─────────────────────────────────────────────────────── */
 [data-theme=dark]{color-scheme:dark;--bg:#0e0e10;--panel:#18181b;--text:#f4f4f2;--muted:#a9a9ae;--faint:#a0a0a6;--line:#2b2b30;--glass:rgba(24,24,27,.86);--glassbrd:rgba(255,255,255,.13)}
