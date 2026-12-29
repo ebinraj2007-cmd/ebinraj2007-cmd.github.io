@@ -1,5 +1,8 @@
-words.woff2 is a subset of Mona Sans.
+words.woff2 is a subset of Mona Sans. ar-display.woff2 is Alexandria. ar-text-400.woff2 and ar-text-500.woff2 are IBM Plex Sans Arabic.
+All four are used under the SIL Open Font License, Version 1.1, printed below.
 
+Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)
+Copyright 2017 IBM Corp. with Reserved Font Name "Plex"
 Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans), with Reserved Font Name "Mona"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
