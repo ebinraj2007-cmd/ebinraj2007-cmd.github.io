@@ -157,7 +157,9 @@ const bar=document.getElementById('bar');
 /* First, the films. Every film is stored in several sizes; each screen gets the one it can show
    sharply and play smoothly, and it starts loading about one screen before it is reached. */
 window.FILM=(function(){
-  const net=navigator.connection||{}, slow=!!net.saveData||/(^|-)2g|3g/.test(net.effectiveType||'');
+  const net=navigator.connection||{}, guess=net.effectiveType||''; let slow=!!net.saveData||/2g/.test(guess), timed;
+  // Browsers often call a fast line "3g". So before giving anyone the small films, time a quarter of a megabyte of a real one.
+  const line=v=>timed||(timed=slow||guess!=='3g'?Promise.resolve():(async()=>{ try{ const r=await fetch(v.src,{headers:{Range:'bytes=0-249999'},cache:'no-store'}), t=performance.now(), n=(await r.arrayBuffer()).byteLength; slow=n*.008/(performance.now()-t)<4; }catch(e){} })());
   const sizes=v=>(v.dataset.w||'').split(',').filter(Boolean).map(Number), at=v=>+((v.getAttribute('src')||'').match(/-(\d+)\.mp4$/)||[])[1]||0;
   // Bigger than 1920 needs a chip that decodes it: ask the browser instead of guessing.
   const can={}, asked=(async()=>{ if(!navigator.mediaCapabilities) return; await Promise.all([[2560,1600,'33',16e6],[3680,2300,'34',3e7]].map(async([width,height,l,bitrate])=>{ try{
@@ -166,7 +168,7 @@ window.FILM=(function(){
     if(slow&&!full) return W[0]; if(!v.loop&&innerWidth>700) return W[W.length-1]; const box=full?Math.max(screen.width,screen.height):v.getBoundingClientRect().width||v.parentNode.clientWidth;
     return W.find(w=>w>=box*d*(d>2.4?.86:.97))||W[W.length-1]; }
   const set=(v,w)=>{ if(w&&w!==at(v)) v.setAttribute('src',v.getAttribute('src').replace(/-\d+\.mp4$/,`-${w}.mp4`)); };
-  const ready=v=>v._ready||(v._ready=asked.then(()=>{ if(!v.currentTime) set(v,best(v)); if(!slow) v.preload=v.loop?'auto':'metadata'; }));
+  const ready=v=>v._ready||(v._ready=asked.then(()=>line(v)).then(()=>{ if(!v.currentTime) set(v,best(v)); if(!slow) v.preload=v.loop?'auto':'metadata'; }));
   const play=v=>{ v._on=true; return ready(v).then(()=>{ if(v._on) return v.play(); }).catch(()=>{}); };
   // Keep the last picture on screen while another size loads.
   function swap(v,w){ const t=v.currentTime; if(v.readyState>1) try{ const c=document.createElement('canvas'); c.width=Math.min(1600,v.videoWidth); c.height=c.width*v.videoHeight/v.videoWidth; c.getContext('2d').drawImage(v,0,0,c.width,c.height); v.poster=c.toDataURL('image/jpeg',.9); }catch(e){}
