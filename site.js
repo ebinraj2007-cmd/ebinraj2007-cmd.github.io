@@ -539,25 +539,31 @@ float reach(vec2 d,out float g){ float dn=smoothstep(0.,.25,d.y), l=length(d*vec
 float way(vec2 p){ vec2 d=p-B; float g,m=length(d),c=smoothstep(.03,.5,m);
   d+=c*.17*(vec2(n2(p*2.5+3.),n2(p*2.5+19.))-.5)+smoothstep(.2,.8,m)*.05*(vec2(n2(p*7.+31.),n2(p*7.+57.))-.5);
   return reach(d,g); }
-// drips hang from the lower edge: w is the space between them, r the radius, len how far they run
-float row(vec2 p,float s,float w,float r,float len,float seed){
-  float c=floor(p.x/w),q=-1.;
-  for(int k=-1;k<=1;k++){ float i=c+float(k),a=h1(i+seed),b=h1(i*1.7+seed+3.),g=h1(i*2.3+seed+9.);
-    float x=(i+.5+(a-.5)*.55)*w, dx=p.x-x, bx=x-B.x, o=r0-abs(bx)-.05-.1*b; if(o<=0.||abs(dx)>.064) continue;
-    float e0=sqrt(max(r0*r0-bx*bx,0.))/.84, z, in0=r0-reach(vec2(bx,e0),z), e1=e0+in0*1.1; if(e1<.03) continue;   // where the lower edge really is
-    float in1=r0-reach(vec2(bx,e1),z), edge=B.y+e1+in1*.9-.075, run=len*(.2+.8*g)*(1.-exp(-o*1.8));
-    float on=smoothstep(0.,.08,o)*smoothstep(0.,.055,r0-way(vec2(x,edge))); if(on<.02) continue; float tip=edge-.06+(run+.11)*on, rr=r*(.72+.5*a)*mix(.55,1.,on), y=p.y-tip;   // it stretches out of the edge x=dx+rr*.35*sin(p.y*9.+i*4.)*smoothstep(0.,.2,-y);
-    float neck=rr*mix(mix(1.,.62,on),1.,smoothstep(-.11,-.004,y));
-    q=sm(q,neck*neck-x*x-max(y,0.)*max(y,0.)*.72-.004*smoothstep(.10,.24,-y-run)-.0009*(1.-on)-.007*smoothstep(.12,.27,s),.00035); }
+// Drips hang from the lower edge: w is the space between them, r the radius, len how far they run.
+// Each is worked out once for a pixel: where it hangs, where its tip is, how thick it is, how long.
+vec4 K[6]; bool any_;
+vec4 hang(vec2 p,float i,float w,float r,float len,float seed){
+  float a=h1(i+seed),b=h1(i*1.7+seed+3.),g=h1(i*2.3+seed+9.), x=(i+.5+(a-.5)*.55)*w, bx=x-B.x, o=r0-abs(bx)-.03-.09*b;
+  if(o<=0.||abs(p.x-x)>.07) return vec4(9.);
+  float e0=sqrt(max(r0*r0-bx*bx,0.))/.84, z, e1=e0+(r0-reach(vec2(bx,e0),z))*1.1; if(e1<.03) return vec4(9.);   // where the lower edge really is
+  float edge=B.y+e1+(r0-reach(vec2(bx,e1),z))*.9-.075, on=smoothstep(0.,.07,o)*smoothstep(-.005,.04,r0-way(vec2(x,edge))); if(on<.02) return vec4(9.);
+  float run=len*(.2+.8*g)*(1.-exp(-o*2.6)), tip=edge-.06+(run+.11)*on;                                           // it stretches out of the edge
+  if(p.y>tip+.075) return vec4(9.);
+  any_=true; return vec4(x,tip,r*(.72+.5*a)*mix(.55,1.,on),run); }
+void gather(vec2 p){ float c=floor(p.x/.155), d=floor((p.x+.043)/.083); any_=false;
+  for(int k=0;k<3;k++){ float f=float(k)-1.; K[k]=hang(p,c+f,.155,.0255,.46,1.); K[k+3]=hang(p,d+f-.518,.083,.0135,.32,31.); } }
+float drips(vec2 p,float s){ float q=-1.;
+  for(int k=0;k<6;k++){ vec4 v=K[k]; if(v.x>8.) continue; float y=p.y-v.y, x=p.x-v.x+v.z*.35*sin(p.y*9.+v.x*41.)*smoothstep(0.,.2,-y);
+    float neck=v.z*mix(.62,1.,smoothstep(-.11,-.004,y));
+    q=sm(q,neck*neck-x*x-max(y,0.)*max(y,0.)*.72-.004*smoothstep(.10,.24,-y-v.w)-.007*smoothstep(.12,.27,s),.00033); }
   return q; }
-float paint(vec2 p){
-  float s=r0-way(p), q=-1.;
-  if(s<.3&&p.y>B.y-.06){ q=row(p,s,.155,.0255,.46,1.); q=sm(q,row(p+vec2(.043,0.),s,.083,.0135,.30,31.),.0003); }
+float paint(vec2 p,bool deep){
+  float s=deep?1.:r0-way(p), q=any_?drips(p,s):-1.;
   float rim=S*S*.6*exp(-pow((s-S*1.1)/(S*1.1),2.)), sheet=(s<S? S*S-(S-s)*(S-s) : S*S)+rim;
-  // slow folds inside, sliding down
-  float f=T*.75, bend=(n2(vec2(p.x*3.1,p.y*1.5-f*.9))-.5)*.22, wx=p.x+bend;
-  float wave=n2(vec2(wx*8.,p.y*1.9-f*1.5))*.62+n2(vec2(wx*17.+7.,p.y*3.6-f*2.4))*.26+n2(vec2(wx*3.7+3.,p.y*2.-f*1.9))*.5;
-  sheet+=S*S*4.*wave*smoothstep(S*.3,S*6.5,s);
+  if(s>S*.3){                                        // slow folds inside, sliding down
+    float f=T*.75, wx=p.x+(n2(vec2(p.x*3.1,p.y*1.5-f*.9))-.5)*.22;
+    float wave=n2(vec2(wx*8.,p.y*1.9-f*1.5))*.62+n2(vec2(wx*17.+7.,p.y*3.6-f*2.4))*.26+n2(vec2(wx*3.7+3.,p.y*2.-f*1.9))*.5;
+    sheet+=S*S*4.*wave*smoothstep(S*.3,S*6.5,s); }
   return sm(q,sheet,.00055); }
 float box(vec2 p,vec2 c,vec2 b,float s){ vec2 d=abs(p-c)-b; return smoothstep(s,-s,max(d.x,d.y)); }
 // what the wet paint mirrors: a tall window on the left, a lamp strip on the right, a low glow from the floor
@@ -576,9 +582,11 @@ void main(){
   // it soaks in where it has been longest, and the page comes through
   float u=clamp((T-1.78)/.9,0.,1.), film=1.; if(u>0.) film=1.-smoothstep(0.,.42,u*(M*1.12+.62)-l-.12*n2(p*vec2(23.,9.))+.02);
   if(film<=0.){ gl_FragColor=vec4(0.); return; }
-  float q=paint(p), a=0., sh=0.; vec2 g=vec2(0.);
-  if(q>-.0016){ g=vec2(paint(p+vec2(e,0.))-q,paint(p+vec2(0.,e))-q)/e; a=clamp(.5+q/max(length(g)*1.3/R.y,1e-6)*.5,0.,1.); }
-  if(a<1.) sh=smoothstep(-.0026,.0006,paint(p-vec2(.004,.011)))*(.30-.1*D);   // soft shadow on the page behind
+  float s0=r0-l; bool deep=s0>.31; any_=false; if(!deep&&p.y>B.y-.06) gather(p);
+  if(!any_&&s0<-.08){ gl_FragColor=vec4(0.); return; }
+  float q=paint(p,deep), a=0., sh=0.; vec2 g=vec2(0.);
+  if(q>-.0016){ g=vec2(paint(p+vec2(e,0.),deep)-q,paint(p+vec2(0.,e),deep)-q)/e; a=clamp(.5+q/max(length(g)*1.3/R.y,1e-6)*.5,0.,1.); }
+  if(a<1.) sh=smoothstep(-.0026,.0006,paint(p-vec2(.004,.011),false))*(.30-.1*D);   // soft shadow on the page behind
   if(a<=0.){ gl_FragColor=vec4(0.,0.,0.,sh); return; }
   float z=sqrt(max(q,0.)+1e-7); vec3 n=normalize(vec3(-g*.5,z*.92));
   vec3 r=vec3(2.*n.z*n.xy,2.*n.z*n.z-1.);
