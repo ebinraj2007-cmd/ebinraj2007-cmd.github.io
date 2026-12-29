@@ -268,7 +268,7 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
       e.style.setProperty('--d',Math.min(k++*g,700)+'ms'); e.classList.add('m-on'); if(e._go) e._go();
       if(g) setTimeout(()=>e.classList.remove('m-up','m-in','m-pop','m-on'),Math.min(k*g,700)+950); }); },{rootMargin:'0px 0px -9% 0px'});
   const pop=(q,c,gap)=>$(q).forEach(e=>{ own(e); e.classList.add(c); late.set(e,gap); io.observe(e); });
-  $('.hero h1,.pjh h1').forEach(h=>split(h));
+  $('.pjh h1').forEach(h=>split(h));
   $('.pj h2,.whead h2,.reel-h h2,.apps-h h2,.app-mh').forEach(h=>{ own(h); split(h); const p=h.closest('.whead')||h; h.classList.add('hd'); h._go=()=>p.classList.add('m-on'); io.observe(h); });
   pop('.dock .dk','m-pop',45); pop('.app-s li','m-in',70); pop('.app-m a','m-up',70); pop('.seol>div','m-in',90); pop('.seow li','m-in',70); pop('.stt','m-pop',26); pop('.svc li','m-in',45); pop('.clinks a','m-pop',70); pop('.pj-num>div','m-up',90); pop('.pj-in li','m-up',45); pop('.gal-s li','m-in',90); pop('.reel-b,.fw-t,.fg article h3,.fg article p,.app-n,.apps-h p,.bxf,.seoc h3,.seoc>p,.seo-go a','m-up',60);
   // Numbers count up to the real figure
@@ -388,6 +388,74 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
   d.querySelectorAll('[data-by]').forEach(b=>b.addEventListener('click',()=>pic(n+ +b.dataset.by))); d.querySelector('.lb-x').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{ if(e.target===d||e.target.className==='lb-m') d.close(); }); d.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft') pic(n+(e.key==='ArrowRight'?1:-1)); });
   d.addEventListener('close',()=>B[n].scrollIntoView({block:'nearest',inline:'center'}));
+})();
+
+/* ── THE BIG WORDS ─────────────────────────────────────────────────────
+   One stretchable font: each letter has its own width, and a row always adds up to the same length. */
+(function(){
+  const H=document.querySelector('.ty'); if(!H) return;
+  const root=document.documentElement, hero=H.closest('.hero'), live=()=>root.classList.contains('mo');
+  // how wide each letter is at six widths, thin and heavy, in em
+  const ADV={B:[[0.085,0.266,0.447,0.628,0.809,0.991],[0.372,0.517,0.661,0.806,0.952,1.097]],U:[[0.095,0.283,0.471,0.659,0.847,1.035],[0.372,0.525,0.678,0.831,0.984,1.137]],I:[[0.05,0.11,0.17,0.23,0.289,0.349],[0.187,0.252,0.318,0.383,0.448,0.513]],L:[[0.07,0.216,0.361,0.507,0.653,0.799],[0.254,0.373,0.493,0.613,0.733,0.853]],D:[[0.081,0.257,0.432,0.607,0.782,0.958],[0.37,0.513,0.656,0.799,0.942,1.085]],W:[[0.163,0.406,0.648,0.89,1.133,1.375],[0.609,0.809,1.01,1.21,1.41,1.61]],E:[[0.071,0.241,0.411,0.581,0.751,0.921],[0.251,0.393,0.535,0.677,0.82,0.962]],S:[[0.088,0.26,0.431,0.603,0.774,0.946],[0.375,0.52,0.664,0.809,0.955,1.1]],T:[[0.074,0.249,0.425,0.6,0.775,0.951],[0.31,0.462,0.614,0.765,0.917,1.069]],F:[[0.073,0.231,0.388,0.546,0.704,0.861],[0.25,0.376,0.501,0.626,0.751,0.877]],O:[[0.087,0.287,0.487,0.687,0.887,1.087],[0.368,0.52,0.673,0.825,0.978,1.13]],N:[[0.106,0.286,0.467,0.648,0.829,1.009],[0.48,0.636,0.791,0.947,1.103,1.258]]};
+  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), at=(t,w)=>{ const p=w*5,k=Math.min(4,p|0); return t[k]+(t[k+1]-t[k])*(p-k); };
+  const adv=(c,w,g)=>{ const t=ADV[c]; return at(t[0],w)+(at(t[1],w)-at(t[0],w))*g; };
+  const row=(q,gap,base)=>{ const el=H.querySelector(q), sets=[...el.querySelectorAll('.ty-l')].map(l=>[...l.children]); return {el,sets,gap,ch:sets[0].map(i=>i.textContent),base,b:base.map(()=>0),g:base.map(()=>1),x:[],w:[],W:1}; };
+  const A=row('.ty-a',-.012,[1,1,1.5,1,1.3,1,1.1]), B=row('.ty-b',.006,[1,1.15,1.1,1.1,1.2,1,1.15]), C=row('.ty-c',-.012,[1,1.12,1,1,1]), all=[A,B,C], lens=H.querySelector('.lens'), glass=lens.querySelector('.ty-l');
+  const Z=1.22; let rest=[1,.3375], lp=null;
+  function lay(r){
+    let lo=0, hi=1.6; const wid=k=>r.ch.map((c,i)=>c?cl(k*r.base[i]*(1+r.b[i])):0), len=w=>w.reduce((s,x,i)=>s+(r.ch[i]?adv(r.ch[i],x,1)+r.gap:.13),0)-r.gap;
+    for(let n=0;n<15;n++){ const m=(lo+hi)/2; len(wid(m))>r.W?hi=m:lo=m; }
+    const w=wid(lo); let x=0; r.ch.forEach((c,i)=>{ r.x[i]=x; r.w[i]=c?adv(c,w[i],1):.13; x+=r.w[i]+(c?r.gap:0); if(!c) return;
+      const v=`'wdth' ${(50+100*w[i]).toFixed(1)},'wght' ${Math.round(100+800*r.g[i])}`; r.sets.forEach(s=>{ s[i].style.fontVariationSettings=v; if(r===B) s[i].style.setProperty('--x',r.x[i].toFixed(3)); }); });
+    if(r===C) rest=[r.x[1]+r.w[1]/2,.3375];
+  }
+  function look(p){ lp=p; lens.style.setProperty('--lx',p[0].toFixed(4)+'em'); lens.style.setProperty('--ly',p[1].toFixed(4)+'em'); glass.style.transform=`translate(${(.37-p[0]*Z).toFixed(4)}em,${(.37-(p[1]+.1025)*Z).toFixed(4)}em) scale(${Z})`; }
+  function size(){ all.forEach(r=>{ const f=parseFloat(getComputedStyle(r.el).fontSize); r.W=r.el.clientWidth/f; r.f=f; lay(r); }); B.el.style.setProperty('--bw',B.W.toFixed(3)+'em'); look(rest); }
+  size();
+
+  // 1. The opening
+  const back=t=>{ t=cl(t)-1; return 1+t*t*(2.4*t+1.4); }, out=t=>1-Math.pow(1-cl(t),3), ease=t=>{ t=cl(t); return t*t*(3-2*t); };
+  let t0=0, done=false, on=false;
+  function open(t){
+    A.sets[0].forEach((e,i)=>{ if(!A.ch[i]) return; const k=(t-60-i*75)/520; A.g[i]=out(k*1.05); e.style.opacity=cl(k*5); e.style.transform=k<1?`translateY(${((back(k)-1)*.9).toFixed(3)}em)`:''; });
+    B.sets[0].forEach((e,i)=>{ const k=(t-560-i*55)/480; e.style.opacity=cl(k*4); e.style.transform=k<1?`translateY(${((1-back(k))*.55).toFixed(3)}em)`:''; });
+    // the glass comes in from the right, and each letter it passes is found
+    const k=ease((t-1350)/950), end=C.W+.5, x=t<2300?end+(-.1-end)*ease((t-1350)/620):rest[0], p=t<1970?[x,.3375+Math.sin(k*7)*.05]:[-.1+(rest[0]+.1)*back((t-1970)/420),.3375];
+    look(p); C.sets[0].forEach((e,i)=>{ const c=C.x[i]+C.w[i]/2; if(p[0]<c+.1&&t>1350) e._f=1; e.style.opacity=e._f?1:.13; }); lens.style.opacity=t>1350?1:0;
+    lay(A); if(t>2450){ done=true; [A,B,C].forEach(r=>{ r.g.fill(1); r.sets.forEach(s=>s.forEach(e=>{ e.style.opacity=e.style.transform=''; })); lay(r); }); lens.style.opacity=''; look(rest); wake(); }
+  }
+  // 2. Letters swell where the finger or the pointer is, and a slow wave runs through them now and then
+  let ptr=null, wave=null;
+  function live2(now){
+    let busy=false; const wv=wave&&(now-wave)/1500; if(wv>1) wave=null;
+    all.forEach((r,n)=>{ let ch=false; r.b.forEach((b,i)=>{ if(!r.ch[i]) return; const c=(r.x[i]+r.w[i]/2)/r.W; let to=0;
+        if(ptr){ const q=ptr.r[n], d=(q[0]-c)/.13, dy=Math.max(0,Math.abs(q[1]-.34)-.34); to=1.25*Math.exp(-d*d)*Math.exp(-dy*dy*14); }
+        else if(wave){ const d=(wv*1.5-.25-(n===2?1-c:c))/.15; to=.7*Math.exp(-d*d); }
+        const nb=b+(to-b)*.17; if(Math.abs(nb-b)>.0012){ r.b[i]=nb; ch=busy=true; } else if(Math.abs(to)<.002&&b){ r.b[i]=0; ch=true; } });
+      if(ch) lay(r); });
+    let to=rest; if(ptr&&ptr.r[2][1]>-.12&&ptr.r[2][1]<.8) to=[cl(ptr.r[2][0]*C.W,.2,C.W-.2),cl(ptr.r[2][1],.24,.44)];
+    const nx=lp[0]+(to[0]-lp[0])*.16, ny=lp[1]+(to[1]-lp[1])*.16; if(Math.abs(nx-lp[0])+Math.abs(ny-lp[1])>.0008){ look([nx,ny]); busy=true; } else if(lp!==to) look(to);
+    return busy||!!wave;
+  }
+  const tick=now=>{ if(!done){ if(!t0) t0=now; if(hero._q>.12) t0=now-9999; open(now-t0); requestAnimationFrame(tick); return; } if(live2(now)) requestAnimationFrame(tick); else on=false; };
+  const wake=()=>{ if(!on){ on=true; requestAnimationFrame(tick); } };
+  const idle=()=>live()&&done&&!document.hidden&&!(hero._q>.1);
+  // 3. The sites inside the letters change
+  const im=['wave','stem','naj','muneera'].map(n=>`url(img/type/${n}.webp)`), [front,next]=B.el.querySelectorAll('.ty-l'); let n=0; next.style.visibility='hidden';
+  function swap(){ if(!idle()) return; n=(n+1)%im.length; next.style.setProperty('--im',im[n].replace('img/',new URL('img/',location.href).href)); next.style.visibility='';
+    next.animate([{clipPath:'inset(-10% 100% -10% 0)'},{clipPath:'inset(-10% 0 -10% 0)'}],{duration:720,easing:'cubic-bezier(.6,0,.2,1)'}).onfinish=()=>{ front.style.setProperty('--im',next.style.getPropertyValue('--im')); requestAnimationFrame(()=>next.style.visibility='hidden'); }; }
+  const start=()=>{
+    H.classList.add('go'); if(!live()||hero.classList.contains('late')){ H.classList.add('now'); done=true; size(); } else { on=true; requestAnimationFrame(tick); }
+    if(!live()) return;
+    setTimeout(()=>im.slice(1).forEach(u=>{ new Image().src=u.slice(4,-1); }),2600); setInterval(swap,3200); setInterval(()=>{ if(idle()&&!ptr){ wave=performance.now(); wake(); } },6400);
+    const where=e=>{ ptr={r:all.map(r=>{ const b=r.el.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/r.f]; })}; wake(); }; let off=0;
+    H.addEventListener('pointermove',e=>{ if(done){ where(e); clearTimeout(off); } },{passive:true}); H.addEventListener('pointerdown',e=>{ if(done) where(e); },{passive:true});
+    const leave=()=>{ clearTimeout(off); off=setTimeout(()=>{ ptr=null; wake(); },e0.touch?500:0); }, e0={}; H.addEventListener('pointerup',e=>{ e0.touch=e.pointerType!=='mouse'; if(e0.touch) leave(); }); ['pointerleave','pointercancel'].forEach(t=>H.addEventListener(t,e=>{ e0.touch=e.pointerType!=='mouse'; leave(); }));
+  };
+  const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("20px Words",'B'),document.fonts.load("20px Hand",'t')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
+  const shown=new Promise(r=>{ if(!root.hasAttribute('data-loading')) return r(); const m=new MutationObserver(()=>{ if(!root.hasAttribute('data-loading')){ m.disconnect(); r(); } }); m.observe(root,{attributes:true}); });
+  Promise.all([fonts,shown]).then(()=>{ size(); start(); });
+  let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(done) size(); },80); });
 })();
 
 /* ── THE RING: says Drag or Open where that helps ──────────────────── */
