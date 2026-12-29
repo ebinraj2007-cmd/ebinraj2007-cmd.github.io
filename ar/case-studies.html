@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-loading>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#f4f4f2" />
+<title>دراسات الحالة: إيبن راج، مصمم منتجات وتجربة مستخدم</title>
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ebin Raj">
+<meta property="og:title" content="دراسات الحالة: إيبن راج، مصمم منتجات وتجربة مستخدم">
+<meta property="og:description" content="ثلاث دراسات حالة كاملة لإيبن راج: البحث، وقرارات التصميم التي نتجت عنه، وما غيّره اختبار الاستخدام، وما تم إطلاقه.">
+<meta property="og:url" content="https://ebinraj.me/ar/case-studies.html"><meta property="og:locale" content="ar_AE">
+<meta property="og:image" content="https://ebinraj.me/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أبني موقعك، ثم أجعل الناس يجدونه. إيبن راج، الشارقة.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
+<meta name="description" content="ثلاث دراسات حالة كاملة لإيبن راج: البحث، وقرارات التصميم التي نتجت عنه، وما غيّره اختبار الاستخدام، وما تم إطلاقه." />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="../logo.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<link rel="manifest" href="../site.webmanifest" />
+<style id="skcss">#skel{position:fixed;inset:0;z-index:1000;background:#f4f4f2;opacity:0;
+  animation:skfade .35s ease 120ms both}
+#skel.sk-dark{background:#0b0b0d}
+@keyframes skfade{to{opacity:1}}
+html.sk-done #skel{animation:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.sk-shell{position:absolute;inset:0;overflow:hidden}
+
+
+.sk{display:block;position:relative;overflow:hidden;border-radius:8px;background:#dbdbd6}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(100%);
+  background:linear-gradient(-90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 100%);
+  animation:skwave 2.4s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes skwave{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.sk-d1::after{animation-delay:.1s}.sk-d2::after{animation-delay:.2s}
+.sk-d3::after{animation-delay:.3s}.sk-d4::after{animation-delay:.4s}
+.sk-dark .sk{background:#212227}
+.sk-dark .sk::after{background:linear-gradient(-90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 100%)}
+.calm .sk::after{animation:none;opacity:.4;transform:none}
+
+
+.sk-nav{position:absolute;top:14px;right:0;left:0;height:56px;z-index:6}
+.sk-nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+@media(max-width:620px){.sk-navr .sk-nlink{display:none}}
+
+.sk-navr{display:flex;align-items:center;gap:22px}
+
+
+.sk-hero{position:absolute;top:70px;right:0;left:0;height:100vh}
+.sk-hero .glass{display:block}
+.sk-hero .glass .h{margin-bottom:10px}
+.sk-hero .glass .rg{align-items:center;gap:12px}
+.sk-hero .hname{height:.78em;display:flex;align-items:center;justify-content:center}
+.sk-name{width:min(68%,990px);height:78%;border-radius:16px}
+@media(max-width:680px){.sk-hero .glass{display:none}}
+
+
+.sk-workbody{position:absolute;top:70px;right:0;left:0;bottom:0;background:#0b0b0d;padding:92px 0}
+@media(max-width:680px){.sk-workbody{padding:64px 0}}
+.sk-workbody .whead h2{margin:0}
+.sk-workbody .allnote{display:block}
+.sk-workbody .whead h2 .sk,.sk-workbody .allnote .sk{display:inline-block;vertical-align:middle}
+.sk-mob{display:none}
+@media(max-width:720px){.sk-mob{display:inline}}
+.sk-card{display:grid;grid-template-columns:52% 48%;min-height:511px;
+  border:1px solid rgba(255,255,255,.13);border-radius:16px;overflow:hidden}
+.sk-cardl{padding:52px 48px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.sk-cardr{background:#111214;border-right:1px solid rgba(255,255,255,.13)}
+@media(max-width:720px){
+  .sk-card{grid-template-columns:1fr;min-height:676px}
+  .sk-cardl{padding:30px 24px}
+  .sk-cardr{border-right:none;border-top:1px solid rgba(255,255,255,.13);min-height:200px}
+}
+
+
+.sk-notice{position:absolute;right:50%;bottom:56px;transform:translateX(50%);width:min(340px,82vw);
+  text-align:center;opacity:0;transition:opacity .5s ease;pointer-events:none;z-index:8}
+html.sk-slow .sk-notice{opacity:1;pointer-events:auto}
+.sk-noticetxt{font-family:'ArText','Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6a6a6a}
+.sk-track{margin-top:12px;height:2px;background:rgba(0,0,0,.12);border-radius:2px;overflow:hidden}
+.sk-fill{height:100%;width:0;background:#ff3b30;transition:width .45s ease}
+.sk-skip{margin-top:16px;display:none;font-family:'ArText','Space Mono',monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:#6a6a6a;background:none;border:1px solid #e3e3e0;border-radius:999px;
+  padding:9px 16px;cursor:pointer;transition:border-color .25s,color .25s}
+.sk-skip:hover{border-color:#0e0e0e;color:#0e0e0e}
+html.sk-stuck .sk-skip{display:inline-block}
+.sk-dark .sk-noticetxt,.sk-dark .sk-skip{color:#8a8a8a}
+.sk-dark .sk-track{background:rgba(255,255,255,.14)}
+.sk-dark .sk-skip{border-color:rgba(255,255,255,.18)}</style>
+<script id="mojs">/* Runs first: the saved theme, and whether things may move. Windows reports "less movement" when animations are only switched off to save power, so there the site still moves and shows a switch to stop it. */
+(function(d,w){ var g=function(k){ try{ return localStorage.getItem(k); }catch(e){} }, os=matchMedia('(prefers-reduced-motion:reduce)').matches, m=g('motion');
+w.CALM=m?m==='off':os&&!/Windows/.test(navigator.userAgent); if(os||m) d.classList.add('rm'); if(w.CALM) d.classList.add('calm');
+if(g('theme')==='dark'){ d.dataset.theme='dark'; var t=document.querySelector('meta[name=theme-color]'); if(t) t.content='#0e0e10'; }
+if(!w.CALM&&w.IntersectionObserver&&w.CSS&&CSS.supports('overflow-x','clip')){ d.classList.add('mo'); setTimeout(function(){ if(!w.MOTION) d.classList.remove('mo'); },7000); } })(document.documentElement,window);</script>
+<script id="skjs">/* Skeleton loader. Runs from <head> before the stylesheet, so a slow
+   stylesheet cannot stop it. The skeleton itself needs no JS to appear:
+   CSS fades it in at 120ms. JS only ends it, and escalates when slow. */
+(function () {
+  var d = document.documentElement, t0 = Date.now(), finished = false;
+  var SHOW = 120, MIN_VISIBLE = 400, SLOW_AT = 3000, STUCK_AT = 8000, HARD_CAP = 20000;
+  var tSlow = setTimeout(function () { if (!finished) d.classList.add('sk-slow'); }, SLOW_AT);
+  var tStuck = setTimeout(function () { if (!finished) d.classList.add('sk-stuck'); }, STUCK_AT);
+  var tCap = setTimeout(finish, HARD_CAP);
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(tSlow); clearTimeout(tStuck); clearTimeout(tCap);
+    var elapsed = Date.now() - t0;
+    var wait = elapsed < SHOW ? 0 : Math.max(0, SHOW + MIN_VISIBLE - elapsed);
+    setTimeout(function () {
+      d.classList.add('sk-done'); d.removeAttribute('data-loading');
+      setTimeout(function () {
+        var s = document.getElementById('skel');
+        if (s && s.parentNode) s.parentNode.removeChild(s);
+      }, 700);
+    }, wait);
+  }
+
+  document.addEventListener('click', function (e) {
+    for (var t = e.target; t && t.classList; t = t.parentNode)
+      if (t.classList.contains('sk-skip')) { finish(); return; }
+  }, true);
+
+  function wire() {
+    var s = document.getElementById('skel'); if (!s) return;
+    var fill = s.querySelector('.sk-fill');
+    var imgs = [].slice.call(document.images);
+    var total = imgs.length + 2, done = 0;
+    function step() { done++; if (fill) fill.style.width = Math.min(100, Math.round(done / total * 100)) + '%'; }
+    imgs.forEach(function (im) {
+      if (im.complete) step();
+      else { im.addEventListener('load', step, { once: true }); im.addEventListener('error', step, { once: true }); }
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(step); else step();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, { once: true });
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.rtl.css">
+<link rel="canonical" href="https://ebinraj.me/ar/case-studies.html">
+<link rel="alternate" hreflang="en" href="https://ebinraj.me/case-studies.html">
+<link rel="alternate" hreflang="ar" href="https://ebinraj.me/ar/case-studies.html">
+<link rel="alternate" hreflang="x-default" href="https://ebinraj.me/case-studies.html">
+</head>
+<body>
+
+<div id="skel" class="sk-dark">
+  <div class="sk-shell" aria-hidden="true">
+    <div class="sk-nav"><div class="wrap"><span class="sk sk-d1" style="width:107px;height:15px"></span><span class="sk-navr"><span class="sk sk-d2 sk-nlink" style="width:38px;height:11px"></span><span class="sk sk-d3 sk-nlink" style="width:33px;height:11px"></span><span class="sk sk-d3 sk-nlink" style="width:46px;height:11px"></span><span class="sk sk-d4" style="width:132px;height:35px;border-radius:2px"></span></span></div></div>
+    <div class="sk-workbody sec"><div class="wrap">
+      <div class="whead"><h2><span class="sk sk-d1" style="width:min(144px,62vw);height:.62em"></span></h2></div>
+      <p class="allnote"><span class="sk sk-d2" style="width:min(568px,86%);height:12px"></span><br><span class="sk sk-d3" style="width:min(430px,64%);height:12px"></span><span class="sk-mob"><br><span class="sk sk-d4" style="width:78%;height:12px"></span><br><span class="sk sk-d1" style="width:44%;height:12px"></span></span></p>
+      <div class="pcards"><div class="sk-card"><div class="sk-cardl"><span class="sk sk-d1" style="width:96px;height:11px"></span><span class="sk sk-d2" style="width:70%;height:27px"></span><span class="sk sk-d3" style="width:100%;height:12px"></span><span class="sk sk-d3" style="width:86%;height:12px"></span><span class="sk sk-d4" style="width:52%;height:12px"></span></div><div class="sk-cardr"></div></div></div>
+    </div></div>
+  </div>
+  <div class="sk-notice" role="status" aria-live="polite">
+    <div class="sk-noticetxt">ما زال التحميل جارياً</div>
+    <div class="sk-track"><div class="sk-fill"></div></div>
+    <button type="button" class="sk-skip">اعرض الصفحة الآن</button>
+  </div>
+</div>
+<div id="bar"></div>
+
+<nav><div class="wrap in">
+  <a class="brand" href="index.html"><i></i> EBIN RAJ</a>
+  <div class="nl"><a href="index.html">الرئيسية</a><a href="index.html#projects">الأعمال</a><a href="index.html#seo">الظهور في جوجل</a><a href="web.html">الويب</a><a href="index.html#about">عني</a><span class="nt"><a href="../case-studies.html" lang="en" hreflang="en" dir="ltr">English</a><button type="button" class="nt-d" aria-label="الوضع الداكن" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg></button></span><a class="cta" href="index.html#contact">تواصل معي</a></div>
+</div></nav>
+<style>
+  .csw{background:var(--bg);padding:96px 0 40px}
+  .cshead{max-width:820px;margin-bottom:64px}
+  .cshead h1{font-size:clamp(38px,7vw,76px);margin:14px 0 20px}
+  .cshead p{color:var(--faint);font-size:17px;max-width:640px}
+  .cs{border-top:1px solid var(--line);padding:64px 0}
+  .cs:last-of-type{border-bottom:1px solid var(--line)}
+  .csgrid{display:grid;grid-template-columns:250px 1fr;gap:56px;align-items:start}
+  @media(max-width:860px){.csgrid{grid-template-columns:1fr;gap:28px}}
+  .csside{position:sticky;top:96px}
+  @media(max-width:860px){.csside{position:static}}
+  .csnum{font-family:'ArText','Space Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.16em}
+  .csside h2{font-size:30px;margin:10px 0 14px}
+  .csmeta{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .csmeta div{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;
+    padding:5px 0;color:var(--faint)}
+  .csmeta div b{color:var(--text);font-weight:500;text-align:left}
+  .csbody{max-width:680px}
+  .cslede{font-size:19px;line-height:1.55;margin-bottom:34px;color:var(--text)}
+  .csstep{margin-bottom:30px}
+  .csstep > .lbl{display:block;margin-bottom:9px}
+  .csstep p{color:#3a3a3a;margin-bottom:11px}
+  .csstep p:last-child{margin-bottom:0}
+  .csquote{border-right:2px solid var(--acc);padding:4px 18px 4px 0;margin:18px 0;
+    font-size:17px;line-height:1.5}
+  .csout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:26px}
+  .csout .lbl{display:block;margin-bottom:12px}
+  .csout ul{list-style:none}
+  .csout li{position:relative;padding-right:16px;margin-bottom:7px;font-size:14.5px}
+  .csout li:last-child{margin-bottom:0}
+  .csout li::before{content:"";position:absolute;right:0;top:8px;width:4px;height:4px;background:var(--acc)}
+  .csback{padding:56px 0 24px}
+  .csback a{font-family:'ArText','Space Mono',monospace;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:3px}
+  .csback a:hover{color:var(--text);border-color:var(--text)}
+</style>
+
+<section class="csw">
+  <div class="wrap">
+    <div class="cshead rv">
+      <span class="lbl">دراسات الحالة</span>
+      <h1>كيف جرى العمل<br>فعلاً.</h1>
+      <p>ثلاثة مشاريع كاملة: البحث، وقرارات التصميم التي فرضها، وما غيّره اختبار الاستخدام، وما كنت سأفعله بشكل مختلف. النتائج في صفحة الأعمال، وهنا الأسباب التي وراءها.</p>
+    </div>
+  <article class="cs rv" id="wavefest" style="scroll-margin-top:90px">
+   <div class="csgrid">
+    <div class="csside">
+      <div class="csnum">الحالة 01</div>
+      <h2>Wave Fest</h2>
+      <div class="csmeta"><div><span>الدور</span><b>المصمم الوحيد</b></div><div><span>النوع</span><b>عمل لعميل</b></div><div><span>السنة</span><b>2026</b></div><div><span>بُني باستخدام</span><b>Figma, React, Supabase</b></div><div><span>الحالة الآن</span><b>يعمل الآن</b></div></div>
+    </div>
+    <div class="csbody">
+      <p class="cslede">كانت شركة إماراتية لتأجير اليخوت تستقبل زواراً لكنها تخسر الاستفسارات. طُلب مني إعادة تصميم تجربة الحجز، فانتهى الأمر بإعادة تصميم طريقة إدارة العمل نفسه.</p>
+    <div class="csstep"><span class="lbl">السياق</span>
+      <p>تبيع الشركة رحلات تبدأ من بضعة آلاف من الدراهم. وكل حجز يبدأ باستفسار، فالعمل كله يعتمد على استعداد الزائر لبدء محادثة. كان الموقع القديم يصف اليخوت بدقة، ومع ذلك كان يحقق نتائج ضعيفة.</p>
+    </div>
+    <div class="csstep"><span class="lbl">البحث</span>
+      <p>أجريت مقابلات مع المالك والموظفين الذين يردون على الاستفسارات، لأنهم وحدهم من يعرف أين تتوقف المحادثات فعلاً. وتبيّن أن ذلك أهم من أي شيء يمكنني استنتاجه من الموقع نفسه.</p>
+      <p>خرجت بأمرين. الأول أن العملاء يكررون الأسئلة نفسها قبل أن يستفسروا، والإجابات غير موجودة في الصفحة. والثاني أن المالك لا يستطيع تغيير سعر أو جولة من دون أن يدفع لأحد، فكان المحتوى يتقادم بصمت، وتقلّ دقة الموقع كلما طال بقاؤه.</p>
+    </div>
+    <div class="csstep"><span class="lbl">مشكلة التصميم</span>
+      <p>ظننتها في البداية مشكلة في ترتيب الصفحة، ولم تكن كذلك. كانت مشكلة معلومات من جهة العميل، ومشكلة تحديث من جهة العمل، وكانت الثانية تسبب الأولى ببطء.</p>
+    </div>
+    <div class="csstep"><span class="lbl">قرارات التصميم</span>
+      <p>صممت الرحلة حول الأسئلة التي يطرحها الناس فعلاً لا حول بنية الموقع القديم، وجعلت السعر واضحاً لحظة الاهتمام بدل أن يكون عند الطلب. فالسعر الواحد ألغى مراسلة إضافية قال لي الموظفون إن قلة من الناس يعودون بعدها.</p>
+      <p>وضعت مساعد محادثة بقاعدة معرفة عند لحظة التردد، لا في زاوية كل صفحة، ليجيب عن السؤال المحدد الذي يفصل الزائر عن الاستفسار.</p>
+      <p>صُممت لوحة الإدارة ومحرر المحتوى ليتمكن مالك غير تقني من تغيير السعر بلا مبرمج. كان ذلك قراراً تصميمياً حول من يملك المفاتيح، لا مجرد ميزة مطلوبة.</p>
+    </div>
+    <div class="csstep"><span class="lbl">الاختبار</span>
+      <p>قبل الإطلاق أجريت جلسات اختبار لمسار الحجز مع العميل ومع أشخاص يستخدمونه لأول مرة. راقبت أين يتباطؤون بدل أن أسألهم إن كان يعجبهم.</p>
+      <p>تركّز التردد في منتصف مسار الاستفسار، عند خطوات كنت أظنها ضرورية، فحذفتها. أُطلق المسار أقصر مما صممته، وهذا أكثر جزء يسعدني في المشروع.</p>
+    </div>
+    <div class="csstep"><span class="lbl">ما كنت سأفعله بشكل مختلف</span>
+      <p>كنت سأختبر جهة الإدارة بالدقة نفسها التي اختبرت بها جهة العميل. صممت محرر المحتوى بعناية لكنني تحققت منه أقل بكثير من مسار الحجز، والمالك هو من يعمل عليه كل أسبوع.</p>
+    </div>
+      <div class="csout"><span class="lbl">ما تم إطلاقه</span><ul><li>رحلة استفسار أقصر بعد الاختبار، بسعر واحد واضح</li><li>لوحة إدارة ومحرر محتوى يستخدمهما المالك بلا مبرمج</li><li>مساعد محادثة بقاعدة معرفة عند نقطة التردد</li><li>يعمل الآن، ويحدّثه العميل بنفسه</li></ul></div>
+    </div>
+   </div>
+  </article>
+  <article class="cs rv" id="stem" style="scroll-margin-top:90px">
+   <div class="csgrid">
+    <div class="csside">
+      <div class="csnum">الحالة 02</div>
+      <h2>Stem by Stem</h2>
+      <div class="csmeta"><div><span>الدور</span><b>المصمم الوحيد</b></div><div><span>النوع</span><b>منتج للمستهلك</b></div><div><span>السنة</span><b>2026</b></div><div><span>بُني باستخدام</span><b>Stripe، واجهة عربية، وضع داكن</b></div><div><span>الحالة الآن</span><b>موقع تجريبي يعمل الآن</b></div></div>
+    </div>
+    <div class="csbody">
+      <p class="cslede">متجر زهور إلكتروني كان تصفح الكتالوج فيه هو ما يمنع الناس من الشراء. ولم يكن الحل كتالوجاً أفضل.</p>
+    <div class="csstep"><span class="lbl">البحث</span>
+      <p>راقبت الناس وهم يتسوقون. ظهر العائق سريعاً ولم يكن ما توقعته: كانوا يعرفون المناسبة ويعرفون الشعور الذي يريدون إيصاله، لكنهم لا يعرفون ماذا يطلبون. كان الموقع يطلب منهم الاختيار بين الورد والأوكالبتوس بينما كل ما في بالهم هو الاعتذار.</p>
+    </div>
+    <p class="csquote">التصفح حسب الفئات يفترض أن العميل يعرف الجواب مسبقاً. هؤلاء العملاء كانوا يعرفون السؤال.</p>
+    <div class="csstep"><span class="lbl">قرارات التصميم</span>
+      <p>صممت مدخلاً ثانياً بدل أن أستبدل الأول. يصف العميل شعوره بكلماته فتؤلف الواجهة الباقة منه، ويبقى مسار الاختيار زهرة زهرة لمن يفضل التحكم بكل عنصر. فحرمان من يريد الاختيار سيئ بقدر فرض الاختيار على من لا يريده.</p>
+      <p>صُممت الواجهة العربية من اليمين إلى اليسار والوضع الداكن من أول شاشة، ولم يُضافا لاحقاً. فإضافة العربية لاحقاً تعني اكتشاف كل افتراض ثابت عن الاتجاه في أسوأ وقت، ويظهر ذلك في النتيجة.</p>
+      <p>أما الدفع فأبقيته مألوفاً عن قصد: سلة، وStripe، وتسجيل دخول، واختيار التوصيل في اليوم نفسه إلى الإمارات السبع. مكان التجديد هو الاكتشاف، حين يكون العميل متردداً. أما عند الدفع فالمألوف هو الميزة.</p>
+    </div>
+    <div class="csstep"><span class="lbl">ما كنت سأفعله بشكل مختلف</span>
+      <p>كنت سأختبر مسار وصف الشعور مقابل مسار الكتالوج كما يجب، مع الأشخاص أنفسهم والمهمة نفسها، بدل الثقة بأن الملاحظة تنطبق على الجميع. أظن أنها تنطبق، لكنني لم أثبت ذلك.</p>
+    </div>
+      <div class="csout"><span class="lbl">ما تم إطلاقه</span><ul><li>مساران للاكتشاف: صِف شعوراً، أو ابنِ الباقة زهرة زهرة</li><li>واجهة عربية كاملة ووضع داكن، مصممان منذ البداية</li><li>سلة ودفع عبر Stripe وتسجيل دخول وتوصيل في اليوم نفسه إلى الإمارات السبع</li><li>دفع مألوف، عن قصد</li></ul></div>
+    </div>
+   </div>
+  </article>
+  <article class="cs rv" id="barjeel" style="scroll-margin-top:90px">
+   <div class="csgrid">
+    <div class="csside">
+      <div class="csnum">الحالة 03</div>
+      <h2>Barjeel</h2>
+      <div class="csmeta"><div><span>الدور</span><b>المصمم الوحيد</b></div><div><span>النوع</span><b>الثقة والأمان</b></div><div><span>السنة</span><b>2026</b></div><div><span>بُني باستخدام</span><b>يعمل على الجهاز، 20 فحصاً، 100 اختبار</b></div><div><span>الحالة الآن</span><b>يعمل الآن</b></div></div>
+    </div>
+    <div class="csbody">
+      <p class="cslede">ماسح QR يخبرك إلى أين يؤدي الرمز فعلاً. لم يكن الصعب اكتشاف الهجوم، بل كتابة التحذير.</p>
+    <div class="csstep"><span class="lbl">مشكلة التصميم</span>
+      <p>رمز QR الخبيث مصمم ليكون خفياً. نطاق متشابه، أو أحرف متماثلة في punycode، أو خلط بين الأبجديات: كلها مصنوعة لتخدع النظرة السريعة. الاكتشاف يُحل بالكود. أما مشكلة التصميم فهي أن تخبر شخصاً لا يعرف المصطلحات التقنية بأن ما يوشك على فتحه ليس كما يدّعي، في الثانيتين اللتين سيمنحك إياهما.</p>
+    </div>
+    <div class="csstep"><span class="lbl">قرارات التصميم</span>
+      <p>أشد القرارات صرامة كان ما يرفض المنتج فعله: لا يفتح رابطاً نيابة عن المستخدم أبداً. فأداة الأمان التي تفتح الروابط عنك يجب أن تصيب في كل مرة، ولا شيء يصيب في كل مرة.</p>
+      <p>يعمل بالكامل على الجهاز. لا يغادر هاتفك شيء مما تمسحه، وهذا يعني أيضاً أن المنتج لا يمكن أن يتحول بصمت إلى سجل لكل مكان زرته.</p>
+      <p>يعرض التحذير ما يدّعيه النطاق بجانب ما هو عليه فعلاً، لأن الفرق بينهما هو القصة كلها، وهو أكثر إقناعاً من أي وصف لدرجة الخطورة.</p>
+    </div>
+    <div class="csstep"><span class="lbl">الاختبار</span>
+      <p>اختبرت شاشات التحذير مع مستخدمين غير تقنيين، وكان السؤال محدداً: من دون أن أشرح شيئاً، هل تعرف ما الذي تخبرك به الشاشة وما الذي عليك فعله؟</p>
+      <p>فشلت الصياغة الأولى في هذا الاختبار. كانت دقيقة وبلا فائدة، لأنها وصفت الآلية بدل النتيجة. أعدت كتابتها حول ما تعنيه لمن يحمل الهاتف، وواصلت الاختبار حتى وصل الخطر من دون شرح.</p>
+    </div>
+    <div class="csstep"><span class="lbl">ما كنت سأفعله بشكل مختلف</span>
+      <p>كنت سأختبر الحالة الآمنة أكثر من الحالة الخطرة. فالماسح الذي يقلق الناس من رموز سليمة فشل بطريقة أخرى، لكنه فشل، وقد صرفت معظم انتباهي على حالة التحذير.</p>
+    </div>
+      <div class="csout"><span class="lbl">ما تم إطلاقه</span><ul><li>شاشات خطر مكتوبة لغير التقنيين ومختبرة للفهم</li><li>اكتشاف النطاقات المتشابهة وpunycode وخلط الأبجديات، عبر 20 فحصاً</li><li>يعمل كاملاً بلا إنترنت: لا شيء عن المستخدم يغادر الجهاز</li><li>لا يفتح رابطاً نيابة عن المستخدم أبداً</li></ul></div>
+    </div>
+   </div>
+  </article>
+    <div class="csback rv"><a href="index.html"><svg class="upr upr-l" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.2 6H2M5.5 2.4L1.9 6l3.6 3.6"/></svg>العودة إلى الموقع</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap in"><span>© Ebin Raj 2026</span><span>الشارقة، الإمارات</span><span>ebinraj2007@gmail.com</span></div></footer>
+<button id="snd"><span class="eq"><i></i><i></i><i></i></span> الصوت مغلق</button>
+
+<script id="words">window.WORDS={"Sound on": "الصوت يعمل", "Sound off": "الصوت مغلق", "Play the slideshow": "شغّل العرض", "Pause the slideshow": "أوقف العرض", "Play: ": "شغّل: ", "Pause: ": "أوقف: ", "Menu": "القائمة", "Close": "إغلاق", "Message me on WhatsApp": "راسلني على واتساب", "Dark mode": "الوضع الداكن", "Light mode": "الوضع الفاتح", "Turn motion on": "شغّل الحركة", "Turn motion off": "أوقف الحركة", ", running live": "، يعمل مباشرة", "Drag": "اسحب", "Open": "افتح"}</script>
+<script src="../site.js" defer></script>
+</body>
+</html>
