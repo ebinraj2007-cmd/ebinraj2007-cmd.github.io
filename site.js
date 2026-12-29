@@ -181,7 +181,11 @@ window.FILM=(function(){
     if(!go){ if(!v.webkitEnterFullscreen) return; const f=()=>v.webkitEnterFullscreen(); if(v.readyState) f(); else v.addEventListener('loadedmetadata',f,{once:true}); v.play().catch(()=>{}); return; }
     const w=best(v,true); if(w>at(v)) swap(v,w); v.controls=true; const r=go.call(v); if(r&&r.catch) r.catch(()=>{ v.controls=false; }); v.play().catch(()=>{}); }
   for(const e of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(e,()=>document.querySelectorAll('.flm video').forEach(v=>{ if(v!==big()) v.controls=false; }));
-  const near=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ near.unobserve(x.target); ready(x.target); } }),{rootMargin:'110% 0px'});
+  // One film loads at a time, the closest to the middle of the screen first, so the one being watched gets the whole line.
+  const wait=[]; let busy=false; const off=v=>{ const r=v.getBoundingClientRect(); return Math.abs(r.top+r.height/2-innerHeight/2); };
+  function next(){ if(busy||!wait.length) return; busy=true; const v=wait.sort((a,b)=>off(b)-off(a)).pop(); const done=()=>{ if(!done.x){ done.x=1; busy=false; next(); } };
+    ready(v).then(()=>{ if(slow||!v.loop||v.readyState>3) return done(); v.addEventListener('canplaythrough',done,{once:true}); v.addEventListener('error',done,{once:true}); setTimeout(done,8000); }); }
+  const near=new IntersectionObserver(es=>{ es.forEach(x=>{ if(x.isIntersecting){ near.unobserve(x.target); wait.push(x.target); } }); next(); },{rootMargin:'110% 0px'});
   document.querySelectorAll('video[data-w]').forEach(v=>{ if(!window.CALM||!v.loop) near.observe(v); v.addEventListener('waiting',()=>{ if(v.currentTime>.5&&!v.seeking) v._wait=(v._wait||0)+1; }); });
   return {play,pause,full,best,big};
 })();
