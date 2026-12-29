@@ -811,6 +811,8 @@ nav .nl .nt a{display:grid}
 [data-theme=dark] .stt[style*="#052FAD"],[data-theme=dark] .stt[style*="#003B57"]{--c:#5aa9e6!important}[data-theme=dark] .stt[style*="#412991"],[data-theme=dark] .stt[style*="#663399"]{--c:#a78bfa!important}[data-theme=dark] .stt[style*="#92003B"]{--c:#ff5c97!important}
 [data-theme=dark] .reel-b:hover,[data-theme=dark] .seo-go a.p:hover{background:#d9d9d6}[data-theme=dark] .seo-go a:hover,[data-theme=dark] .seo-go a:hover *{color:#0e0e10}
 [data-theme=dark] .reel-b svg{color:#d9281e}
+[data-theme=dark] .q{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28))}
+nav .nt a[lang=ar]{font-family:'Segoe UI','SF Arabic','Geeza Pro',Tahoma,'Noto Sans Arabic',sans-serif}
 
 /* ── ARABIC ────────────────────────────────────────────────────────── */
 @font-face{font-family:'Alex';src:url(fonts/ar-display.woff2) format('woff2');font-weight:100 900;font-display:swap}
