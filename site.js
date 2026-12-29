@@ -525,20 +525,15 @@ addEventListener('pageshow',e=>{ if(e.persisted) document.querySelectorAll('[sty
   paint(R.dataset.theme==='dark');
   // The other colours open out from the button. The page stays where it is; each word changes as the edge passes it.
   try{ ['a','b','c','d','e'].forEach(n=>CSS.registerProperty({name:'--t'+n,syntax:'<number>',inherits:false,initialValue:'0'})); }catch(e){}
-  const LOOK={
-    circle:()=>[{'--ta':[0,1]},{duration:900,easing:'cubic-bezier(.62,.02,.18,1)'}],
-    ink:()=>[{'--ta':[0,.035,.13,.34,.68,1],'--tb':[0,.06,.30,.62,.86,1],'--tc':[0,.03,.18,.55,.90,1],'--td':[0,.05,.24,.46,.80,1],'--te':[0,.02,.12,.42,.84,1]},{duration:1350,easing:'cubic-bezier(.3,.1,.45,1)'}],
-    wave:(x,y,W,H)=>{ const F=36,N=48,far=Math.max(x,W-x), lag=.12+.34*Math.min(1,W/H/1.6), k=[]; for(let f=0;f<=F;f++){ const t=f/F, P=['0% 0%','100% 0%'];
-        for(let n=N;n>=0;n--){ const px=W*n/N, d=Math.abs(px-x)/far, late=lag*1.3*d*d/(d+.3), u=Math.min(1,Math.max(0,(t-late)/(1-lag))), e=u<.5?8*u*u*u*u:1-Math.pow(-2*u+2,4)/2; P.push((100*n/N).toFixed(2)+'% '+(e*100.5).toFixed(2)+'%'); }
-        k.push('polygon('+P.join(',')+')'); } return [{clipPath:k},{duration:1150,easing:'linear'}]; } };
+  const EDGE={'--ta':[0,.035,.13,.34,.68,1],'--tb':[0,.06,.30,.62,.86,1],'--tc':[0,.03,.18,.55,.90,1],'--td':[0,.05,.24,.46,.80,1],'--te':[0,.02,.12,.42,.84,1]};   // five soft shapes, each at its own pace
   let live=null;
   const turn=(b,dark)=>{
     if(live){ live.skipTransition(); live=null; }
     if(!document.startViewTransition||window.CALM||!(window.CSS&&CSS.registerProperty)) return paint(dark);
-    const r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, W=innerWidth, H=innerHeight, look=window.TURN||'ink', M=Math.hypot(Math.max(x,W-x),Math.max(y,H-y)), S=R.style;
-    S.setProperty('--bx',x+'px'); S.setProperty('--by',y+'px'); S.setProperty('--bm',M+'px'); S.setProperty('--bs',(x>W/2?-1:1)); R.dataset.turn=look;
+    const r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, W=innerWidth, H=innerHeight, M=Math.hypot(Math.max(x,W-x),Math.max(y,H-y)), S=R.style;
+    S.setProperty('--bx',x+'px'); S.setProperty('--by',y+'px'); S.setProperty('--bm',M+'px'); S.setProperty('--bs',(x>W/2?-1:1)); R.dataset.turn='1';
     const v=live=document.startViewTransition(()=>paint(dark)), end=()=>{ if(live===v||!live){ live=null; delete R.dataset.turn; } };
-    v.ready.then(()=>{ const [k,o]=LOOK[look](x,y,W,H); R.animate(k,Object.assign({fill:'both',pseudoElement:'::view-transition-new(root)'},o)); }).catch(()=>{}); v.finished.then(end,end); };
+    v.ready.then(()=>{ R.animate(EDGE,{duration:1350,easing:'cubic-bezier(.3,.1,.45,1)',fill:'both',pseudoElement:'::view-transition-new(root)'}); }).catch(()=>{}); v.finished.then(end,end); };
   document.querySelectorAll('.nt-d').forEach(b=>b.addEventListener('click',()=>{ const dark=R.dataset.theme!=='dark'; save('theme',dark?'dark':'light'); turn(b,dark); }));
   if(R.classList.contains('rm')){ const b=document.createElement('button'); b.type='button'; b.id='mot'; b.textContent=T(window.CALM?'Turn motion on':'Turn motion off'); b.addEventListener('click',()=>{ save('motion',window.CALM?'on':'off'); location.reload(); }); document.body.append(b); }
 })();

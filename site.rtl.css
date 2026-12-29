@@ -787,8 +787,7 @@ nav .nl .nt a{display:grid}
 [data-turn] *{transition:none!important}[data-turn] [style*="view-transition-name"]{view-transition-name:none!important}
 [data-turn]::view-transition{pointer-events:none}
 [data-turn]::view-transition-group(root),[data-turn]::view-transition-old(root),[data-turn]::view-transition-new(root){animation:none;mix-blend-mode:normal}
-[data-turn=circle]::view-transition-new(root){--g:radial-gradient(circle calc(var(--ta)*(var(--bm) + 3px)) at var(--bx) var(--by),#000 calc(100% - 1.5px),transparent);-webkit-mask-image:var(--g);mask-image:var(--g)}
-[data-turn=ink]::view-transition-new(root){--s:calc(10px + var(--ta)*var(--bm)*.15);--g:
+[data-turn]::view-transition-new(root){--s:calc(10px + var(--ta)*var(--bm)*.15);--g:
   radial-gradient(circle calc(var(--ta)*(var(--bm)*1.17 + 12px)) at var(--bx) var(--by),#000 calc(100% - var(--s)),transparent),
   radial-gradient(circle calc(var(--tb)*var(--bm)*.40) at calc(var(--bx) + var(--bs)*var(--tb)*var(--bm)*.10) calc(var(--by) + var(--tb)*var(--bm)*.36),#000 calc(100% - var(--s)*.8),transparent),
   radial-gradient(circle calc(var(--tc)*var(--bm)*.44) at calc(var(--bx) + var(--bs)*var(--tc)*var(--bm)*.38) calc(var(--by) + var(--tc)*var(--bm)*.20),#000 calc(100% - var(--s)*.9),transparent),
