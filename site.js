@@ -154,6 +154,35 @@ const bar=document.getElementById('bar');
 })();
 
 /* ── WORK: SLIDESHOW ───────────────────────────────────────────────── */
+/* First, the films. Every film is stored in several sizes; each screen gets the one it can show
+   sharply and play smoothly, and it starts loading about one screen before it is reached. */
+window.FILM=(function(){
+  const net=navigator.connection||{}, slow=!!net.saveData||/(^|-)2g|3g/.test(net.effectiveType||'');
+  const sizes=v=>(v.dataset.w||'').split(',').filter(Boolean).map(Number), at=v=>+((v.getAttribute('src')||'').match(/-(\d+)\.mp4$/)||[])[1]||0;
+  // Bigger than 1920 needs a chip that decodes it: ask the browser instead of guessing.
+  const can={}, asked=(async()=>{ if(!navigator.mediaCapabilities) return; await Promise.all([[2560,1600,'33',16e6],[3680,2300,'34',3e7]].map(async([width,height,l,bitrate])=>{ try{
+      const r=await navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:`video/mp4; codecs="avc1.6400${l}"`,width,height,bitrate,framerate:60}}); can[width]=r.supported&&r.smooth&&r.powerEfficient; }catch(e){} })); })();
+  function best(v,full){ const W=sizes(v).filter(w=>(w<=1920||(w<=2560?can[2560]:full&&can[3680]))&&(!v._max||w<=v._max)), d=devicePixelRatio||1;
+    if(slow&&!full) return W[0]; if(!v.loop&&innerWidth>700) return W[W.length-1]; const box=full?Math.max(screen.width,screen.height):v.getBoundingClientRect().width||v.parentNode.clientWidth;
+    return W.find(w=>w>=box*d*(d>2.4?.86:.97))||W[W.length-1]; }
+  const set=(v,w)=>{ if(w&&w!==at(v)) v.setAttribute('src',v.getAttribute('src').replace(/-\d+\.mp4$/,`-${w}.mp4`)); };
+  const ready=v=>v._ready||(v._ready=asked.then(()=>{ if(!v.currentTime) set(v,best(v)); if(!slow) v.preload=v.loop?'auto':'metadata'; }));
+  const play=v=>{ v._on=true; return ready(v).then(()=>{ if(v._on) return v.play(); }).catch(()=>{}); };
+  // Keep the last picture on screen while another size loads.
+  function swap(v,w){ const t=v.currentTime; if(v.readyState>1) try{ const c=document.createElement('canvas'); c.width=Math.min(1600,v.videoWidth); c.height=c.width*v.videoHeight/v.videoWidth; c.getContext('2d').drawImage(v,0,0,c.width,c.height); v.poster=c.toDataURL('image/jpeg',.9); }catch(e){}
+    v.addEventListener('loadedmetadata',()=>{ v.currentTime=t; },{once:true}); set(v,w); }
+  // A film that stutters on this machine, or waits for the line, comes back one size smaller the next time it is seen.
+  function pause(v){ v._on=false; v.pause(); const q=v.getVideoPlaybackQuality&&v.getVideoPlaybackQuality(), W=sizes(v), n=W.indexOf(at(v));
+    if(n>0&&(v._wait>1||q&&q.totalVideoFrames>150&&q.droppedVideoFrames/q.totalVideoFrames>.2)){ v._wait=0; v._max=W[n-1]; swap(v,v._max); } }
+  const big=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  function full(v){ const go=v.requestFullscreen||v.webkitRequestFullscreen; v._on=true;
+    if(!go){ if(!v.webkitEnterFullscreen) return; const f=()=>v.webkitEnterFullscreen(); if(v.readyState) f(); else v.addEventListener('loadedmetadata',f,{once:true}); v.play().catch(()=>{}); return; }
+    const w=best(v,true); if(w>at(v)) swap(v,w); v.controls=true; const r=go.call(v); if(r&&r.catch) r.catch(()=>{ v.controls=false; }); v.play().catch(()=>{}); }
+  for(const e of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(e,()=>document.querySelectorAll('.flm video').forEach(v=>{ if(v!==big()) v.controls=false; }));
+  const near=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ near.unobserve(x.target); ready(x.target); } }),{rootMargin:'110% 0px'});
+  document.querySelectorAll('video[data-w]').forEach(v=>{ if(!window.CALM||!v.loop) near.observe(v); v.addEventListener('waiting',()=>{ if(v.currentTime>.5&&!v.seeking) v._wait=(v._wait||0)+1; }); });
+  return {play,pause,full,best,big};
+})();
 (function(){
   const show=document.getElementById('show'); if(!show) return;
   const stage=show.querySelector('.stage'), dock=show.querySelector('.dock');
@@ -163,7 +192,7 @@ const bar=document.getElementById('bar');
   const hold=(k,on)=>{ on?why.add(k):why.delete(k); show.classList.toggle('hold',why.size>0); clip(); };
   // Only the open slide's film plays, and only while it can be seen.
   function clip(){ slides.forEach((s,n)=>{ const v=s.querySelector('video'); if(!v) return;
-    if(n===i&&!why.has('away')&&!calm) v.play().catch(()=>{}); else v.pause(); }); }
+    if(n===i&&!why.has('away')&&!calm) FILM.play(v); else FILM.pause(v); }); }
   function still(on){ off=on; show.classList.toggle('still',on); stage.setAttribute('aria-live',on?'polite':'off');
     pp.setAttribute('aria-label',T(on?'Play the slideshow':'Pause the slideshow')); }
   const warm=n=>slides[(n+slides.length)%slides.length].querySelectorAll('img').forEach(m=>{ const n=new Image(); if(m.srcset){ n.sizes=m.sizes; n.srcset=m.srcset; } n.src=m.src; });
@@ -210,20 +239,22 @@ const bar=document.getElementById('bar');
 (function(){
   const v=document.getElementById('reelv'), b=document.getElementById('reelb'); if(!v) return;
   const calm=!!window.CALM; let loud=false;
-  new IntersectionObserver(es=>{ if(es[0].isIntersecting){ if(!loud&&!calm) v.play().catch(()=>{}); } else v.pause(); },{threshold:.4}).observe(v);
+  new IntersectionObserver(es=>{ if(es[0].isIntersecting){ if(!loud&&!calm) FILM.play(v); } else FILM.pause(v); },{threshold:.4}).observe(v);
   b.addEventListener('click',()=>{ loud=true; v.muted=false; v.loop=false; v.controls=true; v.currentTime=0; b.hidden=true; v.play(); v.focus(); });
   v.addEventListener('ended',()=>{ loud=false; v.muted=true; v.loop=true; v.controls=false; b.hidden=false; });
 })();
 /* the cursor effect waits for the mouse, so it never rests on a picture */
 addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,passive:true});
 
-/* ── FILMS: each plays silently while it is on screen ──────────────── */
+/* ── FILMS: each plays silently while it is on screen, and opens full screen ── */
 (function(){
   const calm=!!window.CALM;
-  const io=new IntersectionObserver(es=>es.forEach(x=>{ const v=x.target; if(x.isIntersecting){ if(!v._off) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.45});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{ const v=x.target; if(x.isIntersecting){ if(!v._off) FILM.play(v); } else if(FILM.big()!==v) FILM.pause(v); }),{threshold:.45});
   document.querySelectorAll('.flm').forEach(f=>{ const v=f.querySelector('video'), b=f.querySelector('.flm-b');
     const set=()=>{ f.classList.toggle('off',!!v._off); b.setAttribute('aria-label',T(v._off?'Play: ':'Pause: ')+b.dataset.f); };
-    v._off=calm; set(); b.addEventListener('click',()=>{ v._off=!v._off; v._off?v.pause():v.play().catch(()=>{}); set(); }); io.observe(v); });
+    const x=document.createElement('button'); x.type='button'; x.className='flm-b flm-x'; x.setAttribute('aria-label',T('Full screen: ')+b.dataset.f); x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h5.5V10M19.5 4.5l-6 6M10 19.5H4.5V14M4.5 19.5l6-6"/></svg>'; b.before(x);
+    x.addEventListener('click',()=>{ v._off=false; set(); FILM.full(v); });
+    v._off=calm; set(); b.addEventListener('click',()=>{ v._off=!v._off; v._off?FILM.pause(v):FILM.play(v); set(); }); io.observe(v); });
 })();
 
 /* ── CUSTOM APPS: the steps are chapters of the film ───────────────── */
