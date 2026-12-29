@@ -157,7 +157,9 @@ const bar=document.getElementById('bar');
 /* First, the films. Every film is stored in several sizes; each screen gets the one it can show
    sharply and play smoothly, and it starts loading about one screen before it is reached. */
 window.FILM=(function(){
-  const net=navigator.connection||{}, slow=!!net.saveData||/(^|-)2g|3g/.test(net.effectiveType||'');
+  const net=navigator.connection||{}, guess=net.effectiveType||''; let slow=!!net.saveData||/2g/.test(guess), timed;
+  // Browsers often call a fast line "3g". So before giving anyone the small films, time a quarter of a megabyte of a real one.
+  const line=v=>timed||(timed=slow||guess!=='3g'?Promise.resolve():(async()=>{ try{ const r=await fetch(v.src,{headers:{Range:'bytes=0-249999'},cache:'no-store'}), t=performance.now(), n=(await r.arrayBuffer()).byteLength; slow=n*.008/(performance.now()-t)<4; }catch(e){} })());
   const sizes=v=>(v.dataset.w||'').split(',').filter(Boolean).map(Number), at=v=>+((v.getAttribute('src')||'').match(/-(\d+)\.mp4$/)||[])[1]||0;
   // Bigger than 1920 needs a chip that decodes it: ask the browser instead of guessing.
   const can={}, asked=(async()=>{ if(!navigator.mediaCapabilities) return; await Promise.all([[2560,1600,'33',16e6],[3680,2300,'34',3e7]].map(async([width,height,l,bitrate])=>{ try{
@@ -166,7 +168,7 @@ window.FILM=(function(){
     if(slow&&!full) return W[0]; if(!v.loop&&innerWidth>700) return W[W.length-1]; const box=full?Math.max(screen.width,screen.height):v.getBoundingClientRect().width||v.parentNode.clientWidth;
     return W.find(w=>w>=box*d*(d>2.4?.86:.97))||W[W.length-1]; }
   const set=(v,w)=>{ if(w&&w!==at(v)) v.setAttribute('src',v.getAttribute('src').replace(/-\d+\.mp4$/,`-${w}.mp4`)); };
-  const ready=v=>v._ready||(v._ready=asked.then(()=>{ if(!v.currentTime) set(v,best(v)); if(!slow) v.preload=v.loop?'auto':'metadata'; }));
+  const ready=v=>v._ready||(v._ready=asked.then(()=>line(v)).then(()=>{ if(!v.currentTime) set(v,best(v)); if(!slow) v.preload=v.loop?'auto':'metadata'; }));
   const play=v=>{ v._on=true; return ready(v).then(()=>{ if(v._on) return v.play(); }).catch(()=>{}); };
   // Keep the last picture on screen while another size loads.
   function swap(v,w){ const t=v.currentTime; if(v.readyState>1) try{ const c=document.createElement('canvas'); c.width=Math.min(1600,v.videoWidth); c.height=c.width*v.videoHeight/v.videoWidth; c.getContext('2d').drawImage(v,0,0,c.width,c.height); v.poster=c.toDataURL('image/jpeg',.9); }catch(e){}
@@ -179,7 +181,11 @@ window.FILM=(function(){
     if(!go){ if(!v.webkitEnterFullscreen) return; const f=()=>v.webkitEnterFullscreen(); if(v.readyState) f(); else v.addEventListener('loadedmetadata',f,{once:true}); v.play().catch(()=>{}); return; }
     const w=best(v,true); if(w>at(v)) swap(v,w); v.controls=true; const r=go.call(v); if(r&&r.catch) r.catch(()=>{ v.controls=false; }); v.play().catch(()=>{}); }
   for(const e of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(e,()=>document.querySelectorAll('.flm video').forEach(v=>{ if(v!==big()) v.controls=false; }));
-  const near=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ near.unobserve(x.target); ready(x.target); } }),{rootMargin:'110% 0px'});
+  // One film loads at a time, the closest to the middle of the screen first, so the one being watched gets the whole line.
+  const wait=[]; let busy=false; const off=v=>{ const r=v.getBoundingClientRect(); return Math.abs(r.top+r.height/2-innerHeight/2); };
+  function next(){ if(busy||!wait.length) return; busy=true; const v=wait.sort((a,b)=>off(b)-off(a)).pop(); const done=()=>{ if(!done.x){ done.x=1; busy=false; next(); } };
+    ready(v).then(()=>{ if(slow||!v.loop||v.readyState>3) return done(); v.addEventListener('canplaythrough',done,{once:true}); v.addEventListener('error',done,{once:true}); setTimeout(done,8000); }); }
+  const near=new IntersectionObserver(es=>{ es.forEach(x=>{ if(x.isIntersecting){ near.unobserve(x.target); wait.push(x.target); } }); next(); },{rootMargin:'110% 0px'});
   document.querySelectorAll('video[data-w]').forEach(v=>{ if(!window.CALM||!v.loop) near.observe(v); v.addEventListener('waiting',()=>{ if(v.currentTime>.5&&!v.seeking) v._wait=(v._wait||0)+1; }); });
   return {play,pause,full,best,big};
 })();
