@@ -162,7 +162,7 @@ window.FILM=(function(){
   // Bigger than 1920 needs a chip that decodes it: ask the browser instead of guessing.
   const can={}, asked=(async()=>{ if(!navigator.mediaCapabilities) return; await Promise.all([[2560,1600,'33',16e6],[3680,2300,'34',3e7]].map(async([width,height,l,bitrate])=>{ try{
       const r=await navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:`video/mp4; codecs="avc1.6400${l}"`,width,height,bitrate,framerate:60}}); can[width]=r.supported&&r.smooth&&r.powerEfficient; }catch(e){} })); })();
-  function best(v,full){ const W=sizes(v).filter(w=>(w<=1920||(w<=2560?can[2560]&&(full||!(net.downlink<6)):full&&can[3680]))&&(!v._max||w<=v._max)), d=devicePixelRatio||1;
+  function best(v,full){ const W=sizes(v).filter(w=>(w<=1920||(w<=2560?can[2560]:full&&can[3680]))&&(!v._max||w<=v._max)), d=devicePixelRatio||1;
     if(slow&&!full) return W[0]; if(!v.loop&&innerWidth>700) return W[W.length-1]; const box=full?Math.max(screen.width,screen.height):v.getBoundingClientRect().width||v.parentNode.clientWidth;
     return W.find(w=>w>=box*d*(d>2.4?.86:.97))||W[W.length-1]; }
   const set=(v,w)=>{ if(w&&w!==at(v)) v.setAttribute('src',v.getAttribute('src').replace(/-\d+\.mp4$/,`-${w}.mp4`)); };
@@ -171,16 +171,16 @@ window.FILM=(function(){
   // Keep the last picture on screen while another size loads.
   function swap(v,w){ const t=v.currentTime; if(v.readyState>1) try{ const c=document.createElement('canvas'); c.width=Math.min(1600,v.videoWidth); c.height=c.width*v.videoHeight/v.videoWidth; c.getContext('2d').drawImage(v,0,0,c.width,c.height); v.poster=c.toDataURL('image/jpeg',.9); }catch(e){}
     v.addEventListener('loadedmetadata',()=>{ v.currentTime=t; },{once:true}); set(v,w); }
-  // A film that can't keep up on this machine comes back one size smaller the next time it is seen.
+  // A film that stutters on this machine, or waits for the line, comes back one size smaller the next time it is seen.
   function pause(v){ v._on=false; v.pause(); const q=v.getVideoPlaybackQuality&&v.getVideoPlaybackQuality(), W=sizes(v), n=W.indexOf(at(v));
-    if(q&&n>0&&q.totalVideoFrames>150&&q.droppedVideoFrames/q.totalVideoFrames>.2){ v._max=W[n-1]; swap(v,v._max); } }
+    if(n>0&&(v._wait>1||q&&q.totalVideoFrames>150&&q.droppedVideoFrames/q.totalVideoFrames>.2)){ v._wait=0; v._max=W[n-1]; swap(v,v._max); } }
   const big=()=>document.fullscreenElement||document.webkitFullscreenElement;
   function full(v){ const go=v.requestFullscreen||v.webkitRequestFullscreen; v._on=true;
     if(!go){ if(!v.webkitEnterFullscreen) return; const f=()=>v.webkitEnterFullscreen(); if(v.readyState) f(); else v.addEventListener('loadedmetadata',f,{once:true}); v.play().catch(()=>{}); return; }
     const w=best(v,true); if(w>at(v)) swap(v,w); v.controls=true; const r=go.call(v); if(r&&r.catch) r.catch(()=>{ v.controls=false; }); v.play().catch(()=>{}); }
   for(const e of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(e,()=>document.querySelectorAll('.flm video').forEach(v=>{ if(v!==big()) v.controls=false; }));
   const near=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ near.unobserve(x.target); ready(x.target); } }),{rootMargin:'110% 0px'});
-  document.querySelectorAll('video[data-w]').forEach(v=>{ if(!window.CALM||!v.loop) near.observe(v); });
+  document.querySelectorAll('video[data-w]').forEach(v=>{ if(!window.CALM||!v.loop) near.observe(v); v.addEventListener('waiting',()=>{ if(v.currentTime>.5&&!v.seeking) v._wait=(v._wait||0)+1; }); });
   return {play,pause,full,best,big};
 })();
 (function(){
