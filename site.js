@@ -563,8 +563,9 @@ void main(){
   if(a<=0.){ gl_FragColor=vec4(0.,0.,0.,sh); return; }
   vec3 n=normalize(vec3(-s.yz*vec2(3.4,2.7),1.)); vec3 r=vec3(2.*n.z*n.xy,2.*n.z*n.z-1.); float e=1.-n.z, fr=.05+.95*e*e*e*e*e, up=-r.y;
   float l=.012+.05*smoothstep(-.5,1.,up);                                              // a dim room, lighter above
-  l+=.34*smoothstep(-.12,1.05,dot(r.xy,vec2(-.93,-.37)))+.07*smoothstep(-.05,.5,r.x);     // and lighter towards the windows, so every fold shows
+  l+=.20*smoothstep(-.12,1.0,dot(r.xy,vec2(-.93,-.37)))+.07*smoothstep(-.05,.5,r.x);     // and lighter towards the windows, so every fold shows
   l+=box(r.xy,vec2(-.46,-.50),vec2(.27,.27),.17)*(.5+.6*smoothstep(.1,-.9,r.y));       // one big soft window
+  l+=.52*box(r.xy,vec2(-.66,-.08),vec2(.07,.55),.13)*(.55+.45*smoothstep(.5,-.6,r.y));  // the tall side of it, along the drips
   l+=.42*box(r.xy,vec2(.64,-.22),vec2(.05,.46),.10);                                   // a narrow one on the other side
   l+=.10*box(r.xy,vec2(.05,.74),vec2(.5,.08),.18);
   float k=.013+l*(.52+.48*fr)+(D>0.?0.:.26*e*e*e); k=1.-exp(-k*1.25);
@@ -588,7 +589,7 @@ void main(){
     G.u=P.map((p,i)=>{ const o={}; (i?['G','R','Z','B','K','X','D','A0','A1']:['P','O','F','Q']).forEach(k=>o[k]=gl.getUniformLocation(p,k)); return o; }); return true; }
   // Everything that depends on the window: how big the dots are, which part of the simulation is seen, how long it takes.
   function set(x,y,W,H,k0){ const {gl,c,P,u}=G, m=x>W/2?1:-1, l=m>0?x:W-x, r=W-l, K=Math.min((W<700?300:225)/H,384/l,228/r);
-    const d=Math.min(devicePixelRatio||1,2,Math.sqrt(3e6/(W*H)))*k0; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d));
+    const d=Math.min(devicePixelRatio||1,2,Math.sqrt(5.2e6/(W*H)))*k0; c.width=Math.max(2,Math.round(W*d)); c.height=Math.max(2,Math.round(H*d));
     const x0=Math.max(0,Math.floor(XB-l*K)-3), x1=Math.min(NX,Math.ceil(XB+r*K)+3), y0=-6, rows=Math.ceil(H*K+YB-y*K)+4, w=x1-x0, h=rows-y0, S=c.width/W;
     gl.bindTexture(gl.TEXTURE_2D,G.now); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.bindFramebuffer(gl.FRAMEBUFFER,G.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,G.now,0);
     gl.useProgram(P[0]); gl.uniform1i(u[0].P,0); gl.uniform2f(u[0].O,x0,y0); gl.useProgram(P[1]); gl.uniform1i(u[1].G,0);
@@ -603,7 +604,7 @@ void main(){
     const flip=()=>{ if(!did){ did=true; cover(); } }, stop=()=>{ cancelAnimationFrame(raf); live=null; flip(); c.remove(); c.width=c.height=2; };
     const frame=now=>{
       if(!v){ if(!G||!G.done()&&now-t0<1500){ if(!G) return stop(); raf=requestAnimationFrame(frame); return; }
-        if(!img.complete||!ready()) return stop(); document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); v=set(x,y,W,H,k); }
+        try{ if(!img.complete||!ready()) return stop(); }catch(e){ bad=true; return stop(); } document.body.append(c); W=c.clientWidth; H=c.clientHeight; if(!W||!H) return stop(); v=set(x,y,W,H,k); }
       const dt=last?now-last:16; last=now; t+=Math.min(dt,k<.3?160:50)/1000;   // a late frame waits, the paint never jumps
       if(t>=v.cover+OUT) return stop();
       if(++n>2&&dt>34&&k>.25&&++slow>1){ k*=.6; slow=0; v=set(x,y,W,H,k); }     // a slow screen gets a softer, lighter picture
