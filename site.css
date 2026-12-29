@@ -602,6 +602,7 @@ body{overflow-x:clip}
 .mo.sk-done .rise .r2{animation:stand 1.15s cubic-bezier(.2,1.18,.32,1) .1s backwards}
 .mo.sk-done .rise .r1{animation:stand 1.15s cubic-bezier(.2,1.18,.32,1) .26s backwards}
 .mo.sk-done .rise .r3{animation:stand 1.15s cubic-bezier(.2,1.18,.32,1) .34s backwards}
+.mo.sk-done .hero.late .rise .crd{animation:none}
 @keyframes stand{from{transform:translateY(120px) rotateX(82deg) scale(.86)}}
 .mo.sk-done .hero h1 .w>span{animation:word .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*55ms) backwards}
 @keyframes word{from{transform:translateY(105%) rotate(4deg)}}

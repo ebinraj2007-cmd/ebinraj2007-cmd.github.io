@@ -358,6 +358,8 @@ addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,
   // Coming back from a project page shows the same project again, with the Back button or with the link on the page
   try{ const n=performance.getEntriesByType('navigation')[0], from=(document.referrer.match(/^(https?:\/\/[^/]+)\/.*?projects\/([a-z]+)\.html/)||[]); if(n&&n.type==='back_forward') off=+sessionStorage.getItem('row')||0; else { sessionStorage.removeItem('row'); if(location.hash==='#projects'&&from[1]===location.origin) off=Math.max(0,K.findIndex(f=>f.getAttribute('href')==='projects/'+from[2]+'.html')); } }catch(e){}
   if(location.hash==='#projects'){ const go=()=>{ if(!done) scrollTo({top:pinTop+pinA+4,behavior:'instant'}); }; let done=false; go(); addEventListener('load',go); ['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>done=true,{once:true,passive:true})); }
+  // The opening move is for people who start at the top
+  const late=()=>{ if(scrollY>pinTop+pinA*.1) hero.classList.add('late'); }; late(); addEventListener('load',late); addEventListener('pageshow',late);
   first=true; kick();
 })();
 
