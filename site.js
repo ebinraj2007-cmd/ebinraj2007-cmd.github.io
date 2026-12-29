@@ -39,13 +39,9 @@ const bar=document.getElementById('bar');
 
   if(matchMedia('(pointer:fine)').matches){
     document.body.classList.add('dcur');
-    const d=document.createElement('div'),r=document.createElement('div');d.className='cd';r.className='cr';document.body.append(d,r);
-    // A small dot, and a thin ring that catches up with it. Nothing is drawn while the mouse rests.
-    let mx=0,my=0,rx=0,ry=0,on=false,seen=false;
-    const lp=()=>{ rx+=(mx-rx)*.34; ry+=(my-ry)*.34; const near=Math.abs(mx-rx)+Math.abs(my-ry)<.3; if(near){ rx=mx; ry=my; }
-      r.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px) translate(-50%,-50%)'; if(near) on=false; else requestAnimationFrame(lp); };
-    addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; if(!seen){ seen=true; rx=mx; ry=my; } d.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)'; if(!on){ on=true; requestAnimationFrame(lp); } },{passive:true});
-    document.querySelectorAll('a,.pc,button').forEach(el=>{el.addEventListener('mouseenter',()=>r.classList.add('big'));el.addEventListener('mouseleave',()=>r.classList.remove('big'));});
+    // The pointer itself is a picture in the style sheet. This is only the word that shows over things to drag or open.
+    const r=document.createElement('div'); r.className='cr'; r.setAttribute('aria-hidden','true'); document.body.append(r);
+    addEventListener('mousemove',e=>{ r.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'; },{passive:true});
   }
 
 /* ── WEB DEVELOPMENT PAGE: live embeds ─────────────────────────────── */
@@ -243,8 +239,6 @@ window.FILM=(function(){
   b.addEventListener('click',()=>{ loud=true; v.muted=false; v.loop=false; v.controls=true; v.currentTime=0; b.hidden=true; v.play(); v.focus(); });
   v.addEventListener('ended',()=>{ loud=false; v.muted=true; v.loop=true; v.controls=false; b.hidden=false; });
 })();
-/* the cursor effect waits for the mouse, so it never rests on a picture */
-addEventListener('pointermove',()=>document.body.classList.add('mv'),{once:true,passive:true});
 
 /* ── FILMS: each plays silently while it is on screen, and opens full screen ── */
 (function(){
@@ -455,7 +449,7 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
     if(t>3150) finish();
   }
   function finish(){ done=true; H.classList.add('done'); all.forEach(r=>{ r.g.fill(600); r.sets.forEach(s=>s.forEach(e=>e.style.transform='')); lay(r); }); lens.style.opacity=''; look(rest); wake(); }
-  // 2. Letters grow heavier under the finger or the pointer, and the glass follows a finger across "found"; with a mouse it stays on the o
+  // 2. Letters grow heavier under the finger or the pointer, and the glass follows it across "found"
   let ptr=null, wave=0;
   function move(now){
     let busy=false; const wv=wave?(now-wave)/2600:0; if(wv>1) wave=0;
@@ -463,7 +457,7 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
         if(ptr){ const q=ptr[n], d=(q[0]-c)/.16, dy=Math.max(0,Math.abs(q[1]-.6)-.42); to=Math.exp(-d*d-dy*dy*16); } else if(wave){ const d=(wv*1.7-.35-c)/.2; to=.55*Math.exp(-d*d); }
         const nb=b+(to-b)*.11; if(Math.abs(nb-b)>.0012){ r.b[i]=nb; ch=busy=true; } else if(to<.002&&b){ r.b[i]=0; ch=true; } });
       if(ch) lay(r); });
-    let to=rest; if(ptr&&ptr.finger&&ptr[2][1]>-.1&&ptr[2][1]<1.2) to=[cl(ptr[2][0]*C.W,.25,C.W-.2),cl(ptr[2][1],.5,.7)];
+    let to=rest; if(ptr&&ptr[2][1]>-.1&&ptr[2][1]<1.2) to=[cl(ptr[2][0]*C.W,.25,C.W-.2),cl(ptr[2][1],.5,.7)];
     const nx=lp[0]+(to[0]-lp[0])*.09, ny=lp[1]+(to[1]-lp[1])*.09; if(Math.abs(nx-lp[0])+Math.abs(ny-lp[1])>.0006){ look([nx,ny]); busy=true; } else if(lp!==to) look(to);
     return busy||!!wave;
   }
@@ -482,7 +476,7 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
     H.classList.add('go'); if(!live()||hero.classList.contains('late')){ H.classList.add('now'); done=true; H.classList.add('done'); size(); } else { on=true; requestAnimationFrame(tick); setTimeout(()=>{ if(!done){ H.classList.add('now'); finish(); } },4600); } // a slow phone gets the finished words, not a half-empty page
     if(!live()) return;
     setTimeout(()=>S.slice(1).forEach(x=>{ const m=new Image(); m.sizes=P[0].firstElementChild.sizes; m.srcset=PS(x[0]); }),3200); setInterval(swap,5200); setInterval(()=>{ if(idle()&&!ptr){ wave=performance.now(); wake(); } },10400);
-    let off=0; const where=e=>{ if(!done) return; clearTimeout(off); ptr=all.map(r=>{ const b=r.el.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/r.f]; }); ptr.finger=e.pointerType!=='mouse'; wake(); }, leave=e=>{ clearTimeout(off); off=setTimeout(()=>{ ptr=null; wake(); },e.pointerType==='mouse'?0:600); };
+    let off=0; const where=e=>{ if(!done) return; clearTimeout(off); ptr=all.map(r=>{ const b=r.el.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/r.f]; }); wake(); }, leave=e=>{ clearTimeout(off); off=setTimeout(()=>{ ptr=null; wake(); },e.pointerType==='mouse'?0:600); };
     H.addEventListener('pointermove',where,{passive:true}); H.addEventListener('pointerdown',where,{passive:true}); H.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') leave(e); }); ['pointerleave','pointercancel'].forEach(t=>H.addEventListener(t,leave));
   };
   const fonts=document.fonts&&document.fonts.load?Promise.race([document.fonts.load("20px Words",'b'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
@@ -507,10 +501,10 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
 
 /* ── THE RING: says Drag or Open where that helps ──────────────────── */
 (function(){
-  const r=document.querySelector('.cr'); if(!r) return;
+  const r=document.querySelector('.cr'); if(!r) return; let on=false;
   addEventListener('pointermove',e=>{ const z=e.target.closest&&e.target.closest('.hero.row,.gal-s'); let t='';
     if(z&&!e.target.closest('.pk')) t=document.querySelector('.held')?T('Drag'):T(e.target.closest('.crd,.gal-s button')?'Open':'Drag');
-    if(t!==r.dataset.l){ r.dataset.l=t; r.classList.toggle('lab',!!t); } },{passive:true});
+    if(t&&t!==r.dataset.l) r.dataset.l=t; if(!!t!==on){ on=!!t; r.classList.toggle('lab',on); document.body.classList.toggle('word',on); } },{passive:true});
 })();
 
 /* ── OPENING A PROJECT: its picture grows into the page ────────────── */
