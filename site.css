@@ -541,6 +541,7 @@ nav .in{background:#fafaf8;backdrop-filter:none;-webkit-backdrop-filter:none;box
 .flm video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#17171a}
 .flm-b{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(13,13,15,.72);color:#fff;cursor:pointer;transition:background .2s}
 .flm-b:hover{background:#0d0d0f}.flm-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.flm-x{right:66px}.flm video:fullscreen{height:100%;object-fit:contain;background:#000}.flm video:-webkit-full-screen{height:100%;object-fit:contain;background:#000}
 .flm-b .i-play{display:none;fill:currentColor}.flm.off .i-play{display:block}.flm.off .i-pause{display:none}
 .fw{margin-top:44px}.fw-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 56px;margin-top:28px}
 .sites h3{font-size:clamp(24px,2.5vw,32px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
@@ -573,7 +574,7 @@ nav .in{background:#fafaf8;backdrop-filter:none;-webkit-backdrop-filter:none;box
 .app-m .lg,.app-n .lg{flex:none;width:46px;height:46px}
 .apps button:focus-visible,.apps a:focus-visible{outline:2px solid #f2b33d;outline-offset:3px}
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.app-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.fw{margin-top:28px}.fw-t,.apps-h,.fg{grid-template-columns:minmax(0,1fr)}.fg{margin-top:56px;gap:52px}.fw-t{margin-top:22px;gap:10px}.app{margin-top:28px}.app-m{grid-template-columns:minmax(0,1fr)}.flm{border-radius:12px}.app-v{border-radius:12px}.app-p{left:12px;bottom:12px;padding:11px 18px 11px 11px;font-size:15px}.app-go{width:100%}.app-mh{margin-top:48px}}
+@media(max-width:680px){.fw{margin-top:28px}.fw-t,.apps-h,.fg{grid-template-columns:minmax(0,1fr)}.fg{margin-top:56px;gap:52px}.fw-t{margin-top:22px;gap:10px}.app{margin-top:28px}.app-m{grid-template-columns:minmax(0,1fr)}.flm{border-radius:12px}.flm-b{width:36px;height:36px;right:8px;bottom:8px}.flm-x{right:49px}.flm-b::after{content:'';position:absolute;inset:-5px -2px}.flm-b svg{width:17px;height:17px}.app-v{border-radius:12px}.app-p{left:12px;bottom:12px;padding:11px 18px 11px 11px;font-size:15px}.app-go{width:100%}.app-mh{margin-top:48px}}
 /* what I do: links to each part */
 .do a{border-bottom:1px solid rgba(255,255,255,.28);transition:border-color .2s}.do a:hover{border-color:#fff}
 /* phone menu */
