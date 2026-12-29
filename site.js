@@ -593,7 +593,7 @@ void main(){
     gl.bindTexture(gl.TEXTURE_2D,G.now); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.bindFramebuffer(gl.FRAMEBUFFER,G.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,G.now,0);
     gl.useProgram(P[0]); gl.uniform1i(u[0].P,0); gl.uniform2f(u[0].O,x0,y0); gl.useProgram(P[1]); gl.uniform1i(u[1].G,0);
     gl.uniform2f(u[1].R,c.width,c.height); gl.uniform2f(u[1].Z,w,h); gl.uniform2f(u[1].B,x*S,y*S); gl.uniform1f(u[1].K,K/S); gl.uniform1f(u[1].X,m); gl.uniform1f(u[1].A0,XB-x0); gl.uniform1f(u[1].A1,YB-y*K-y0);
-    const q=ROWS.findIndex(v=>v>=rows), at=(M,e)=>{ const a=M[q<0?7:q]; return a[Math.min(a.length-1,Math.max(0,Math.ceil((e*K+2)/16)-1))]; }, full=Math.max(at(ML,l),at(MR,r))+3;
+    const q=ROWS.findIndex(v=>v>=rows), at=(M,e)=>{ const a=M[q<0?7:q]; return a[Math.min(a.length-1,Math.max(0,Math.ceil((e*K+.5)/16)-1))]; }, full=Math.max(at(ML,l),at(MR,r))+3;
     return {w,h,full,cover:W<700?1.7:2.1}; }
   function draw(v,f,q){ const {gl,c,P,u}=G; gl.bindFramebuffer(gl.FRAMEBUFFER,G.fb); gl.viewport(0,0,v.w,v.h); gl.useProgram(P[0]); gl.bindTexture(gl.TEXTURE_2D,G.sim); gl.uniform1f(u[0].F,f); gl.uniform1f(u[0].Q,q); gl.drawArrays(gl.TRIANGLES,0,3);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,c.width,c.height); gl.useProgram(P[1]); gl.bindTexture(gl.TEXTURE_2D,G.now); gl.uniform1f(u[1].D,q); gl.drawArrays(gl.TRIANGLES,0,3); }
