@@ -425,31 +425,25 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
   const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), out=t=>1-Math.pow(1-cl(t),4), ease=t=>{ t=cl(t); return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
   const adv=(c,w,g)=>{ const t=ADV[c], y=cl((g-200)/200,0,2.999), r=y|0, x=cl(w*4,0,3.999), k=x|0, m=q=>q[k]+(q[k+1]-q[k])*(x-k); return m(t[r])+(m(t[r+1])-m(t[r]))*(y-r); };
   const row=q=>{ const el=H.querySelector(q), sets=[...H.querySelectorAll(q+' .ty-l')].map(l=>[...l.children]); return {el,l:el.querySelector('.ty-l'),sets,ch:sets[0].map(i=>i.textContent),b:sets[0].map(()=>0),g:sets[0].map(()=>600),x:[],w:[],W:1,f:1}; };
-  const A=row('.ty-a'), B=row('.ty-b'), C=row('.ty-c'), all=[A,B,C], lens=H.querySelector('.lens'), glass=[...lens.querySelectorAll('.ty-l')], Z=[.94,1.09], MID=.615;
-  let rest=[.62,MID], lp=null;
+  const A=row('.ty-a'), B=row('.ty-b'), C=row('.ty-c'), all=[A,B,C];
   function lay(r){
     const gs=r.g.map((g,i)=>g+190*r.b[i]), len=k=>r.ch.reduce((s,c,i)=>s+(c?adv(c,cl(k*(1+.5*r.b[i])),gs[i])+LS:.205),0)-LS; let lo=0, hi=1.4;
     for(let n=0;n<15;n++){ const m=(lo+hi)/2; len(m)>r.W?hi=m:lo=m; }
     let x=0; r.ch.forEach((c,i)=>{ const w=cl(lo*(1+.5*r.b[i])); r.x[i]=x; r.w[i]=c?adv(c,w,gs[i]):.205; x+=r.w[i]+(c?LS:0); if(!c) return;
       const v=`'wdth' ${(75+50*w).toFixed(1)},'wght' ${Math.round(gs[i])}`; r.sets.forEach(s=>s[i].style.fontVariationSettings=v); });
-    if(r===C) rest=[r.x[1]+r.w[1]/2,MID];
   }
-  function look(p){ lp=p; lens.style.setProperty('--lx',p[0].toFixed(4)+'em'); lens.style.setProperty('--ly',p[1].toFixed(4)+'em'); glass.forEach((g,i)=>g.style.transform=`translate(${(.37-p[0]*Z[i]).toFixed(4)}em,${(.37-p[1]*Z[i]).toFixed(4)}em) scale(${Z[i]})`); }
-  function size(){ all.forEach(r=>{ r.f=parseFloat(getComputedStyle(r.l).fontSize); r.W=r.el.clientWidth/r.f; lay(r); }); look(rest); }
+  function size(){ all.forEach(r=>{ r.f=parseFloat(getComputedStyle(r.l).fontSize); r.W=r.el.clientWidth/r.f; lay(r); }); }
   size();
 
   // 1. The opening
   let t0=0, done=false, on=false;
   const rise=(r,t,from,step,dur)=>r.ch.forEach((c,i)=>{ if(!c) return; const k=(t-from-i*step)/dur, y=k<1?`translateY(${((1-out(k))*96).toFixed(2)}%)`:''; r.sets.forEach(s=>s[i].style.transform=y); r.g[i]=200+400*ease(k*.95+.02); });
   function open(t){
-    rise(A,t,60,48,1250); rise(B,t,620,42,1250); lay(A); lay(B);
-    // the glass crosses the word once, slowly; each letter it passes comes into focus
-    const s=ease((t-1500)/1500), x0=C.W+.22, x=t<3000?x0+(rest[0]-x0)*s:rest[0]; look([x,MID]); lens.style.opacity=cl((t-1500)/260);
-    C.sets[0].forEach((e,i)=>{ if(t>1500&&x<C.x[i]+C.w[i]+.1) e.classList.add('in'); });
-    if(t>3150) finish();
+    rise(A,t,60,48,1250); rise(B,t,520,42,1250); rise(C,t,1060,42,1250); all.forEach(lay);
+    if(t>2600) finish();
   }
-  function finish(){ done=true; H.classList.add('done'); all.forEach(r=>{ r.g.fill(600); r.sets.forEach(s=>s.forEach(e=>e.style.transform='')); lay(r); }); lens.style.opacity=''; look(rest); wake(); }
-  // 2. Letters grow heavier under the finger or the pointer, and the glass follows it across "found"
+  function finish(){ done=true; H.classList.add('done'); all.forEach(r=>{ r.g.fill(600); r.sets.forEach(s=>s.forEach(e=>e.style.transform='')); lay(r); }); wake(); }
+  // 2. Letters grow heavier under the finger or the pointer
   let ptr=null, wave=0;
   function move(now){
     let busy=false; const wv=wave?(now-wave)/2600:0; if(wv>1) wave=0;
@@ -457,8 +451,6 @@ const BASE=document.documentElement.lang==='ar'?'../':'', PS=k=>[640,960].map(w=
         if(ptr){ const q=ptr[n], d=(q[0]-c)/.16, dy=Math.max(0,Math.abs(q[1]-.6)-.42); to=Math.exp(-d*d-dy*dy*16); } else if(wave){ const d=(wv*1.7-.35-c)/.2; to=.55*Math.exp(-d*d); }
         const nb=b+(to-b)*.11; if(Math.abs(nb-b)>.0012){ r.b[i]=nb; ch=busy=true; } else if(to<.002&&b){ r.b[i]=0; ch=true; } });
       if(ch) lay(r); });
-    let to=rest; if(ptr&&ptr[2][1]>-.1&&ptr[2][1]<1.2) to=[cl(ptr[2][0]*C.W,.25,C.W-.2),cl(ptr[2][1],.5,.7)];
-    const nx=lp[0]+(to[0]-lp[0])*.09, ny=lp[1]+(to[1]-lp[1])*.09; if(Math.abs(nx-lp[0])+Math.abs(ny-lp[1])>.0006){ look([nx,ny]); busy=true; } else if(lp!==to) look(to);
     return busy||!!wave;
   }
   const tick=now=>{ if(!done){ if(!t0) t0=now; if(hero._q>.12){ H.classList.add('now'); finish(); return; } open(now-t0); requestAnimationFrame(tick); return; } if(move(now)) requestAnimationFrame(tick); else on=false; };
