@@ -732,11 +732,6 @@ body.dcur.word,body.dcur.word *,body.dcur.word :is(a,button,.pc) *{cursor:none!i
 .pn::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(6,8,14,.4),rgba(6,8,14,.12) 36%,rgba(6,8,14,.2) 52%,rgba(6,8,14,.56))}
 .pn-t{position:absolute;left:-36.1em;top:-4em;width:100em;height:48em;z-index:2;color:#fff}
 .pn-c{position:absolute;z-index:2;right:16px;top:14px;font:400 clamp(11.5px,1vw,14px)/1 'Inter',sans-serif;color:rgba(255,255,255,.88)}
-/* the glass */
-.lens{position:absolute;left:0;top:0;font-size:17.4em;width:.74em;height:.74em;margin:-.37em 0 0 -.37em;border-radius:50%;overflow:hidden;pointer-events:none;background:var(--bg);transform:translate(var(--lx,.62em),var(--ly,.62em));box-shadow:0 .15em .24em -.1em rgba(0,0,0,.36),0 .03em .06em -.02em rgba(0,0,0,.2)}
-.lens .ln{position:absolute;inset:0}.lens .ln .ty-l{position:absolute;left:0;top:0;font-size:1em;transform-origin:0 0}
-.ln-m{border-radius:50%;background:var(--bg);-webkit-mask-image:radial-gradient(circle closest-side,#000 87%,transparent 91%);mask-image:radial-gradient(circle closest-side,#000 87%,transparent 91%)}
-.ln-e{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,transparent 84%,rgba(255,255,255,.5) 93%,rgba(255,255,255,.1) 97%,rgba(0,0,0,.16)),linear-gradient(200deg,rgba(255,255,255,.5),transparent 30%,transparent 72%,rgba(0,0,0,.07));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
 /* the search it was found with */
 .fnd{position:absolute;left:calc(var(--u)*54);right:0;top:calc(var(--u)*39.6)}
 .q{display:flex;align-items:center;gap:11px;padding-bottom:12px;font:400 clamp(16px,1.35vw,20px)/1.3 'Inter',sans-serif;color:var(--text);background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)) 0 100%/100% 1px no-repeat;white-space:nowrap}
@@ -745,18 +740,17 @@ body.dcur.word,body.dcur.word *,body.dcur.word :is(a,button,.pc) *{cursor:none!i
 @media(max-width:900px) and (orientation:portrait),(max-width:600px){
   .ty-in{height:113.6em}
   .ty-a{top:-6.1em;width:102.4em;margin-left:-2.4em}.ty-b{left:-.2em;top:45.3em;width:100.2em}.ty-c{left:-.4em;top:80.3em;width:100.4em}
-  .ty-a>.ty-l{font-size:39.2em}.ty-b>.ty-l{font-size:28.6em}.ty-c>.ty-l,.lens{font-size:36.4em}
+  .ty-a>.ty-l{font-size:39.2em}.ty-b>.ty-l{font-size:28.6em}.ty-c>.ty-l{font-size:36.4em}
   .pn{left:-2.4em;top:19.3em;width:104.8em;height:46em}.pn-t{left:2.4em;top:-19.3em;height:114em}.pn-c{right:calc(var(--u)*3.6);top:calc(var(--u)*24.4);font-size:clamp(12px,3.2vw,18px)}
   .ty-the{font-size:7em;left:.62em;top:5.8em}.ty-then{font-size:6.6em;left:.06em;top:11.6em}
   .fnd{position:static;margin-top:20px}.q{font-size:clamp(14px,4.05vw,24px);padding-bottom:11px;gap:9px}.q svg{width:17px;height:17px}.res{margin-top:10px;font-size:clamp(13.5px,3.6vw,20px);line-height:1.45}
 }
-/* the opening: rise, open, come into focus */
+/* the opening: every word rises the same way, from its first letter */
 .mo .ty:not(.go) .ty-in,.mo .ty:not(.go)~*{opacity:0}
-.mo .ty.go~*{animation:soft .9s cubic-bezier(.2,.7,.2,1) .55s backwards}.mo .ty.go~.fnd{animation-delay:2.2s}.mo .ty.go~.fnd .q span{animation:typ 1.1s steps(37) 2.5s backwards}
-.mo .ty.go .pn{animation:pn 1.35s cubic-bezier(.76,0,.18,1) .35s backwards}.mo .ty.go .pn-i:first-child img{animation:zoom 2.4s cubic-bezier(.16,.8,.2,1) .35s backwards}.mo .ty.go .pn-c,.mo .ty.go .ty-the{animation:fadein .8s 1.35s backwards}.mo .ty.go .ty-then{animation:soft .9s cubic-bezier(.2,.7,.2,1) 1.5s backwards}
+.mo .ty.go~*{animation:soft .9s cubic-bezier(.2,.7,.2,1) .55s backwards}.mo .ty.go~.fnd{animation-delay:1.7s}.mo .ty.go~.fnd .q span{animation:typ 1.1s steps(37) 2s backwards}
+.mo .ty.go .pn{animation:pn 1.35s cubic-bezier(.76,0,.18,1) .35s backwards}.mo .ty.go .pn-i:first-child img{animation:zoom 2.4s cubic-bezier(.16,.8,.2,1) .35s backwards}.mo .ty.go .pn-c,.mo .ty.go .ty-the{animation:fadein .8s 1.35s backwards}.mo .ty.go .ty-then{animation:soft .9s cubic-bezier(.2,.7,.2,1) .95s backwards}
 @keyframes pn{from{clip-path:inset(50% 0 50% 0 round 10px)}to{clip-path:inset(0 0 0 0 round 10px)}}@keyframes zoom{from{transform:scale(1.22)}}@keyframes soft{from{opacity:0;transform:translateY(14px)}}@keyframes fadein{from{opacity:0}}@keyframes typ{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.mo .ty:not(.done) .ty-a>.ty-l,.mo .ty:not(.done) .ty-b>.ty-l{clip-path:inset(-10% -10% 9% -10%)}
-.mo .ty.go:not(.done) .ty-c{animation:fadein 1.1s .7s backwards}.mo .ty:not(.done) .ty-c>.ty-l i{filter:blur(.085em);opacity:.2;transition:filter .7s cubic-bezier(.2,.7,.2,1),opacity .7s}.mo .ty:not(.done) .ty-c>.ty-l i.in{filter:blur(0);opacity:1}
+.mo .ty:not(.done) .ty-a>.ty-l,.mo .ty:not(.done) .ty-b>.ty-l,.mo .ty:not(.done) .ty-c>.ty-l{clip-path:inset(-10% -10% 9% -10%)}
 .mo .ty.now *,.mo .ty.now~*,.mo .ty.now~* *{animation:none!important;transition:none!important}
 /* scrolling slides the words across the edge of the picture, and they change colour as they cross it */
 .mo .ty-a{transform:translateX(calc(var(--q)*-24vw))}.mo .ty-b{transform:translateX(calc(var(--q)*24vw))}.mo .ty-c{transform:translateX(calc(var(--q)*-10vw))}
