@@ -282,7 +282,7 @@ window.FILM=(function(){
   const $=(q,r=document)=>[...r.querySelectorAll(q)], cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>x*x*(3-2*x);
   // Put every word (or letter) of a heading in its own box, keeping the text itself.
   function split(el,letters){ let i=0; const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment();
-      c.data.split(letters?/(?=.)/:/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){ f.append(letters?'\u00a0':t); return; } const o=document.createElement('span'), s=document.createElement('span'); o.className='w'; s.textContent=t; s.style.setProperty('--i',i++); o.append(s); f.append(o); });
+      (letters?c.data.split(/(?=.)/):document.dir==='rtl'?c.data.match(/[A-Za-z0-9][^\s\u0600-\u06ff]*(?:\s+[A-Za-z0-9][^\s\u0600-\u06ff]*)*|\S+|\s+/g)||[]:c.data.split(/(\s+)/)).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){ f.append(letters?'\u00a0':t); return; } const o=document.createElement('span'), s=document.createElement('span'); o.className='w'; s.textContent=t; s.style.setProperty('--i',i++); o.append(s); f.append(o); });
       c.replaceWith(f); } else if(c.nodeType===1&&c.tagName!=='BR') walk(c); }); }; walk(el); el.style.setProperty('--n',i); }
   const own=e=>{ const r=e.closest('.rv'); if(r) r.classList.add('sx'); };
 
