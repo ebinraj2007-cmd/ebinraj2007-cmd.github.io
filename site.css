@@ -513,9 +513,9 @@ html:not(.calm) .hero .r1{animation:upl .9s cubic-bezier(.16,.9,.24,1) .2s backw
 @keyframes up{from{transform:translateY(110px)}}@keyframes upl{from{transform:translateY(110px) rotate(0)}}@keyframes upr{from{transform:translateY(110px) rotate(0)}}
 .sk-hero .skh{width:43%;height:calc(var(--u)*12);margin-bottom:calc(var(--u)*3);border-radius:8px}.sk-hero .skh:nth-child(2){position:absolute;left:39%;top:calc(var(--u)*7.4);width:61%;height:calc(var(--u)*25)}.sk-hero .skh:nth-child(3){width:47%;margin-top:calc(var(--u)*20)}.sk-hero .skp{width:min(80%,560px);height:15px;margin-top:14px}.sk-hero .skb{display:flex;gap:10px;margin-top:30px}.sk-hero .skb .sk{width:218px;height:50px;border-radius:999px}.sk-hero .skb .sk+.sk{width:134px}
 @media(max-width:900px) and (orientation:portrait),(max-width:600px){
-  .hero .hx,.sk-hero .hx{--W:min(100vw - 40px,66svh);padding:18px 0 24px}
-  .hero .who{position:static;width:auto;margin-top:16px;font-size:clamp(15.5px,4vw,25px);line-height:1.48}.hero .hb{position:static;margin-top:18px;gap:8px;width:auto}.hb a{flex:1 1 auto;justify-content:center;padding:0 10px;font-size:clamp(13.5px,3.85vw,18px)}
-  .sk-hero .skh:nth-child(n){position:static;display:block;width:100%;margin:0 0 calc(var(--u)*3);height:calc(var(--u)*30)}.sk-hero .skh:nth-child(2){height:calc(var(--u)*46)}
+  .hero .hx,.sk-hero .hx{--W:min(100vw - 40px,60svh);padding:18px 0 24px}
+  .hero .who{position:static;width:auto;margin-top:22px;font-size:clamp(15.5px,4vw,25px);line-height:1.48}.hero .hb{position:static;margin-top:20px;gap:8px;width:auto}.hb a{flex:1 1 auto;justify-content:center;padding:0 10px;font-size:clamp(13.5px,3.85vw,18px)}
+  .sk-hero .skh:nth-child(n){position:static;display:block;width:100%;margin:0 0 calc(var(--u)*3);height:calc(var(--u)*30)}.sk-hero .skh:nth-child(1){width:86%;height:calc(var(--u)*12)}.sk-hero .skh:nth-child(2){width:auto;margin-left:calc(var(--u)*12.6);margin-right:-20px;height:calc(var(--u)*76);border-radius:18px 0 0 18px}
 }
 @media(max-width:345px){.hb{flex-wrap:wrap}}
 @media(min-width:601px) and (max-width:980px) and (orientation:landscape){.hero .hx,.sk-hero .hx{--W:calc(100vw - 60px)}.hero .who{font-size:13.5px;line-height:1.42;top:calc(var(--u)*18.4)}.hero .hb{gap:8px}.hero .hb a{min-height:46px;padding:0 14px;font-size:14px}}
@@ -737,13 +737,20 @@ body.dcur.word,body.dcur.word *,body.dcur.word :is(a,button,.pc) *{cursor:none!i
 .q{display:flex;align-items:center;gap:11px;padding-bottom:12px;font:400 clamp(16px,1.35vw,20px)/1.3 'Inter',sans-serif;color:var(--text);background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)) 0 100%/100% 1px no-repeat;white-space:nowrap}
 .q svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .res{margin-top:12px;font:400 clamp(14px,1.05vw,15.5px)/1.5 'Inter',sans-serif;color:#56565b}.res b{font-weight:500;color:var(--text)}.res a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+/* On a phone it is the laptop's picture stood upright: the photo runs off the right edge of the screen,
+   the words start on the paper to its left and cross its side and its foot. */
 @media(max-width:900px) and (orientation:portrait),(max-width:600px){
-  .ty-in{height:113.6em}
-  .ty-a{top:-6.1em;width:102.4em;margin-left:-2.4em}.ty-b{left:-.2em;top:45.3em;width:100.2em}.ty-c{left:-.4em;top:80.3em;width:100.4em}
+  .hero{--e:calc((100vw - min(100vw - 40px,60svh))/2)}
+  .ty-in{height:136.6em}
+  .ty-a{top:-6.1em;width:102.4em;margin-left:-2.4em}.ty-b{left:-.2em;top:66.6em;width:100.2em}.ty-c{left:-.4em;top:101.6em;width:100.4em}
   .ty-a>.ty-l{font-size:39.2em}.ty-b>.ty-l{font-size:28.6em}.ty-c>.ty-l{font-size:36.4em}
-  .pn{left:-2.4em;top:19.3em;width:104.8em;height:46em}.pn-t{left:2.4em;top:-19.3em;height:114em}.pn-c{right:calc(var(--u)*3.6);top:calc(var(--u)*24.4);font-size:clamp(12px,3.2vw,18px)}
-  .ty-the{font-size:7em;left:.62em;top:5.8em}.ty-then{font-size:6.6em;left:.06em;top:11.6em}
-  .fnd{position:static;margin-top:20px}.q{font-size:clamp(14px,4.05vw,24px);padding-bottom:11px;gap:9px}.q svg{width:17px;height:17px}.res{margin-top:10px;font-size:clamp(13.5px,3.6vw,20px);line-height:1.45}
+  .pn{left:12.6em;right:calc(var(--e)*-1);top:12.4em;width:auto;height:72.4em;border-radius:6px 0 0 6px;box-shadow:0 34px 50px -30px rgba(10,16,40,.55)}
+  .pn::after{background:linear-gradient(rgba(6,8,14,.36),rgba(6,8,14,.05) 40%,rgba(6,8,14,.08) 56%,rgba(6,8,14,.5))}.pn-t{left:-12.6em;top:-12.4em;height:136em}.pn-c{right:20px;top:calc(var(--u)*35.4);font-size:clamp(12px,3.2vw,18px);color:#fff;text-shadow:0 1px 8px rgba(6,8,14,.7)}
+  .pn-i img[src*="naj"]{object-position:74% 50%}
+  .ty-the{font-size:7.4em;left:2.42em;top:7.95em}.ty-then{font-size:6.6em;left:.06em;top:14.75em}
+  .hero .hx{display:flex;flex-direction:column}.hero .hx>.hb{order:1}.hero .hx>.who{order:2}.hero .hx>.fnd{order:3}
+  .fnd{position:static;margin-top:22px;padding:15px 18px 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 36px -22px rgba(10,16,40,.4)}[data-theme=dark] .fnd{background:#19191c;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+  .q{font-size:clamp(14px,3.8vw,24px);padding-bottom:12px;gap:9px}.q svg{width:17px;height:17px}.res{margin-top:11px;font-size:clamp(13.5px,3.5vw,20px);line-height:1.45}
 }
 /* the opening: every word rises the same way, from its first letter */
 .mo .ty:not(.go) .ty-in,.mo .ty:not(.go)~*{opacity:0}
