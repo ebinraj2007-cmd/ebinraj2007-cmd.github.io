@@ -1,0 +1,24 @@
+# After a change goes live, tells Bing and the other IndexNow search engines which pages to read again.
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the new pages to be live
+        run: sleep 180
+      - name: Send the page list
+        run: |
+          curl -fsS https://ebinraj.me/sitemap.xml -o sitemap.xml
+          python3 - <<'PY'
+          import json,re,urllib.request
+          urls=re.findall(r'<loc>([^<]+)</loc>',open('sitemap.xml',encoding='utf-8').read())
+          body=json.dumps({'host':'ebinraj.me','key':'4f7c2e9ab1d84c36a05e7d2b9c18f6e3','keyLocation':'https://ebinraj.me/4f7c2e9ab1d84c36a05e7d2b9c18f6e3.txt','urlList':urls}).encode()
+          r=urllib.request.urlopen(urllib.request.Request('https://api.indexnow.org/indexnow',body,{'Content-Type':'application/json; charset=utf-8'}))
+          print(len(urls),'pages sent, answer',r.status)
+          PY

@@ -5,15 +5,20 @@
 - Website: https://ebinraj.me
 - WhatsApp: https://wa.me/971554016987
 - Email: ebinraj2007@gmail.com
+- About: https://ebinraj.me/about.html
 - LinkedIn: https://www.linkedin.com/in/ebinraj2007
+- GitHub: https://github.com/ebinraj2007-cmd
 - Working on now: Site Check-in, an app for Al Salama Technology in Dubai, and the website, SEO and Reels of NAJ Computer Trading in Bur Dubai
 - Award: AI Automation Excellence Award, WEL.X AI Accelerator 2026, for SENTRY
 
 ## Services
 
 - [Website design in Dubai and Sharjah](https://ebinraj.me/services/website-design.html): I design and build websites for shops and small companies. Each site has one job, like a WhatsApp message, a call or a booking, and every page leads there.
-- [Custom apps for the way your team works](https://ebinraj.me/services/custom-apps.html): When the work lives in WhatsApp groups and spreadsheets, I build one app for it. It opens from a link on any phone, so there’s nothing to install.
+- [Custom app developer in Dubai and Sharjah](https://ebinraj.me/services/custom-apps.html): When the work lives in WhatsApp groups and spreadsheets, I build one app for it. It opens from a link on any phone, so there’s nothing to install.
 - [SEO in Dubai and Sharjah](https://ebinraj.me/services/seo.html): People type what they need into Google. I find those words, give each one a page that answers it, and set up the parts Google reads.
+- [Online shops and booking websites](https://ebinraj.me/services/online-shops.html): For shops that sell online and businesses that take bookings. Customers order or pick a time by themselves, and you see it in your own admin page.
+- [AI tools and automation for small businesses](https://ebinraj.me/services/ai-automation.html): I build tools that do the first pass of routine work: reading messages, sorting them, drafting a reply or checking a file. A person still decides.
+- [Instagram Reels for local shops](https://ebinraj.me/services/instagram-reels.html): I film what you already do every day and edit it so people stop scrolling: a strong first second, a voice, captions, effects and sound.
 
 ## Projects
 
