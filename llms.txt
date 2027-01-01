@@ -1,0 +1,31 @@
+# Ebin Raj
+
+> Freelance web designer and developer in Sharjah, UAE. Builds websites and custom web apps for businesses in Dubai, Sharjah and the UAE, and sets them up on Google (SEO). Works in Arabic and English pages.
+
+- Website: https://ebinraj.me
+- WhatsApp: https://wa.me/971554016987
+- Email: ebinraj2007@gmail.com
+- LinkedIn: https://www.linkedin.com/in/ebinraj2007
+- Working on now: Site Check-in, an app for Al Salama Technology in Dubai, and the website, SEO and Reels of NAJ Computer Trading in Bur Dubai
+- Award: AI Automation Excellence Award, WEL.X AI Accelerator 2026, for SENTRY
+
+## Services
+
+- [Website design in Dubai and Sharjah](https://ebinraj.me/services/website-design.html): I design and build websites for shops and small companies. Each site has one job, like a WhatsApp message, a call or a booking, and every page leads there.
+- [Custom apps for the way your team works](https://ebinraj.me/services/custom-apps.html): When the work lives in WhatsApp groups and spreadsheets, I build one app for it. It opens from a link on any phone, so there’s nothing to install.
+- [SEO in Dubai and Sharjah](https://ebinraj.me/services/seo.html): People type what they need into Google. I find those words, give each one a page that answers it, and set up the parts Google reads.
+
+## Projects
+
+- [NAJ Computer Trading](https://ebinraj.me/projects/naj.html): The website, Google setup and Reels for a laptop repair shop in Bur Dubai.
+- [Site Check-in](https://ebinraj.me/projects/checkin.html): Field teams prove they were on site, with a photo that only works at the right place.
+- [Wave Fest](https://ebinraj.me/projects/wavefest.html): Yacht charters in Dubai: one clear price, and an owner who can change it.
+- [Keel](https://ebinraj.me/projects/keel.html): Business software you set up by describing it.
+- [Netherd](https://ebinraj.me/projects/netherd.html): Watches a network and tells you the cause, not a pile of alarms.
+- [Stem by Stem](https://ebinraj.me/projects/stem.html): A flower shop where you describe the feeling and it designs the bouquet.
+- [Muneera](https://ebinraj.me/projects/muneera.html): Salon booking that reaches the owner’s WhatsApp.
+- [Barjeel](https://ebinraj.me/projects/barjeel.html): Checks where a QR code really leads before anything opens.
+- [SENTRY](https://ebinraj.me/projects/sentry.html): One risk score for a shipment, with the reasons.
+- [NoorDesk](https://ebinraj.me/projects/noordesk.html): Answers customers in five languages, on your own computer.
+- [AccessAudit](https://ebinraj.me/projects/accessaudit.html): Finds people who left the company but can still log in.
+- [NMS](https://ebinraj.me/projects/nms.html): Warns you before a disk fills up.
